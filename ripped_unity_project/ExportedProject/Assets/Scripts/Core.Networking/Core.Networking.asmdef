@@ -2,7 +2,8 @@
   "name": "Core.Networking",
   "references": [
     "FlatBuffers",
-    "Core.Services"
+    "Core.Services",
+    "Core.Application"
   ],
   "allowUnsafeCode": true
 }

@@ -48,11 +48,16 @@ namespace Atlas.Gameplay.Usables
 {
 	public abstract class ProjectileUsable : CollidableUsable
 	{
+		public struct FloorHitData
+		{
+			public Vector3 Position;
+			public Vector3 Normal;
+		}
 		protected GameObject _lastBounceEnvironment;
 		protected float _lastGameplayBounceTimer;
-		protected const float _gameplayBounceCounterCooldownTime = 0.2;
+		protected const float _gameplayBounceCounterCooldownTime = 0.2f;
 		protected float _lastPhysicsBounceCooldownTimer;
-		protected const float _physicsBounceCooldownTime = 0.05;
+		protected const float _physicsBounceCooldownTime = 0.05f;
 		protected Vector3 _dir;
 		protected int _bounceCount;
 		protected bool _isInFreeFall;
@@ -76,7 +81,7 @@ namespace Atlas.Gameplay.Usables
 		private LayerMask _rayCastMask;
 		private bool _attemptedRemoteHit;
 		private float _noMovementTime;
-		private const float MaxTimeNoMovement = 0.6;
+		private const float MaxTimeNoMovement = 0.6f;
 		private bool _hasVelocityUpdatedOnce;
 		private float _ghostingTime;
 		private const float _setPosForwardBackwardRaycastDist = 1;

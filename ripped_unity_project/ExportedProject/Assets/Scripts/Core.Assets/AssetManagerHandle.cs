@@ -2,7 +2,8 @@ namespace Core.Assets
 {
 	public struct AssetManagerHandle
 	{
-		public static readonly AssetManagerHandle Invalid = new AssetManagerHandle(0u);
+		public static readonly AssetManagerHandle Invalid = new AssetManagerHandle(uint.MaxValue);
+
 		private uint _value;
 
 		public AssetManagerHandle(uint value)
@@ -22,17 +23,27 @@ namespace Core.Assets
 
 		public override int GetHashCode()
 		{
-			return _value.GetHashCode();
+			return (int)_value;
 		}
 
 		public override bool Equals(object obj)
 		{
-			return obj is AssetManagerHandle other && _value == other._value;
+			if (obj is AssetManagerHandle other)
+			{
+				return _value == other._value;
+			}
+
+			if (obj is int intVal)
+			{
+				return (long)intVal == (long)_value;
+			}
+
+			return false;
 		}
 
 		public bool IsValid()
 		{
-			return _value != 0u;
+			return _value != Invalid._value;
 		}
 	}
 }

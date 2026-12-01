@@ -70,7 +70,7 @@ namespace Atlas.Gameplay.Usables
 		private bool _charStartUse;
 		private float _startUseSlerpTimer;
 		private float _startUseSlerpTime;
-		private const float _rotateTime = 0.3;
+		private const float _rotateTime = 0.3f;
 		private float _rotateTimer;
 		private float _transitionToInFlightSpeedStartTime;
 		private float _transitionToEndStartTime;

@@ -1,8 +1,3 @@
-using System;
-using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
-
 namespace Core.Networking
 {
 	public static class NetworkConstants
@@ -21,13 +16,18 @@ namespace Core.Networking
 		public const int QuickPlayVoteTimeoutInMs = 6000;
 		public const int ForceEventEndTimeInMs = 20000;
 		public const int EventAutoContinueTimeInMs = 7000;
-		public const float LobbyToVotingDelaySec = 3;
-		public const float MaxWaitForHostConfigInSec = 10;
+		public const float LobbyToVotingDelaySec = 3f;
+		public const float MaxWaitForHostConfigInSec = 10f;
 		public static float MaxWaitForMatch;
 		public const int MigrationLongWaitTime = 3000;
 		public const int MigrationShortWaitTime = 1000;
 		public const int SavedMigrationFrames = 200;
 		public const float MaxGhostingTimeSec = 0.21f;
 		public const int MaxMaps = 100;
+
+		static NetworkConstants()
+		{
+			MaxWaitForMatch = 45f;
+		}
 	}
 }

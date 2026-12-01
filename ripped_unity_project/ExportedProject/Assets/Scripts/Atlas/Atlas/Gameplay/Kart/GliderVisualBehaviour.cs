@@ -35,5 +35,9 @@ namespace Atlas.Gameplay.Kart
 				_rightTrailGameObject.SetActive(enabled);
 			}
 		}
+
+		public void SetGliderShadowActive(bool active)
+		{
+		}
 	}
 }

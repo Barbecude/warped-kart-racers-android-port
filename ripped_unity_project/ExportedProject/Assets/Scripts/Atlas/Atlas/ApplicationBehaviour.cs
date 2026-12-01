@@ -487,10 +487,10 @@ namespace Atlas
 		private IEnumerator StartGame()
 		{
 			FTUEStageDefinition ftueStage = _FTUEManager.GetCurrentStage();
-			if (ftueStage != null && ftueStage.GameContextDefinition != null)
+			if (ftueStage != null && ftueStage.GameContextDefinition.Definition != null)
 			{
-				IContextInfo ftueInfo = ContextManagerExtensions.ContextToInfoBase(ftueStage.GameContextDefinition, ftueStage.EventDefinition);
-				_contextManager.RequestContextChange(ftueStage.GameContextDefinition.ContextName, ftueInfo);
+				IContextInfo ftueInfo = ContextManagerExtensions.ContextToInfoBase(ftueStage.GameContextDefinition.Definition, ftueStage.EventDefinition.Definition);
+				_contextManager.RequestContextChange(ftueStage.GameContextDefinition.Definition.GameContextName, ftueInfo);
 			}
 			else
 			{
@@ -519,9 +519,9 @@ namespace Atlas
 		private void StartMusic()
 		{
 			FTUEStageDefinition stage = _FTUEManager.GetCurrentStage();
-			if (stage != null && stage.GameContextDefinition != null)
+			if (stage != null && stage.GameContextDefinition.Definition != null)
 			{
-				_musicManager.PlayBaseLayerMusic(stage.EventDefinition.MapDefinitionRef);
+				_musicManager.PlayBaseLayerMusic(stage.EventDefinition.Definition.MapDefinitionRef.Definition);
 			}
 			else
 			{

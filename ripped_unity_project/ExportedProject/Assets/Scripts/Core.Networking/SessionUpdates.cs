@@ -1,6 +1,6 @@
 namespace Core.Networking
 {
-	public enum SessionUpdates
+	public enum SessionUpdates : byte
 	{
 		NONE = 0,
 		ClientSessionInfo = 1,

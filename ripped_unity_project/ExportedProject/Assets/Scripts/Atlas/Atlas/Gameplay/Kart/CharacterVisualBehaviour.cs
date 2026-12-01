@@ -27,9 +27,11 @@ namespace Atlas.Gameplay.Kart
 		private ParticleSystem _dizzyParticleSystem;
 
 		public Transform RightHandAttachTransform => _rightHandAttachTransform;
+		public Transform HandTransform => _rightHandAttachTransform;
 		public Transform LeftHandAttachTransform => _leftHandAttachTransform;
 		public CameraAdaptiveBlendShapesBehaviour CameraAdaptiveBlendShapesBehaviour => _cameraAdaptiveBlendShapesBehaviour;
 		public bool HasOwnSteeringWheel => _hasOwnSteeringWheel;
+		public bool HideSteeringWheel => _hasOwnSteeringWheel;
 		public AnimatorOverrideController KartAnimatorOverride => _kartAnimatorOverride;
 		public bool AnimFinished => _animator.GetBool(AnimFinishedState);
 		public ParticleSystem DizzyParticleSystem => _dizzyParticleSystem;

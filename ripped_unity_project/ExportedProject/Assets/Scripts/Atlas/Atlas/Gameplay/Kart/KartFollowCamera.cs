@@ -83,21 +83,21 @@ namespace Atlas.Gameplay.Kart
 				_kartSpeedRatio = _kartPhysics.Body.Speed / _kartPhysics.Handling.SpeedHardCap;
 
 				float driftTarget = _kartPhysics.Body.Drifting;
-				float driftDelayFrom = GetSpeedInterpolatedValue(in _config.DriftParams.DelayFrom);
-				float driftDelayTo = GetSpeedInterpolatedValue(in _config.DriftParams.DelayTo);
+				float driftDelayFrom = GetSpeedInterpolatedValue(_config.DriftParams.DelayFrom);
+				float driftDelayTo = GetSpeedInterpolatedValue(_config.DriftParams.DelayTo);
 
 				float boostTarget = _kartPhysics.Body.Boosting;
-				float boostDelayFrom = GetSpeedInterpolatedValue(in _config.BoostParams.DelayFrom);
-				float boostDelayTo = GetSpeedInterpolatedValue(in _config.BoostParams.DelayTo);
+				float boostDelayFrom = GetSpeedInterpolatedValue(_config.BoostParams.DelayFrom);
+				float boostDelayTo = GetSpeedInterpolatedValue(_config.BoostParams.DelayTo);
 
 				bool reversing = (_collisionCooldownTimer == 0f) ? IsReversing : _reverseAtCollision;
 				float reverseTarget = reversing ? 1f : 0f;
-				float reverseDelayFrom = GetSpeedInterpolatedValue(in _config.ReverseParams.DelayFrom);
-				float reverseDelayTo = GetSpeedInterpolatedValue(in _config.ReverseParams.DelayTo);
+				float reverseDelayFrom = GetSpeedInterpolatedValue(_config.ReverseParams.DelayFrom);
+				float reverseDelayTo = GetSpeedInterpolatedValue(_config.ReverseParams.DelayTo);
 
 				float glidingTarget = _kartPhysics.Body.Gliding ? 1f : 0f;
-				float glidingDelayFrom = GetSpeedInterpolatedValue(in _config.GlidingParams.DelayFrom);
-				float glidingDelayTo = GetSpeedInterpolatedValue(in _config.GlidingParams.DelayTo);
+				float glidingDelayFrom = GetSpeedInterpolatedValue(_config.GlidingParams.DelayFrom);
+				float glidingDelayTo = GetSpeedInterpolatedValue(_config.GlidingParams.DelayTo);
 
 				_config.DriftParams.Ratio = Mathf.Lerp(driftTarget, _config.DriftParams.Ratio, (1f - driftTarget) * driftDelayFrom + driftTarget * driftDelayTo);
 				_config.BoostParams.Ratio = Mathf.Lerp(boostTarget, _config.BoostParams.Ratio, (1f - boostTarget) * boostDelayFrom + boostTarget * boostDelayTo);
@@ -131,9 +131,9 @@ namespace Atlas.Gameplay.Kart
 
 				float faceAngle = Vector3.SignedAngle(Vector3.forward, kartForward, Vector3.up);
 				float velAngle = Vector3.SignedAngle(Vector3.forward, velDir, Vector3.up);
-				float faceToVelRatio = GetSpeedInterpolatedValue(in _currentParams.FaceToVelocityRatio);
+				float faceToVelRatio = GetSpeedInterpolatedValue(_currentParams.FaceToVelocityRatio);
 				float targetYaw = CalculateDelayedAngle(velAngle, faceAngle, faceToVelRatio);
-				float yawDelay = GetSpeedInterpolatedValue(in _currentParams.YawDelay);
+				float yawDelay = GetSpeedInterpolatedValue(_currentParams.YawDelay);
 				_currentYaw = CalculateDelayedAngle(_currentYaw, targetYaw, yawDelay);
 
 				if (_collisionCooldownTimer > 0f)
@@ -182,7 +182,7 @@ namespace Atlas.Gameplay.Kart
 			{
 				_virtualFollowCameraTransform.localPosition = _camPosition;
 				_virtualFollowCameraTransform.localRotation = _camRotation;
-				_virtualFollowCamera.FieldOfView = GetSpeedInterpolatedValue(in _currentParams.FieldOfView);
+				_virtualFollowCamera.FieldOfView = GetSpeedInterpolatedValue(_currentParams.FieldOfView);
 			}
 		}
 
@@ -216,7 +216,7 @@ namespace Atlas.Gameplay.Kart
 			_followTargetYawOffset = Mathf.Lerp(_followTargetYawOffset, targetOffset, _config.FollowTargetDamping);
 		}
 
-		private float GetSpeedInterpolatedValue(in Vector2 value)
+		private float GetSpeedInterpolatedValue(Vector2 value)
 		{
 			return Mathf.Lerp(value.x, value.y, _kartSpeedRatio);
 		}

@@ -1,0 +1,4306 @@
+================ Replicator ================
+// Namespace: Core.Services
+public class Replicator : MonoBehaviour // TypeDefIndex: 7818
+{
+	// Fields
+	private Internal client; // 0x18
+	private ReplicatorProviderEsq provider; // 0x20
+	private ulong cookie; // 0x28
+	private uint previousSyncId; // 0x30
+	[TooltipAttribute] // RVA: 0x51618 Offset: 0x51618 VA: 0x51618
+	public Collider Collider; // 0x38
+	[TooltipAttribute] // RVA: 0x51650 Offset: 0x51650 VA: 0x51650
+	public uint SyncId; // 0x40
+	[TooltipAttribute] // RVA: 0x51688 Offset: 0x51688 VA: 0x51688
+	public bool SyncOwner; // 0x44
+	[TooltipAttribute] // RVA: 0x516C0 Offset: 0x516C0 VA: 0x516C0
+	public SyncCategory SyncCategory; // 0x45
+	[TooltipAttribute] // RVA: 0x516F8 Offset: 0x516F8 VA: 0x516F8
+	public short SyncInstanceId; // 0x46
+	[TooltipAttribute] // RVA: 0x51730 Offset: 0x51730 VA: 0x51730
+	public ulong SyncCookie; // 0x48
+	[TooltipAttribute] // RVA: 0x51768 Offset: 0x51768 VA: 0x51768
+	public float SnapTime; // 0x50
+	public bool PredictionEnabled; // 0x54
+	public bool FloorClampEnabled; // 0x55
+	public bool SimulateFlyingEnabled; // 0x56
+
+	// Properties
+	public ulong LatestCookie { get; }
+	public bool IsReplicating { get; }
+	public ulong ViewID { get; }
+	public Vector3 LatestLocalPosition { get; }
+	public Quaternion LatestLocalRotation { get; }
+	public Vector3 LatestPosition { get; }
+	public Quaternion LatestRotation { get; }
+	public Vector3 LastKnownPosition { get; }
+	public Quaternion LastKnownRotation { get; }
+	public bool VelocityOnlyMode { get; }
+	public Vector3 RigidBodyVelocity { get; }
+
+	// Methods
+
+	// RVA: 0x167F014 Offset: 0x167F014 VA: 0x167F014
+	public ulong get_LatestCookie() { }
+
+	// RVA: 0x167F01C Offset: 0x167F01C VA: 0x167F01C
+	public bool get_IsReplicating() { }
+
+	// RVA: 0x167F03C Offset: 0x167F03C VA: 0x167F03C
+	public ulong get_ViewID() { }
+
+	// RVA: 0x167F064 Offset: 0x167F064 VA: 0x167F064
+	public Vector3 get_LatestLocalPosition() { }
+
+	// RVA: 0x167F154 Offset: 0x167F154 VA: 0x167F154
+	public Quaternion get_LatestLocalRotation() { }
+
+	// RVA: 0x167F198 Offset: 0x167F198 VA: 0x167F198
+	public Vector3 get_LatestPosition() { }
+
+	// RVA: 0x167F1B4 Offset: 0x167F1B4 VA: 0x167F1B4
+	public Quaternion get_LatestRotation() { }
+
+	// RVA: 0x167F1D0 Offset: 0x167F1D0 VA: 0x167F1D0
+	public Vector3 get_LastKnownPosition() { }
+
+	// RVA: 0x167F1EC Offset: 0x167F1EC VA: 0x167F1EC
+	public Quaternion get_LastKnownRotation() { }
+
+	// RVA: 0x167F208 Offset: 0x167F208 VA: 0x167F208
+	public bool get_VelocityOnlyMode() { }
+
+	// RVA: 0x167F228 Offset: 0x167F228 VA: 0x167F228
+	public void EnableReducedMode() { }
+
+	// RVA: 0x167F248 Offset: 0x167F248 VA: 0x167F248
+	public Vector3 get_RigidBodyVelocity() { }
+
+	// RVA: 0x167F264 Offset: 0x167F264 VA: 0x167F264
+	public void UpdateTransform(ReplicatorUpdateParams updateParams) { }
+
+	// RVA: 0x167FF88 Offset: 0x167FF88 VA: 0x167FF88
+	public void Clear() { }
+
+	// RVA: 0x1680028 Offset: 0x1680028 VA: 0x1680028 Slot: 3
+	public override string ToString() { }
+
+	// RVA: 0x1680450 Offset: 0x1680450 VA: 0x1680450
+	private void Start() { }
+
+	// RVA: 0x1680664 Offset: 0x1680664 VA: 0x1680664
+	private void Initialise() { }
+
+	// RVA: 0x16809F0 Offset: 0x16809F0 VA: 0x16809F0
+	private void OnDestroy() { }
+
+	// RVA: 0x1680B5C Offset: 0x1680B5C VA: 0x1680B5C
+	private void OnUpdateReplicatorData(ReplicatorOutput output) { }
+
+	// RVA: 0x1680BEC Offset: 0x1680BEC VA: 0x1680BEC
+	private bool ShouldSend() { }
+
+	// RVA: 0x1680DFC Offset: 0x1680DFC VA: 0x1680DFC
+	private bool ShouldReceive(ulong viewId) { }
+
+	// RVA: 0x1680E68 Offset: 0x1680E68 VA: 0x1680E68
+	private void OnReplicatorStream(ulong viewId, int time, ReplicatorStream data) { }
+
+	// RVA: 0x1681350 Offset: 0x1681350 VA: 0x1681350
+	public void .ctor() { }
+
+	[CompilerGeneratedAttribute] // RVA: 0x52D78 Offset: 0x52D78 VA: 0x52D78
+	// RVA: 0x1681358 Offset: 0x1681358 VA: 0x1681358
+	private void <Start>b__40_1() { }
+}
+
+
+================ NetworkSession ================
+// Namespace: Core.Networking
+public abstract class NetworkSession // TypeDefIndex: 8883
+{
+	// Fields
+	public NetworkDelegates Delegates; // 0x10
+	public NetworkServicesOutput NetworkOutput; // 0x18
+	public NetworkServicesInput NetworkInput; // 0x20
+	private ServicesManager Services; // 0x28
+	protected FlatBufferBuilder Builder; // 0x30
+	protected List<NetworkCar> OutCarUpdates; // 0x38
+	protected List<NetworkCar> InCarUpdates; // 0x40
+	protected List<NetworkUsable> InUsableUpdates; // 0x48
+	protected List<NetworkUsable> OutUsableUpdates; // 0x50
+	protected List<NetworkPlayer> NetworkPlayers; // 0x58
+	protected List<NetworkVote> NetworkVotes; // 0x60
+	protected List<NetworkScore> EventScore; // 0x68
+	protected List<NetworkEventStanding> FinishedPlayers; // 0x70
+	protected List<NetworkSpawnPosition> SpawnPositions; // 0x78
+	protected NetworkState State; // 0x80
+	protected NetworkMigrationManager NetworkMigrationManager; // 0xA0
+	protected NetworkGameMode CurrentNetworkGameMode; // 0xA8
+	protected NetworkTournament Tournament; // 0xD0
+	protected bool IsVoteActive; // 0xF0
+	protected NetworkSessionTime EndOfVoteTimeStamp; // 0xF8
+	protected NetworkSessionTime LocalPlayerFinishedCallTime; // 0x110
+	protected NetworkSessionTime ForceEventEndTimeStamp; // 0x128
+	protected NetworkEventStanding LocalPlayerFinishStanding; // 0x140
+	protected bool HasLocalPlayerFinished; // 0x168
+	protected bool HasRequestedLocalPlayerFinished; // 0x169
+	protected bool HasRequestedResults; // 0x16A
+	protected bool HasRequestedLoadingDone; // 0x16B
+	protected NetworkEventResult NetworkEventResult; // 0x170
+	protected NetworkVoteUpdate NetworkVoteUpdate; // 0x178
+	protected bool EventComplete; // 0x180
+	protected bool IsSinglePlayer; // 0x181
+	private ReadOnlyCollection<NetworkPlayer> _readOnlyNetworkPlayers; // 0x188
+	private List<NetworkPlayer> _sortedNetworkPlayerList; // 0x190
+	private int _localPlayerIndexCache; // 0x198
+	private bool _isValid; // 0x19C
+	private int _epoch; // 0x1A0
+	private int _previousTick; // 0x1A4
+	private int _previousLocalTick; // 0x1A8
+	private NetworkSessionId _id; // 0x1B0
+	[CompilerGeneratedAttribute] // RVA: 0x4CB70 Offset: 0x4CB70 VA: 0x4CB70
+	private bool <PauseTime>k__BackingField; // 0x1B8
+	[CompilerGeneratedAttribute] // RVA: 0x4CB80 Offset: 0x4CB80 VA: 0x4CB80
+	private bool <PauseTimeOverride>k__BackingField; // 0x1B9
+
+	// Properties
+	public bool PauseTime { get; set; }
+	public bool PauseTimeOverride { get; set; }
+	public int LocalPlayerIndexCache { get; }
+
+	// Methods
+
+	[CompilerGeneratedAttribute] // RVA: 0x4CD00 Offset: 0x4CD00 VA: 0x4CD00
+	// RVA: 0x165CCF4 Offset: 0x165CCF4 VA: 0x165CCF4
+	public bool get_PauseTime() { }
+
+	[CompilerGeneratedAttribute] // RVA: 0x4CD10 Offset: 0x4CD10 VA: 0x4CD10
+	// RVA: 0x165CCFC Offset: 0x165CCFC VA: 0x165CCFC
+	public void set_PauseTime(bool value) { }
+
+	[CompilerGeneratedAttribute] // RVA: 0x4CD20 Offset: 0x4CD20 VA: 0x4CD20
+	// RVA: 0x165CD04 Offset: 0x165CD04 VA: 0x165CD04
+	public bool get_PauseTimeOverride() { }
+
+	[CompilerGeneratedAttribute] // RVA: 0x4CD30 Offset: 0x4CD30 VA: 0x4CD30
+	// RVA: 0x165CD0C Offset: 0x165CD0C VA: 0x165CD0C
+	public void set_PauseTimeOverride(bool value) { }
+
+	// RVA: 0x165CD14 Offset: 0x165CD14 VA: 0x165CD14
+	public int get_LocalPlayerIndexCache() { }
+
+	// RVA: 0x165CD1C Offset: 0x165CD1C VA: 0x165CD1C
+	public void Init(ServicesManager servicesManager) { }
+
+	// RVA: 0x165D268 Offset: 0x165D268 VA: 0x165D268
+	public void Init(bool singlePlayer) { }
+
+	// RVA: 0x165CFB0 Offset: 0x165CFB0 VA: 0x165CFB0
+	private void InitInternal(string description, string id, int epoch) { }
+
+	// RVA: 0x165CE48 Offset: 0x165CE48 VA: 0x165CE48
+	private void InitDisconnectHandlers() { }
+
+	// RVA: 0x165D438 Offset: 0x165D438 VA: 0x165D438
+	private void DeInitDisconnectHandlers() { }
+
+	// RVA: 0x165D5A0 Offset: 0x165D5A0 VA: 0x165D5A0
+	public void Init(NetworkSession session, ServicesManager services) { }
+
+	// RVA: 0x165DD2C Offset: 0x165DD2C VA: 0x165DD2C Slot: 3
+	public override string ToString() { }
+
+	// RVA: 0x165DD50 Offset: 0x165DD50 VA: 0x165DD50
+	public void DeInit() { }
+
+	// RVA: 0x165DDA8 Offset: 0x165DDA8 VA: 0x165DDA8 Slot: 4
+	public virtual void Ping(bool reliable) { }
+
+	// RVA: 0x165DDAC Offset: 0x165DDAC VA: 0x165DDAC Slot: 5
+	public virtual void Update(IUpdateParams updateParams) { }
+
+	// RVA: 0x165E438 Offset: 0x165E438 VA: 0x165E438 Slot: 6
+	public virtual void LateUpdate() { }
+
+	// RVA: 0x165E25C Offset: 0x165E25C VA: 0x165E25C
+	public NetworkSessionTime Now() { }
+
+	// RVA: 0x165D410 Offset: 0x165D410 VA: 0x165D410
+	private NetworkSessionTime UpdateNow(int tick) { }
+
+	// RVA: 0x1658210 Offset: 0x1658210 VA: 0x1658210
+	public NetworkSessionTime CreateTime(int tick) { }
+
+	// RVA: 0x165D240 Offset: 0x165D240 VA: 0x165D240
+	public NetworkSessionTime CreateInvalidTime() { }
+
+	// RVA: 0x165E4C0 Offset: 0x165E4C0 VA: 0x165E4C0
+	public bool IsValid() { }
+
+	// RVA: 0x165E4C8 Offset: 0x165E4C8 VA: 0x165E4C8
+	public NetworkStateType GetNetworkStateType() { }
+
+	// RVA: 0x165E4D0 Offset: 0x165E4D0 VA: 0x165E4D0
+	public bool IsEventCompleted() { }
+
+	// RVA: 0x165E4D8 Offset: 0x165E4D8 VA: 0x165E4D8
+	public NetworkMigrationManager GetNetworkMigrationManager() { }
+
+	// RVA: 0x165E4E0 Offset: 0x165E4E0 VA: 0x165E4E0
+	public void SetToHostConfigCompletedState() { }
+
+	// RVA: 0x165E500 Offset: 0x165E500 VA: 0x165E500
+	public void SetToEventStartedState() { }
+
+	// RVA: 0x165E520 Offset: 0x165E520 VA: 0x165E520
+	public NetworkTournament GetTournamentData() { }
+
+	// RVA: 0x165E52C Offset: 0x165E52C VA: 0x165E52C
+	public bool IsFirstRoundOfTournament() { }
+
+	// RVA: 0x165E580 Offset: 0x165E580 VA: 0x165E580
+	public bool IsLastRoundOfTournament() { }
+
+	// RVA: 0x165E5D4 Offset: 0x165E5D4 VA: 0x165E5D4
+	public List<NetworkSpawnPosition> GetSpawnPositions() { }
+
+	// RVA: 0x165E828 Offset: 0x165E828 VA: 0x165E828
+	public List<NetworkEventStanding> GetFinishedPlayers() { }
+
+	// RVA: 0x165E830 Offset: 0x165E830 VA: 0x165E830
+	public List<NetworkVoteHistory> GetTournamentVoteHistory() { }
+
+	// RVA: 0x165E838 Offset: 0x165E838 VA: 0x165E838
+	public NetworkVoteHistory GetTournamentVoteHistory(int round) { }
+
+	// RVA: 0x165E8DC Offset: 0x165E8DC VA: 0x165E8DC
+	public NetworkSessionTime GetEventForceEndTimeStamp() { }
+
+	// RVA: 0x165E8F4 Offset: 0x165E8F4 VA: 0x165E8F4
+	public NetworkEventResult GetEventResults() { }
+
+	// RVA: 0x165E8FC Offset: 0x165E8FC VA: 0x165E8FC
+	public void AddOutgoingCarUpdate(NetworkCar carUpdate) { }
+
+	// RVA: 0x165E974 Offset: 0x165E974 VA: 0x165E974
+	public List<NetworkCar> GetIncomingCarUpdates() { }
+
+	// RVA: 0x165E97C Offset: 0x165E97C VA: 0x165E97C
+	public List<NetworkUsable> GetIncomingUsableUpdates() { }
+
+	// RVA: 0x165E984 Offset: 0x165E984 VA: 0x165E984
+	public void AddOutgoingUsableUpdate(NetworkUsable networkUsable) { }
+
+	// RVA: 0x165EA0C Offset: 0x165EA0C VA: 0x165EA0C Slot: 7
+	public virtual void SetPlayers(List<NetworkPlayer> players) { }
+
+	// RVA: 0x165EA80 Offset: 0x165EA80 VA: 0x165EA80
+	public ReadOnlyCollection<NetworkPlayer> GetPlayers() { }
+
+	// RVA: 0x165EA88 Offset: 0x165EA88 VA: 0x165EA88
+	public List<NetworkPlayer> GetSortedPlayers() { }
+
+	// RVA: 0x165EA90 Offset: 0x165EA90 VA: 0x165EA90
+	public bool IsHost() { }
+
+	// RVA: 0x165D950 Offset: 0x165D950 VA: 0x165D950
+	public NetworkPlayer GetLocalPlayer() { }
+
+	// RVA: 0x165EAB8 Offset: 0x165EAB8 VA: 0x165EAB8
+	public NetworkPlayer GetPlayer(uint syncId) { }
+
+	// RVA: 0x165EC58 Offset: 0x165EC58 VA: 0x165EC58
+	public int NumberOfRealPlayers() { }
+
+	// RVA: 0x165ED50 Offset: 0x165ED50 VA: 0x165ED50
+	public bool IsOnlyHumanPlayer() { }
+
+	// RVA: 0x165ED6C Offset: 0x165ED6C VA: 0x165ED6C
+	public ReadOnlyCollection<NetworkVote> HostGetCurrentVotes() { }
+
+	// RVA: 0x165EDC0 Offset: 0x165EDC0 VA: 0x165EDC0 Slot: 8
+	public virtual void SendHostMigrationState() { }
+
+	// RVA: 0x165EDC4 Offset: 0x165EDC4 VA: 0x165EDC4 Slot: 9
+	public virtual void SetVoteOptions(short firstMapKey, short firstGameModeKey, short secondMapKey, short secondGameModeKey, int voteDurationInMs) { }
+
+	// RVA: 0x165EDC8 Offset: 0x165EDC8 VA: 0x165EDC8 Slot: 10
+	public virtual void CastVote(NetworkPlayer fromPlayer, short data) { }
+
+	// RVA: 0x165EDCC Offset: 0x165EDCC VA: 0x165EDCC Slot: 11
+	public virtual void CastVotes(List<NetworkVote> votes) { }
+
+	// RVA: 0x165EDD0 Offset: 0x165EDD0 VA: 0x165EDD0 Slot: 12
+	public virtual void SetVoteResult(short mapKey, short gameModeKey) { }
+
+	// RVA: 0x165EDD4 Offset: 0x165EDD4 VA: 0x165EDD4
+	public void AddEventScore(NetworkScore score) { }
+
+	// RVA: 0x165EE40 Offset: 0x165EE40 VA: 0x165EE40 Slot: 13
+	public virtual void RequestUsableFromHost(short usableTableKey) { }
+
+	// RVA: 0x165EE44 Offset: 0x165EE44 VA: 0x165EE44 Slot: 14
+	public virtual void RespondToUsableRequest(short usableDefinitionKey, NetworkPlayer toPlayer) { }
+
+	// RVA: 0x165EE48 Offset: 0x165EE48 VA: 0x165EE48 Slot: 15
+	public virtual void RequestResultsFinished() { }
+
+	// RVA: 0x165EE4C Offset: 0x165EE4C VA: 0x165EE4C Slot: 16
+	public virtual void RequestGameModeLoaded() { }
+
+	// RVA: -1 Offset: -1 Slot: 17
+	public abstract void RequestOwnedPlayerFinished(NetworkPlayer player, float splinePosition, uint finalScore = 0, bool dnf = False, NetworkSessionTime timeStamp);
+
+	// RVA: 0x165EE50 Offset: 0x165EE50 VA: 0x165EE50
+	public NetworkSessionTime GetVoteEndTime() { }
+
+	// RVA: 0x165EE68 Offset: 0x165EE68 VA: 0x165EE68
+	public void SetMigrationStartTime(NetworkSessionTime time) { }
+
+	// RVA: 0x165EEA4 Offset: 0x165EEA4 VA: 0x165EEA4
+	public void DebugResetFinishedPlayers(int placement) { }
+
+	// RVA: 0x165F26C Offset: 0x165F26C VA: 0x165F26C Slot: 18
+	protected virtual void OnSessionPlayerDisconnected(Player player) { }
+
+	// RVA: 0x165F8C4 Offset: 0x165F8C4 VA: 0x165F8C4
+	protected void OnMigrationSynced(NetworkSessionTime resumeTime, uint delta) { }
+
+	// RVA: 0x165FBBC Offset: 0x165FBBC VA: 0x165FBBC
+	protected void AddScoreToTournament(NetworkScore score) { }
+
+	// RVA: 0x165DA68 Offset: 0x165DA68 VA: 0x165DA68
+	private void SortNetworkPlayers() { }
+
+	// RVA: 0x165FD2C Offset: 0x165FD2C VA: 0x165FD2C
+	private void OnDisconnected(DisconnectCause disconnectCause) { }
+
+	// RVA: 0x165FDC4 Offset: 0x165FDC4 VA: 0x165FDC4
+	public void Invalidate(string reason) { }
+
+	// RVA: 0x165FDCC Offset: 0x165FDCC VA: 0x165FDCC
+	public void SetTimePaused(bool paused) { }
+
+	// RVA: 0x165FDF0 Offset: 0x165FDF0 VA: 0x165FDF0
+	public void OnSinglePlayerApplicationUnpaused() { }
+
+	// RVA: 0x165FE18 Offset: 0x165FE18 VA: 0x165FE18
+	protected void OnClientUsable(ClientUpdateHolder clientUpdate, uint syncId) { }
+
+	// RVA: 0x1660204 Offset: 0x1660204 VA: 0x1660204
+	protected void .ctor() { }
+}
+
+
+================ KartVisualSettingsDefinition ================
+// Namespace: 
+[CreateAssetMenuAttribute] // RVA: 0x24130 Offset: 0x24130 VA: 0x24130
+public class KartVisualSettingsDefinition : Definition // TypeDefIndex: 9035
+{
+	// Fields
+	[SerializeField] // RVA: 0x26200 Offset: 0x26200 VA: 0x26200
+	[HeaderAttribute] // RVA: 0x26200 Offset: 0x26200 VA: 0x26200
+	private float _wheelRotationSpeedFactor; // 0x20
+	[TooltipAttribute] // RVA: 0x2624C Offset: 0x2624C VA: 0x2624C
+	[SerializeField] // RVA: 0x2624C Offset: 0x2624C VA: 0x2624C
+	private float _wheelVerticalMaxOffset; // 0x24
+	[SerializeField] // RVA: 0x26298 Offset: 0x26298 VA: 0x26298
+	private KartVisualSettingsDefinition.KartWheelAngleVisualParams _wheelAngleVisualParams; // 0x28
+	[SerializeField] // RVA: 0x262A8 Offset: 0x262A8 VA: 0x262A8
+	private Color _wheelSmokeTrailColorDefault; // 0x40
+	[SerializeField] // RVA: 0x262B8 Offset: 0x262B8 VA: 0x262B8
+	private KartVisualSettingsDefinition.SmokeTrailColor[] _wheelSmokeTrailColors; // 0x50
+	[SerializeField] // RVA: 0x262C8 Offset: 0x262C8 VA: 0x262C8
+	[TooltipAttribute] // RVA: 0x262C8 Offset: 0x262C8 VA: 0x262C8
+	[HeaderAttribute] // RVA: 0x262C8 Offset: 0x262C8 VA: 0x262C8
+	[RangeAttribute] // RVA: 0x262C8 Offset: 0x262C8 VA: 0x262C8
+	private float _kartVisualOffsetSpeedLerpRatio; // 0x58
+	[SerializeField] // RVA: 0x26350 Offset: 0x26350 VA: 0x26350
+	private float _kartVisualMaxYOffset; // 0x5C
+	[SerializeField] // RVA: 0x26360 Offset: 0x26360 VA: 0x26360
+	[MinAttribute] // RVA: 0x26360 Offset: 0x26360 VA: 0x26360
+	[TooltipAttribute] // RVA: 0x26360 Offset: 0x26360 VA: 0x26360
+	[HeaderAttribute] // RVA: 0x26360 Offset: 0x26360 VA: 0x26360
+	private float _kartVisualAnimationSideSneerCooldown; // 0x60
+	[MinAttribute] // RVA: 0x263E4 Offset: 0x263E4 VA: 0x263E4
+	[TooltipAttribute] // RVA: 0x263E4 Offset: 0x263E4 VA: 0x263E4
+	[SerializeField] // RVA: 0x263E4 Offset: 0x263E4 VA: 0x263E4
+	private float _kartVisualAnimationOvertakingCooldown; // 0x64
+	[TooltipAttribute] // RVA: 0x26444 Offset: 0x26444 VA: 0x26444
+	[SerializeField] // RVA: 0x26444 Offset: 0x26444 VA: 0x26444
+	[MinAttribute] // RVA: 0x26444 Offset: 0x26444 VA: 0x26444
+	private float _kartVisualAnimationOvertakenCooldown; // 0x68
+	[TooltipAttribute] // RVA: 0x264A4 Offset: 0x264A4 VA: 0x264A4
+	[SerializeField] // RVA: 0x264A4 Offset: 0x264A4 VA: 0x264A4
+	[MinAttribute] // RVA: 0x264A4 Offset: 0x264A4 VA: 0x264A4
+	private float _maxLandingForceVerticalVelocity; // 0x6C
+	[SerializeField] // RVA: 0x26504 Offset: 0x26504 VA: 0x26504
+	private KartVisualSettingsDefinition.KartShadingParams _hitInvulnShading; // 0x70
+	[SerializeField] // RVA: 0x26514 Offset: 0x26514 VA: 0x26514
+	private KartVisualSettingsDefinition.KartShadingParams _superShieldShading; // 0xB0
+	[SerializeField] // RVA: 0x26524 Offset: 0x26524 VA: 0x26524
+	private float superShieldShadingRampUpTime; // 0xF0
+	[SerializeField] // RVA: 0x26534 Offset: 0x26534 VA: 0x26534
+	private KartVisualSettingsDefinition.KartShadingParams _normalShieldShading; // 0xF4
+	[SerializeField] // RVA: 0x26544 Offset: 0x26544 VA: 0x26544
+	private float _normalShieldShadingRampUpTime; // 0x134
+	[SerializeField] // RVA: 0x26554 Offset: 0x26554 VA: 0x26554
+	private KartVisualSettingsDefinition.KartSteeringVisualParams _kartSteeringVisualParams; // 0x138
+
+	// Properties
+	public float WheelRotationSpeedFactor { get; }
+	public float WheelVerticalMaxOffset { get; }
+	public KartVisualSettingsDefinition.KartWheelAngleVisualParams WheelAngleVisualParameters { get; }
+	public float KartVisualOffsetSpeedLerpRatio { get; }
+	public float KartVisualMaxYOffset { get; }
+	public float KartVisualAnimationSideSneerCooldown { get; }
+	public float KartVisualAnimationOvertakingCooldown { get; }
+	public float KartVisualAnimationOvertakenCooldown { get; }
+	public float MaxLandingForceVerticalVelocity { get; }
+	public KartVisualSettingsDefinition.KartShadingParams HitInvulnShading { get; }
+	public KartVisualSettingsDefinition.KartShadingParams SuperShieldShading { get; }
+	public KartVisualSettingsDefinition.KartShadingParams NormalShieldShading { get; }
+	public float SuperShieldShadingRampUpTime { get; }
+	public float NormalShieldShadingRampUpTime { get; }
+	public KartVisualSettingsDefinition.KartSteeringVisualParams KartSteeringVisualParameters { get; }
+
+	// Methods
+
+	// RVA: 0x15EBA1C Offset: 0x15EBA1C VA: 0x15EBA1C
+	public float get_WheelRotationSpeedFactor() { }
+
+	// RVA: 0x15EBA24 Offset: 0x15EBA24 VA: 0x15EBA24
+	public float get_WheelVerticalMaxOffset() { }
+
+	// RVA: 0x15EBA2C Offset: 0x15EBA2C VA: 0x15EBA2C
+	public KartVisualSettingsDefinition.KartWheelAngleVisualParams get_WheelAngleVisualParameters() { }
+
+	// RVA: 0x15EBA40 Offset: 0x15EBA40 VA: 0x15EBA40
+	public float get_KartVisualOffsetSpeedLerpRatio() { }
+
+	// RVA: 0x15EBA48 Offset: 0x15EBA48 VA: 0x15EBA48
+	public float get_KartVisualMaxYOffset() { }
+
+	// RVA: 0x15EBA50 Offset: 0x15EBA50 VA: 0x15EBA50
+	public float get_KartVisualAnimationSideSneerCooldown() { }
+
+	// RVA: 0x15EBA58 Offset: 0x15EBA58 VA: 0x15EBA58
+	public float get_KartVisualAnimationOvertakingCooldown() { }
+
+	// RVA: 0x15EBA60 Offset: 0x15EBA60 VA: 0x15EBA60
+	public float get_KartVisualAnimationOvertakenCooldown() { }
+
+	// RVA: 0x15EBA68 Offset: 0x15EBA68 VA: 0x15EBA68
+	public float get_MaxLandingForceVerticalVelocity() { }
+
+	// RVA: 0x15EBA70 Offset: 0x15EBA70 VA: 0x15EBA70
+	public KartVisualSettingsDefinition.KartShadingParams get_HitInvulnShading() { }
+
+	// RVA: 0x15EBA84 Offset: 0x15EBA84 VA: 0x15EBA84
+	public KartVisualSettingsDefinition.KartShadingParams get_SuperShieldShading() { }
+
+	// RVA: 0x15EBA98 Offset: 0x15EBA98 VA: 0x15EBA98
+	public KartVisualSettingsDefinition.KartShadingParams get_NormalShieldShading() { }
+
+	// RVA: 0x15EBAB4 Offset: 0x15EBAB4 VA: 0x15EBAB4
+	public float get_SuperShieldShadingRampUpTime() { }
+
+	// RVA: 0x15EBABC Offset: 0x15EBABC VA: 0x15EBABC
+	public float get_NormalShieldShadingRampUpTime() { }
+
+	// RVA: 0x15EBAC4 Offset: 0x15EBAC4 VA: 0x15EBAC4
+	public KartVisualSettingsDefinition.KartSteeringVisualParams get_KartSteeringVisualParameters() { }
+
+	// RVA: 0x15E5918 Offset: 0x15E5918 VA: 0x15E5918
+	public Color GetWheelSmokeTrailColor(in AestheticSurfaceType surfaceType) { }
+
+	// RVA: 0x15EBAD8 Offset: 0x15EBAD8 VA: 0x15EBAD8
+	public void .ctor() { }
+}
+
+
+================ KartFollowCamera ================
+// Namespace: Atlas.Gameplay.Kart
+public class KartFollowCamera // TypeDefIndex: 9929
+{
+	// Fields
+	private KartFollowCameraConfig _config; // 0x10
+	private VirtualCamera _virtualFollowCamera; // 0x18
+	private Transform _virtualFollowCameraTransform; // 0x20
+	private KartPhysics _kartPhysics; // 0x28
+	private Transform _kartTransform; // 0x30
+	private bool _isTracking; // 0x38
+	private FollowCameraParams _currentParams; // 0x3C
+	private float _currentYaw; // 0xA4
+	private Vector3 _currentGroundNormal; // 0xA8
+	private Vector3 _camPosition; // 0xB4
+	private Quaternion _camRotation; // 0xC0
+	private float _collisionCooldownTimer; // 0xD0
+	private bool _reverseAtCollision; // 0xD4
+	private float _followTargetYawOffset; // 0xD8
+	private float _kartSpeedRatio; // 0xDC
+	[CompilerGeneratedAttribute] // RVA: 0x2FEC0 Offset: 0x2FEC0 VA: 0x2FEC0
+	private Transform <FollowTarget>k__BackingField; // 0xE0
+	private static readonly ProfilerMarker FixedUpdateProfilerMarker; // 0x0
+
+	// Properties
+	public Transform FollowTarget { get; set; }
+	public VirtualCamera VirtualFollowCamera { get; }
+	private bool IsReversing { get; }
+
+	// Methods
+
+	[CompilerGeneratedAttribute] // RVA: 0x3B2F4 Offset: 0x3B2F4 VA: 0x3B2F4
+	// RVA: 0x15CAFE0 Offset: 0x15CAFE0 VA: 0x15CAFE0
+	public Transform get_FollowTarget() { }
+
+	[CompilerGeneratedAttribute] // RVA: 0x3B304 Offset: 0x3B304 VA: 0x3B304
+	// RVA: 0x15CAFE8 Offset: 0x15CAFE8 VA: 0x15CAFE8
+	public void set_FollowTarget(Transform value) { }
+
+	// RVA: 0x15CAFF0 Offset: 0x15CAFF0 VA: 0x15CAFF0
+	public VirtualCamera get_VirtualFollowCamera() { }
+
+	// RVA: 0x15CAFF8 Offset: 0x15CAFF8 VA: 0x15CAFF8
+	private bool get_IsReversing() { }
+
+	// RVA: 0x15CB03C Offset: 0x15CB03C VA: 0x15CB03C
+	public void Init(KartFollowCameraConfig config, Camera camera, VirtualCamera virtualFollowCamera) { }
+
+	// RVA: 0x15CB08C Offset: 0x15CB08C VA: 0x15CB08C
+	public void DeInit() { }
+
+	// RVA: 0x15CB0D4 Offset: 0x15CB0D4 VA: 0x15CB0D4
+	public void StartTracking() { }
+
+	// RVA: 0x15CB114 Offset: 0x15CB114 VA: 0x15CB114
+	public void StopTracking() { }
+
+	// RVA: 0x15CB148 Offset: 0x15CB148 VA: 0x15CB148
+	public void SetTarget(KartPhysics kartPhysics) { }
+
+	// RVA: 0x15CB1FC Offset: 0x15CB1FC VA: 0x15CB1FC
+	public void LateUpdate(IUpdateParams updateParams) { }
+
+	// RVA: 0x15CBC58 Offset: 0x15CBC58 VA: 0x15CBC58
+	private float CalculateDelayedAngle(float currentAngle, float newAngle, float delay) { }
+
+	// RVA: 0x15CBEEC Offset: 0x15CBEEC VA: 0x15CBEEC
+	private void UpdateCamera() { }
+
+	// RVA: 0x15CBC90 Offset: 0x15CBC90 VA: 0x15CBC90
+	private void UpdateFollowTargetYawOffset() { }
+
+	// RVA: 0x15CBC48 Offset: 0x15CBC48 VA: 0x15CBC48
+	private float GetSpeedInterpolatedValue(in Vector2 value) { }
+
+	// RVA: 0x15CC41C Offset: 0x15CC41C VA: 0x15CC41C
+	public void .ctor() { }
+
+	// RVA: 0x15CC470 Offset: 0x15CC470 VA: 0x15CC470
+	private static void .cctor() { }
+}
+
+
+================ BattleKartAI ================
+// Namespace: Atlas.Gameplay.Kart
+public class BattleKartAI : KartAI // TypeDefIndex: 9936
+{
+	// Fields
+	public const int MaxNumPathCorners = 50;
+	public const int NumTriesToGetTargetPoint = 5;
+	public const int IndexValueListCapacity = 3;
+	private BattleKartAIDefinition _battleKartAIDefinition; // 0x60
+	private BattleAIMapBoundsBehaviour _battleAiMapBoundsBehaviour; // 0x68
+	private NavMeshPath _path; // 0x70
+	private int _cornersNum; // 0x78
+	private float3 _targetPoint; // 0x7C
+	private float3 _lookAheadPoint; // 0x88
+	private Transform _trackingTarget; // 0x98
+	private PickupBox _trackingBox; // 0xA0
+	private float _refreshPathTimer; // 0xA8
+	private int _invalidPathCount; // 0xAC
+	private int _pathIndex; // 0xB0
+	private float _wasInAirTimer; // 0xB4
+	private BattleKartNavState _currentNavState; // 0xB8
+	private const float _maxSamplePositionDistance = 50;
+	private const float _pickupReachedDistTolerance = 5;
+	private float _targetReachedDistToleranceSq; // 0xBC
+	private float _pickupReachedDistToleranceSq; // 0xC0
+	private float _steerThresholdMin; // 0xC4
+	private float _steerThresholdMax; // 0xC8
+	private float _driftThreshold; // 0xCC
+	private float _driftMaxSteerThreshold; // 0xD0
+	private float _steerDelta; // 0xD4
+	private float _minDistToNextTargetSq; // 0xD8
+	private int _prevPosAreaIndex; // 0xDC
+	private int _currentPosAreaIndex; // 0xE0
+	private int _prevTargetAreaIndex; // 0xE4
+	private int _currentTargetAreaIndex; // 0xE8
+	private bool _jobInited; // 0xEC
+	private BattleAIComputeJob _battleAIComputeJob; // 0xF0
+	private NativeArray<float4> _computeJobResult; // 0x148
+	private NativeArray<float4> _processedPathCorners; // 0x158
+	private NativeArray<float4> _initialPathCorners; // 0x168
+	private NativeArray<int> _processedPathLength; // 0x178
+	private BattleAIProcessPathJob _battleAiProcessPathJob; // 0x188
+	private List<int> _tempTargetAreasIndex; // 0x1D0
+	private float _stuckAITimer; // 0x1D8
+	private float3 _prevRigidBodyPos; // 0x1DC
+	private List<BattleKartAI.IndexValuePair> _indexValueList; // 0x1E8
+
+	// Properties
+	public NativeArray<float4> ProcessedPathCorners { get; }
+	public int CornersNum { get; }
+	public float3 LookAheadPoint { get; }
+	public int PathIndex { get; }
+	public int CurrentPosAreaIndex { get; }
+	public float MinDistToNextTargetSq { get; set; }
+
+	// Methods
+
+	// RVA: 0x153A874 Offset: 0x153A874 VA: 0x153A874
+	public NativeArray<float4> get_ProcessedPathCorners() { }
+
+	// RVA: 0x153A880 Offset: 0x153A880 VA: 0x153A880
+	public int get_CornersNum() { }
+
+	// RVA: 0x153A888 Offset: 0x153A888 VA: 0x153A888
+	public float3 get_LookAheadPoint() { }
+
+	// RVA: 0x153A894 Offset: 0x153A894 VA: 0x153A894
+	public int get_PathIndex() { }
+
+	// RVA: 0x153A89C Offset: 0x153A89C VA: 0x153A89C
+	public int get_CurrentPosAreaIndex() { }
+
+	// RVA: 0x153A8A4 Offset: 0x153A8A4 VA: 0x153A8A4 Slot: 4
+	public override Definition GetKartAIDefinition() { }
+
+	// RVA: 0x153A8AC Offset: 0x153A8AC VA: 0x153A8AC
+	public void Init(KartComposite kartComposite, GameContextBase gameContext, BattleKartAIDefinition battleKartAiDefinition, bool performHopRaycastThisFrame) { }
+
+	// RVA: 0x153AD70 Offset: 0x153AD70 VA: 0x153AD70 Slot: 6
+	public override void PostInit() { }
+
+	// RVA: 0x153B1F0 Offset: 0x153B1F0 VA: 0x153B1F0 Slot: 10
+	public override void OnFinishGame() { }
+
+	// RVA: 0x153AC20 Offset: 0x153AC20 VA: 0x153AC20
+	public void InitJob() { }
+
+	// RVA: 0x153B304 Offset: 0x153B304 VA: 0x153B304
+	public void DeInitJob() { }
+
+	// RVA: 0x153B3A8 Offset: 0x153B3A8 VA: 0x153B3A8 Slot: 7
+	public override void DeInit() { }
+
+	// RVA: 0x153B3D0 Offset: 0x153B3D0 VA: 0x153B3D0 Slot: 8
+	public override void Update(IUpdateParams updateParams) { }
+
+	// RVA: 0x153C1E4 Offset: 0x153C1E4 VA: 0x153C1E4 Slot: 9
+	public override void LateUpdate(IUpdateParams updateParams) { }
+
+	// RVA: 0x153C1E8 Offset: 0x153C1E8 VA: 0x153C1E8 Slot: 12
+	protected override void UpdateTimers(IUpdateParams updateParams) { }
+
+	// RVA: 0x153BFD8 Offset: 0x153BFD8 VA: 0x153BFD8
+	protected void UpdateStuckAI(IUpdateParams updateParams) { }
+
+	// RVA: 0x153B670 Offset: 0x153B670 VA: 0x153B670
+	protected void UpdateAreaIndex() { }
+
+	// RVA: 0x153C684 Offset: 0x153C684 VA: 0x153C684 Slot: 11
+	public override void OnResetPosition() { }
+
+	// RVA: 0x153B8E0 Offset: 0x153B8E0 VA: 0x153B8E0
+	protected void ApplyNavigationSteering(IUpdateParams updateParams) { }
+
+	// RVA: 0x153C6B8 Offset: 0x153C6B8 VA: 0x153C6B8
+	protected void ComputeLookAhead() { }
+
+	// RVA: 0x153C800 Offset: 0x153C800 VA: 0x153C800
+	protected void NextNavStateAndRefreshTarget() { }
+
+	// RVA: 0x153B764 Offset: 0x153B764 VA: 0x153B764
+	protected void UpdateCurrentNavState() { }
+
+	// RVA: 0x153C82C Offset: 0x153C82C VA: 0x153C82C
+	protected void NextNavState() { }
+
+	// RVA: 0x153C688 Offset: 0x153C688 VA: 0x153C688
+	protected void SetTargetPoint() { }
+
+	// RVA: 0x153C958 Offset: 0x153C958 VA: 0x153C958
+	protected void ResetTrackingTargets() { }
+
+	// RVA: 0x153AD74 Offset: 0x153AD74 VA: 0x153AD74
+	protected void RandomizeTargetPoint() { }
+
+	// RVA: 0x153C964 Offset: 0x153C964 VA: 0x153C964
+	protected void SetTargetToPickup() { }
+
+	// RVA: 0x153CF68 Offset: 0x153CF68 VA: 0x153CF68
+	private void PopulatePickupBoxIndexValueList(in List<PickupBox> pickupBoxList, in List<int> filterAreaIndexList) { }
+
+	// RVA: 0x153CC44 Offset: 0x153CC44 VA: 0x153CC44
+	protected void SetTargetToOtherKart() { }
+
+	// RVA: 0x153D484 Offset: 0x153D484 VA: 0x153D484
+	private void PopulateOtherKartIndexValueList(in List<KartComposite> kartCompList, in List<int> filterAreaIndexList) { }
+
+	// RVA: 0x153C38C Offset: 0x153C38C VA: 0x153C38C
+	protected void TryGetPath() { }
+
+	// RVA: 0x153D364 Offset: 0x153D364 VA: 0x153D364
+	protected float EvaluateWeight(Vector3 ownPos, Vector3 ownForward, Vector3 targetPos, float value, BattleKartAIDefinition.HeuristicWeights weights) { }
+
+	// RVA: 0x153D8B8 Offset: 0x153D8B8 VA: 0x153D8B8
+	public float get_MinDistToNextTargetSq() { }
+
+	// RVA: 0x153D8C0 Offset: 0x153D8C0 VA: 0x153D8C0
+	public void set_MinDistToNextTargetSq(float value) { }
+
+	// RVA: 0x153D8C8 Offset: 0x153D8C8 VA: 0x153D8C8
+	public void .ctor() { }
+}
+
+
+================ KartAI ================
+// Namespace: Atlas.Gameplay.Kart
+public abstract class KartAI // TypeDefIndex: 9940
+{
+	// Fields
+	public const int ChanceMultiplier = 100;
+	public const int MaxRoll = 10000;
+	protected KartAIInputData _inputData; // 0x10
+	protected KartAIInputData _prevInputData; // 0x20
+	protected GameContextBase _gameContext; // 0x30
+	protected KartComposite _kartComposite; // 0x38
+	protected float _useUsableInternalTimer; // 0x40
+	protected bool _performHopRaycast; // 0x44
+	protected float _enableBoostUsableTimer; // 0x48
+	protected bool _wasInHopBoostTrigger; // 0x4C
+	protected float3 _normalizedDirToNavTarget; // 0x50
+	protected static readonly ProfilerMarker UpdateProfilerMarker; // 0x0
+	protected static readonly ProfilerMarker UpdateSpeedMod; // 0x8
+	private static readonly ProfilerMarker UpdateUseUsableProfilerMarker; // 0x10
+	private static readonly ProfilerMarker ApplyHoppingProfilerMaker; // 0x18
+	private static readonly ProfilerMarker ApplyHoppingUsablesProfilerMaker; // 0x20
+
+	// Properties
+	public KartAIInputData InputData { get; }
+
+	// Methods
+
+	// RVA: 0x15B9F08 Offset: 0x15B9F08 VA: 0x15B9F08
+	public KartAIInputData get_InputData() { }
+
+	// RVA: -1 Offset: -1 Slot: 4
+	public abstract Definition GetKartAIDefinition();
+
+	// RVA: 0x15B9F14 Offset: 0x15B9F14 VA: 0x15B9F14 Slot: 5
+	public virtual void Init(KartComposite kartComposite, GameContextBase gameContext, bool performHopRaycastThisFrame) { }
+
+	// RVA: 0x15B9F20 Offset: 0x15B9F20 VA: 0x15B9F20 Slot: 6
+	public virtual void PostInit() { }
+
+	// RVA: 0x15B9F24 Offset: 0x15B9F24 VA: 0x15B9F24 Slot: 7
+	public virtual void DeInit() { }
+
+	// RVA: -1 Offset: -1 Slot: 8
+	public abstract void Update(IUpdateParams updateParams);
+
+	// RVA: -1 Offset: -1 Slot: 9
+	public abstract void LateUpdate(IUpdateParams updateParams);
+
+	// RVA: 0x15B9F28 Offset: 0x15B9F28 VA: 0x15B9F28 Slot: 10
+	public virtual void OnFinishGame() { }
+
+	// RVA: 0x15B9F2C Offset: 0x15B9F2C VA: 0x15B9F2C Slot: 11
+	public virtual void OnResetPosition() { }
+
+	// RVA: 0x15B9F30 Offset: 0x15B9F30 VA: 0x15B9F30 Slot: 12
+	protected virtual void UpdateTimers(IUpdateParams updateParams) { }
+
+	// RVA: 0x15BA000 Offset: 0x15BA000 VA: 0x15BA000
+	protected void UpdateUseUsable(IUpdateParams updateParams, KartAIUsablesParameters usableParams) { }
+
+	// RVA: 0x15BAD74 Offset: 0x15BAD74 VA: 0x15BAD74
+	protected void TryFireUsable(KartAIUsablesParameters usableParams) { }
+
+	// RVA: 0x15BADB4 Offset: 0x15BADB4 VA: 0x15BADB4
+	protected void ApplyHopping() { }
+
+	// RVA: 0x15BB030 Offset: 0x15BB030 VA: 0x15BB030
+	protected void TryHopBoost(float hopBoostProbability) { }
+
+	// RVA: 0x15BB100 Offset: 0x15BB100 VA: 0x15BB100
+	protected void ApplyHoppingUsables(KartAIUsablesParameters usableParams) { }
+
+	// RVA: 0x15BB248 Offset: 0x15BB248 VA: 0x15BB248
+	protected void TryHopOverRicochet(KartAIUsablesParameters usableParams, ActorManager actorManager) { }
+
+	// RVA: 0x15BB654 Offset: 0x15BB654 VA: 0x15BB654
+	protected void TryHopOverTurd(KartAIUsablesParameters usableParams, ActorManager actorManager) { }
+
+	// RVA: 0x15BAD18 Offset: 0x15BAD18 VA: 0x15BAD18
+	protected bool PassRoll(float chance) { }
+
+	// RVA: 0x15BBA50 Offset: 0x15BBA50 VA: 0x15BBA50
+	protected int GetRoll() { }
+
+	// RVA: 0x15BBA60 Offset: 0x15BBA60 VA: 0x15BBA60
+	protected void .ctor() { }
+
+	// RVA: 0x15BBA68 Offset: 0x15BBA68 VA: 0x15BBA68
+	private static void .cctor() { }
+}
+
+
+================ RaceKartAI ================
+// Namespace: Atlas.Gameplay.Kart
+public class RaceKartAI : KartAI // TypeDefIndex: 9943
+{
+	// Fields
+	[CompilerGeneratedAttribute] // RVA: 0x30550 Offset: 0x30550 VA: 0x30550
+	private Action OnLapCompleted; // 0x60
+	private RaceSplineRootBehaviour _raceSplineRootBehaviour; // 0x68
+	private float _crossSectionChangeSign; // 0x70
+	private float _steerThresholdMin; // 0x74
+	private float _steerThresholdMax; // 0x78
+	private float _driftThreshold; // 0x7C
+	private float _driftMaxSteerThreshold; // 0x80
+	private float _currentSpeedMod; // 0x84
+	private bool _isFacingWrongWay; // 0x88
+	private float _wrongWayTimer; // 0x8C
+	private float _stuckAITimer; // 0x90
+	private float _logicFreezeOffTimer; // 0x94
+	private RaceAIUtilityManager _raceAiUtilityManager; // 0x98
+	private RaceKartAIUpdateJobBurstParams _raceKartAIParams; // 0xA0
+	private RaceKartAIUpdateJob _raceKartAIUpdateJob; // 0x158
+	private RaceKartAIDefinition _raceKartAIDefinition; // 0x448
+	private RaceAIGroupCache _staticRaceAIGroup; // 0x450
+	private const float _speedFactorUpdateTime = 0.06666667;
+	private float _speedFactorUpdateTimer; // 0x458
+	private bool _postInited; // 0x45C
+
+	// Properties
+	public int LapsCompleted { get; }
+	public float2 TrackCoords { get; }
+	public bool HasPassedHalfwayMark { get; }
+	public int PolylineIndex { get; }
+	public bool IsFacingWrongWay { get; }
+	public bool ShowWrongWayIndicator { get; }
+
+	// Methods
+
+	[CompilerGeneratedAttribute] // RVA: 0x3B35C Offset: 0x3B35C VA: 0x3B35C
+	// RVA: 0x14D2E04 Offset: 0x14D2E04 VA: 0x14D2E04
+	public void add_OnLapCompleted(Action value) { }
+
+	[CompilerGeneratedAttribute] // RVA: 0x3B36C Offset: 0x3B36C VA: 0x3B36C
+	// RVA: 0x14D2EA4 Offset: 0x14D2EA4 VA: 0x14D2EA4
+	public void remove_OnLapCompleted(Action value) { }
+
+	// RVA: 0x14D2F44 Offset: 0x14D2F44 VA: 0x14D2F44
+	public int get_LapsCompleted() { }
+
+	// RVA: 0x14D2F4C Offset: 0x14D2F4C VA: 0x14D2F4C
+	public float2 get_TrackCoords() { }
+
+	// RVA: 0x14D2F54 Offset: 0x14D2F54 VA: 0x14D2F54
+	public bool get_HasPassedHalfwayMark() { }
+
+	// RVA: 0x14D2F5C Offset: 0x14D2F5C VA: 0x14D2F5C
+	public int get_PolylineIndex() { }
+
+	// RVA: 0x14D2F64 Offset: 0x14D2F64 VA: 0x14D2F64
+	public bool get_IsFacingWrongWay() { }
+
+	// RVA: 0x14D2F6C Offset: 0x14D2F6C VA: 0x14D2F6C
+	public bool get_ShowWrongWayIndicator() { }
+
+	// RVA: 0x14D2FA8 Offset: 0x14D2FA8 VA: 0x14D2FA8 Slot: 4
+	public override Definition GetKartAIDefinition() { }
+
+	// RVA: 0x14D2FB0 Offset: 0x14D2FB0 VA: 0x14D2FB0
+	public void Init(KartComposite kartComposite, GameContextBase gameContext, RaceKartAIDefinition raceKartAiDefinition, RaceAIUtilityManager raceAiUtilityManager, bool performHopRaycastThisFrame, RaceAIGroupCache staticRaceGroup) { }
+
+	// RVA: 0x14D329C Offset: 0x14D329C VA: 0x14D329C Slot: 7
+	public override void DeInit() { }
+
+	// RVA: 0x14D3474 Offset: 0x14D3474 VA: 0x14D3474 Slot: 6
+	public override void PostInit() { }
+
+	// RVA: 0x14D39EC Offset: 0x14D39EC VA: 0x14D39EC
+	public void OverrideLapPositionState(float2 trackCoords, int lapsCompleted, bool hasPassedHalfwayMark) { }
+
+	// RVA: 0x14D39FC Offset: 0x14D39FC VA: 0x14D39FC Slot: 10
+	public override void OnFinishGame() { }
+
+	// RVA: 0x14D3B1C Offset: 0x14D3B1C VA: 0x14D3B1C Slot: 11
+	public override void OnResetPosition() { }
+
+	// RVA: 0x14D3B48 Offset: 0x14D3B48 VA: 0x14D3B48
+	public void OnTriggerEnterCheckReroute(KartPhysicsTriggerInfo info) { }
+
+	// RVA: 0x14D3C28 Offset: 0x14D3C28 VA: 0x14D3C28
+	public void OnTriggerExitCheckReroute(KartPhysicsTriggerInfo info) { }
+
+	// RVA: 0x14D3CE4 Offset: 0x14D3CE4 VA: 0x14D3CE4
+	public void SetKartProgressToBeginningOfLap(int lap, bool afterHalfWayMark) { }
+
+	// RVA: 0x14D3590 Offset: 0x14D3590 VA: 0x14D3590
+	protected void InitBurstContainers() { }
+
+	// RVA: 0x14D33C0 Offset: 0x14D33C0 VA: 0x14D33C0
+	protected void DeInitBurstContainers() { }
+
+	// RVA: 0x14D3CF4 Offset: 0x14D3CF4 VA: 0x14D3CF4
+	protected void DebugFixedUpdate() { }
+
+	// RVA: 0x14D3F58 Offset: 0x14D3F58 VA: 0x14D3F58 Slot: 8
+	public override void Update(IUpdateParams updateParams) { }
+
+	// RVA: 0x14D5370 Offset: 0x14D5370 VA: 0x14D5370 Slot: 9
+	public override void LateUpdate(IUpdateParams updateParams) { }
+
+	// RVA: 0x14D5084 Offset: 0x14D5084 VA: 0x14D5084
+	private void UpdateSpeedFactor(float deltaTime) { }
+
+	// RVA: 0x14D4DE8 Offset: 0x14D4DE8 VA: 0x14D4DE8
+	private void UpdateWrongWay(float dt, int lowerIndexPoly, int upperIndexPoly) { }
+
+	// RVA: 0x14D42E0 Offset: 0x14D42E0 VA: 0x14D42E0
+	private void PrepareJobUpdate(IUpdateParams updateParams) { }
+
+	// RVA: 0x14D4CF0 Offset: 0x14D4CF0 VA: 0x14D4CF0
+	private void RunUpdateJob() { }
+
+	// RVA: 0x14D4D78 Offset: 0x14D4D78 VA: 0x14D4D78
+	private void PostUpdateJob() { }
+
+	// RVA: 0x14D4FC8 Offset: 0x14D4FC8 VA: 0x14D4FC8
+	protected void CheckStuckAI() { }
+
+	// RVA: 0x14D5380 Offset: 0x14D5380 VA: 0x14D5380
+	public void .ctor() { }
+}
+
+
+================ KartComposite ================
+// Namespace: Atlas.Gameplay.Kart
+public class KartComposite : IActor, ICollidableOwner, ILightWorldSample // TypeDefIndex: 9947
+{
+	// Fields
+	protected KartPhysics _kartPhysics; // 0x10
+	protected KartRootBehaviour _kartRootBehaviour; // 0x18
+	protected KartPhysicsInput _kartPhysicsInput; // 0x20
+	protected KartVisualComposite _kartVisualComposite; // 0x28
+	protected KartVisualAnimation _kartVisualAnimation; // 0x30
+	protected KartUsableManager _kartUsableManager; // 0x38
+	private KartVisualSettingsDefinition _kartVisualSettingsDefinition; // 0x40
+	protected NetworkPlayer _networkPlayer; // 0x48
+	protected KartAI _KartAI; // 0x68
+	protected KartAudio _kartAudio; // 0x70
+	protected GameContextBase _gameContext; // 0x78
+	protected Replicator _replicator; // 0x80
+	protected NetworkResultsUpdater _networkResultsUpdater; // 0x88
+	protected GameContextPlayer _gameContextPlayer; // 0x90
+	protected float _lapProgress; // 0x98
+	protected int _kartManagerIndex; // 0x9C
+	private int _cachedFinishPosition; // 0xA0
+	private int _spawnIndex; // 0xA4
+	private bool _lastDriftButtonState; // 0xA8
+	private KartVisualSettingsDefinition.KartShadingParams _currentKartShadingParams; // 0xAC
+	private float _currentShadingBlend; // 0xEC
+	private const float SinPeriod = 6.2831855;
+	private const int _networkHopBitOffset = 16;
+	private const int _networkHopBoostBitOffset = 24;
+	private const int _networkRespawnBitOffset = 32;
+	private const int _networkSteeringWheelBitOffset = 40;
+	private bool _enableRespawns; // 0xF0
+	private float _kartToCameraDistance; // 0xF4
+	private PortalVFXBehaviour _activePortal; // 0xF8
+	private float _activePortalTime; // 0x100
+	private static readonly ProfilerMarker EarlyUpdateProfilerMarker; // 0x0
+	private static readonly ProfilerMarker FixedUpdateProfilerMarker; // 0x8
+	private static readonly ProfilerMarker PreFixedUpdateProfilerMarker; // 0x10
+	private static readonly ProfilerMarker PostFixedUpdateProfilerMarker; // 0x18
+	private static readonly ProfilerMarker LateUpdateProfilerMarker; // 0x20
+	private static readonly ProfilerMarker UpdateProfilerMarker; // 0x28
+
+	// Properties
+	public GameObject KartPhysicsRootObject { get; }
+	public KartPhysics KartPhysics { get; }
+	public KartRootBehaviour KartRootBehaviour { get; }
+	public KartPhysicsInput KartPhysicsInput { get; }
+	public KartVisualComposite KartVisualComposite { get; }
+	public KartVisualAnimation KartVisualAnimation { get; }
+	public KartUsableManager KartUsableManager { get; }
+	public Replicator Replicator { get; }
+	public NetworkPlayer NetworkPlayer { get; }
+	public NetworkVisualState NetworkVisualState { get; }
+	public bool IsLocalPlayerInput { get; }
+	public KartAI KartAi { get; }
+	public KartAudio KartAudio { get; }
+	public GameContextBase GameContext { get; }
+	public bool IsRespawning { get; }
+	public int KartManagerIndex { get; }
+	public float CurrentShadingBlend { get; }
+	public float KartToCameraDistance { get; }
+	public LightVolumeParams.CelShadingParams CurrentShadingParams { get; }
+	public bool IsAI { get; }
+	public int SpawnIndex { get; set; }
+	public GameContextPlayer GameContextPlayer { get; set; }
+	public bool IsFrontEndKart { get; }
+
+	// Methods
+
+	// RVA: 0x15C16E4 Offset: 0x15C16E4 VA: 0x15C16E4
+	public GameObject get_KartPhysicsRootObject() { }
+
+	// RVA: 0x15C1784 Offset: 0x15C1784 VA: 0x15C1784
+	public KartPhysics get_KartPhysics() { }
+
+	// RVA: 0x15C178C Offset: 0x15C178C VA: 0x15C178C
+	public KartRootBehaviour get_KartRootBehaviour() { }
+
+	// RVA: 0x15C1794 Offset: 0x15C1794 VA: 0x15C1794
+	public KartPhysicsInput get_KartPhysicsInput() { }
+
+	// RVA: 0x15C179C Offset: 0x15C179C VA: 0x15C179C
+	public KartVisualComposite get_KartVisualComposite() { }
+
+	// RVA: 0x15C17A4 Offset: 0x15C17A4 VA: 0x15C17A4
+	public KartVisualAnimation get_KartVisualAnimation() { }
+
+	// RVA: 0x15C17AC Offset: 0x15C17AC VA: 0x15C17AC
+	public KartUsableManager get_KartUsableManager() { }
+
+	// RVA: 0x15C17B4 Offset: 0x15C17B4 VA: 0x15C17B4
+	public Replicator get_Replicator() { }
+
+	// RVA: 0x15C17BC Offset: 0x15C17BC VA: 0x15C17BC
+	public NetworkPlayer get_NetworkPlayer() { }
+
+	// RVA: 0x15C17CC Offset: 0x15C17CC VA: 0x15C17CC
+	public NetworkVisualState get_NetworkVisualState() { }
+
+	// RVA: 0x15C18EC Offset: 0x15C18EC VA: 0x15C18EC
+	public bool get_IsLocalPlayerInput() { }
+
+	// RVA: 0x15C1914 Offset: 0x15C1914 VA: 0x15C1914
+	public KartAI get_KartAi() { }
+
+	// RVA: 0x15C191C Offset: 0x15C191C VA: 0x15C191C
+	public KartAudio get_KartAudio() { }
+
+	// RVA: 0x15C1924 Offset: 0x15C1924 VA: 0x15C1924
+	public GameContextBase get_GameContext() { }
+
+	// RVA: 0x15C192C Offset: 0x15C192C VA: 0x15C192C
+	public bool get_IsRespawning() { }
+
+	// RVA: 0x15C1954 Offset: 0x15C1954 VA: 0x15C1954
+	public int get_KartManagerIndex() { }
+
+	// RVA: 0x15C195C Offset: 0x15C195C VA: 0x15C195C
+	public float get_CurrentShadingBlend() { }
+
+	// RVA: 0x15C1964 Offset: 0x15C1964 VA: 0x15C1964
+	public float get_KartToCameraDistance() { }
+
+	// RVA: 0x15C196C Offset: 0x15C196C VA: 0x15C196C
+	public LightVolumeParams.CelShadingParams get_CurrentShadingParams() { }
+
+	// RVA: 0x15C1A60 Offset: 0x15C1A60 VA: 0x15C1A60
+	public bool get_IsAI() { }
+
+	// RVA: 0x15C1A74 Offset: 0x15C1A74 VA: 0x15C1A74
+	public int get_SpawnIndex() { }
+
+	// RVA: 0x15C1A7C Offset: 0x15C1A7C VA: 0x15C1A7C
+	public void set_SpawnIndex(int value) { }
+
+	// RVA: 0x15C1A84 Offset: 0x15C1A84 VA: 0x15C1A84
+	public GameContextPlayer get_GameContextPlayer() { }
+
+	// RVA: 0x15C1A8C Offset: 0x15C1A8C VA: 0x15C1A8C
+	public void set_GameContextPlayer(GameContextPlayer value) { }
+
+	// RVA: 0x15C1A94 Offset: 0x15C1A94 VA: 0x15C1A94
+	public void Init(KartRootBehaviour kartPhysicsRootBehaviour, KartPhysicsInput kartPhysicsInput, KartPhysics kartPhysics, KartVisualComposite kartVisualComposite, KartVisualAnimation kartVisualAnimation, KartUsableManager kartUsableManager, Nullable<NetworkPlayer> networkPlayer, KartAI kartAi, GameContextBase gameContext, KartAudio kartAudio, KartInputType inputType, KartVisualSettingsDefinition kartVisualSettingsDefinition) { }
+
+	// RVA: 0x15C1BF0 Offset: 0x15C1BF0 VA: 0x15C1BF0
+	public void PostInit(int kartManagerIndex, PostProcessingEffectBehaviour postProcessingEffectBehaviour) { }
+
+	// RVA: 0x15C1D34 Offset: 0x15C1D34 VA: 0x15C1D34
+	public void DeInit() { }
+
+	// RVA: 0x15C1F4C Offset: 0x15C1F4C VA: 0x15C1F4C
+	public void StartKartAudio(KartAudio.EngineType type) { }
+
+	// RVA: 0x15C1F60 Offset: 0x15C1F60 VA: 0x15C1F60 Slot: 7
+	public void PreFixedUpdate(IUpdateParams updateParams) { }
+
+	// RVA: 0x15C21FC Offset: 0x15C21FC VA: 0x15C21FC Slot: 8
+	public void FixedUpdate(IUpdateParams updateParams) { }
+
+	// RVA: 0x15C2418 Offset: 0x15C2418 VA: 0x15C2418 Slot: 9
+	public void PostFixedUpdate(IUpdateParams updateParams) { }
+
+	// RVA: 0x15C2644 Offset: 0x15C2644 VA: 0x15C2644 Slot: 4
+	public void EarlyUpdate(IUpdateParams updateParams) { }
+
+	// RVA: 0x15C2830 Offset: 0x15C2830 VA: 0x15C2830 Slot: 5
+	public void Update(IUpdateParams updateParams) { }
+
+	// RVA: 0x15C2FFC Offset: 0x15C2FFC VA: 0x15C2FFC Slot: 16
+	public float4 GetLightWorldPosition() { }
+
+	// RVA: 0x15C2C30 Offset: 0x15C2C30 VA: 0x15C2C30
+	private void UpdateShading(float time) { }
+
+	// RVA: 0x15C3030 Offset: 0x15C3030 VA: 0x15C3030
+	private void SetCurrentBlendAmount(float time, float currentShadingBlendTime) { }
+
+	// RVA: 0x15C2DDC Offset: 0x15C2DDC VA: 0x15C2DDC
+	private void PerformMapBoundsCheckUpdate() { }
+
+	// RVA: 0x15C3654 Offset: 0x15C3654 VA: 0x15C3654 Slot: 6
+	public void LateUpdate(IUpdateParams updateParams) { }
+
+	// RVA: 0x15C3A04 Offset: 0x15C3A04 VA: 0x15C3A04
+	public void EnableRespawns(bool b) { }
+
+	// RVA: 0x15C31C4 Offset: 0x15C31C4 VA: 0x15C31C4
+	public void InvokeRespawn(Vector3 position, Quaternion rotation, KartComposite.InvokeRespawnReason reason, float portalDelay = -1) { }
+
+	// RVA: 0x15C3B54 Offset: 0x15C3B54 VA: 0x15C3B54
+	public NetworkCar GetAsNetworkCar() { }
+
+	// RVA: 0x15C3B7C Offset: 0x15C3B7C VA: 0x15C3B7C
+	public void SetToAiIfLocalAi(NetworkPlayer player) { }
+
+	// RVA: 0x15C3CAC Offset: 0x15C3CAC VA: 0x15C3CAC
+	public void SetKartInFrontEnd() { }
+
+	// RVA: 0x15C3D28 Offset: 0x15C3D28 VA: 0x15C3D28
+	public bool get_IsFrontEndKart() { }
+
+	// RVA: 0x15C3AE8 Offset: 0x15C3AE8 VA: 0x15C3AE8
+	private void RemoveActiveUsables() { }
+
+	// RVA: 0x15C3D48 Offset: 0x15C3D48 VA: 0x15C3D48
+	public bool OnUsableHit(KartTriggerEffectParameters triggerEffectParameters, UsableDefinition usable, KartComposite fromKart, Vector3 triggerPosition) { }
+
+	// RVA: 0x15C3ED8 Offset: 0x15C3ED8 VA: 0x15C3ED8
+	public void OnHitOtherKartWithUsable(Transform hitTransform, UsableDefinition usableDefinition) { }
+
+	// RVA: 0x15C3F08 Offset: 0x15C3F08 VA: 0x15C3F08
+	public void OnUsableHoppedOver(UsableType usableType) { }
+
+	// RVA: 0x15C3F3C Offset: 0x15C3F3C VA: 0x15C3F3C Slot: 10
+	public void OnCollisionEnter(Collision collision) { }
+
+	// RVA: 0x15C4B64 Offset: 0x15C4B64 VA: 0x15C4B64 Slot: 11
+	public void OnCollisionStay(Collision collision) { }
+
+	// RVA: 0x15C4D00 Offset: 0x15C4D00 VA: 0x15C4D00 Slot: 12
+	public void OnCollisionExit(Collision collision) { }
+
+	// RVA: 0x15C4DD4 Offset: 0x15C4DD4 VA: 0x15C4DD4 Slot: 13
+	public void OnTriggerEnter(Collider collider) { }
+
+	// RVA: 0x15C5028 Offset: 0x15C5028 VA: 0x15C5028 Slot: 14
+	public void OnTriggerStay(Collider collider) { }
+
+	// RVA: 0x15C50F0 Offset: 0x15C50F0 VA: 0x15C50F0 Slot: 15
+	public void OnTriggerExit(Collider collider) { }
+
+	// RVA: 0x15C5210 Offset: 0x15C5210 VA: 0x15C5210
+	public void OnUseShield(ShieldUsable shieldUseable) { }
+
+	// RVA: 0x15C5238 Offset: 0x15C5238 VA: 0x15C5238
+	public void OnFinishGameResultUpdated(NetworkResultsStanding s) { }
+
+	// RVA: 0x15C530C Offset: 0x15C530C VA: 0x15C530C
+	public void OnUseBoost(float duration, float speedOffset, float boostRatio, bool useVfx = True) { }
+
+	// RVA: 0x15C5354 Offset: 0x15C5354 VA: 0x15C5354
+	public void OnSpinOut() { }
+
+	// RVA: 0x15C5374 Offset: 0x15C5374 VA: 0x15C5374
+	public void ClearSpeedLimitEffects() { }
+
+	// RVA: 0x15C53C8 Offset: 0x15C53C8 VA: 0x15C53C8
+	public void SetNetworkVisuals(NetworkVisualState visuals) { }
+
+	// RVA: 0x15C5460 Offset: 0x15C5460 VA: 0x15C5460
+	public void SetKartToCameraDistance(float distance) { }
+
+	// RVA: 0x15C3A0C Offset: 0x15C3A0C VA: 0x15C3A0C
+	private PortalVFXBehaviour GetPortal() { }
+
+	// RVA: 0x15C17D0 Offset: 0x15C17D0 VA: 0x15C17D0
+	private NetworkVisualState GetNetworkVisuals() { }
+
+	// RVA: 0x15C5468 Offset: 0x15C5468 VA: 0x15C5468
+	private void StartTransition() { }
+
+	// RVA: 0x15C5570 Offset: 0x15C5570 VA: 0x15C5570
+	private void EndTransition() { }
+
+	// RVA: 0x15C5630 Offset: 0x15C5630 VA: 0x15C5630
+	private void StartPortalExit() { }
+
+	// RVA: 0x15C5804 Offset: 0x15C5804 VA: 0x15C5804
+	private void EndPortalExit() { }
+
+	// RVA: 0x15C5980 Offset: 0x15C5980 VA: 0x15C5980
+	public void .ctor() { }
+
+	// RVA: 0x15C59A0 Offset: 0x15C59A0 VA: 0x15C59A0
+	private static void .cctor() { }
+}
+
+
+================ KartCompositeFactory ================
+// Namespace: Atlas.Gameplay.Kart
+public class KartCompositeFactory // TypeDefIndex: 9954
+{
+	// Fields
+	public const string DefaultKartHandlingDefinitionID = "KartPhysicsHandlingDefault";
+	public const string BattleKartHandlingDefinitionID = "KartPhysicsHandlingBattle";
+	public const string KartHandlingRaceAIDefaultDefinitionID = "KartPhysicsHandlingRaceAI";
+	public const string KartVisualSettingsDefinitionID = "KartVisualSettingsDefault";
+	public const string FollowCameraAssetPath = "Common/Prefabs/P_KartFollowCamera.prefab";
+	public const string KartRootPath = "Common/Prefabs/P_KART_ROOT.prefab";
+	private AssetManager _assetManager; // 0x10
+	private AtlasDefinitions _atlasDefinitions; // 0x18
+	private KartInputManager _kartInputManager; // 0x20
+	private CameraManager _cameraManager; // 0x28
+	private PauseManager _pauseManager; // 0x30
+	private SaveManager _saveManager; // 0x38
+	private UsableManager _usableManager; // 0x40
+	private AtlasShaders _atlasShaders; // 0x48
+	private Network _network; // 0x50
+	private NetworkIdentifiers _networkIdentifiers; // 0x58
+	private KartCompositeFactory.SpawnLocation[] _spawnLocations; // 0x60
+	private List<KartCompositeFactory.PlayerLoadoutSet> _playerLoadoutSets; // 0x68
+	private List<AssetManagerHandle> _assetManagerHandles; // 0x70
+	private RaceAIUtilityManager _raceAiUtilityManager; // 0x78
+	private KartDefinition _kart; // 0x80
+	private GameObject _kartRootPrefab; // 0x88
+	private int _kartsInited; // 0x90
+	private Queue<DefinitionID> _leagueCharacterIDs; // 0x98
+	private DefinitionID _playerIDCharacterID; // 0xA0
+
+	// Methods
+
+	[IteratorStateMachineAttribute] // RVA: 0x3B37C Offset: 0x3B37C VA: 0x3B37C
+	// RVA: 0x15C5B48 Offset: 0x15C5B48 VA: 0x15C5B48
+	public IEnumerator Init(DependencyManager dependencyManager) { }
+
+	// RVA: 0x15C5BC0 Offset: 0x15C5BC0 VA: 0x15C5BC0
+	public void DeInit() { }
+
+	// RVA: 0x15C5E98 Offset: 0x15C5E98 VA: 0x15C5E98
+	public void RequestLoadKarts(Transform[] spawnLocations, GameContextInfoBase gameContextInfoBase) { }
+
+	[IteratorStateMachineAttribute] // RVA: 0x3B3E4 Offset: 0x3B3E4 VA: 0x3B3E4
+	// RVA: 0x15C7ED0 Offset: 0x15C7ED0 VA: 0x15C7ED0
+	public IEnumerator WaitOnLoad() { }
+
+	// RVA: 0x15C7F44 Offset: 0x15C7F44 VA: 0x15C7F44
+	public void CreateRequestedKartComposites(List<KartComposite> outputList, DefinitionID kartAIHandlingID, DefinitionID kartAIDefinitionID, GameContextBase gameContext) { }
+
+	// RVA: 0x15C8A10 Offset: 0x15C8A10 VA: 0x15C8A10
+	public void OnDeInitContext() { }
+
+	// RVA: 0x15C8A6C Offset: 0x15C8A6C VA: 0x15C8A6C
+	public void ReleaseHandles() { }
+
+	// RVA: 0x15C8BA8 Offset: 0x15C8BA8 VA: 0x15C8BA8
+	public KartComposite CreateFrontEndKartComposite() { }
+
+	// RVA: 0x15C6E3C Offset: 0x15C6E3C VA: 0x15C6E3C
+	private List<KartCompositeFactory.NetworkKartLoadout> CreateNetworkKartLoadouts(GameContextInfoBase gameContextInfoBase, List<NetworkPlayer> networkPlayers) { }
+
+	// RVA: 0x15C8530 Offset: 0x15C8530 VA: 0x15C8530
+	private KartComposite CreateInGameKartComposite(KartCompositeFactory.PlayerLoadoutSet set, KartPhysicsHandling kartHandling, GameContextBase gameContext, KartVisualSettingsDefinition kartVisualSettings, DefinitionID KartAiDefinitionID) { }
+
+	// RVA: 0x15C8D48 Offset: 0x15C8D48 VA: 0x15C8D48
+	private KartComposite InitialiseKartCompositeCommon(KartComposite kartComposite, KartRootBehaviour kartRootBehaviour, KartVisualComposite kartVisual, KartPhysicsHandling kartHandling, KartInputType kartInputType = 0, Nullable<NetworkPlayer> netPlayer, KartUsableManager kartUsableManager, GameContextBase gameContext, KartAI kartAI, KartVisualSettingsDefinition kartVisualSettingsDefinition) { }
+
+	// RVA: 0x15C8314 Offset: 0x15C8314 VA: 0x15C8314
+	private KartPhysicsHandling CreateKartPhysicsHandling(DefinitionID kartAIHandlingID, GameContextBase context, bool isAI = False) { }
+
+	// RVA: 0x15C914C Offset: 0x15C914C VA: 0x15C914C
+	private KartAI CreateAIForGameContextName(GameContextBase gameContext, KartComposite kartComposite, DefinitionID KartAIDefinitionID, DefinitionID characterID, bool isBaseCharacter) { }
+
+	// RVA: 0x15C906C Offset: 0x15C906C VA: 0x15C906C
+	private bool GetLoadedAssetOrLogError(AssetManagerHandle handle, DefinitionID defId, out GameObject prefab) { }
+
+	// RVA: 0x15C90D8 Offset: 0x15C90D8 VA: 0x15C90D8
+	private bool GetLoadedAssetOptional(AssetManagerHandle handle, DefinitionID defId, out GameObject prefab) { }
+
+	// RVA: 0x15C799C Offset: 0x15C799C VA: 0x15C799C
+	private int GetSpawnIndexBySyncId(NetworkPlayer currentPlayer, List<NetworkPlayer> sortedPlayers, bool isMultiplayer, int singlePlayerStartPosIndex = -1) { }
+
+	// RVA: 0x15C7C14 Offset: 0x15C7C14 VA: 0x15C7C14
+	private int OverwriteSpawnIndexFromNetwork(int spawnIndexGiven, NetworkPlayer player, List<NetworkSpawnPosition> positions) { }
+
+	// RVA: 0x15C7D4C Offset: 0x15C7D4C VA: 0x15C7D4C
+	private DefinitionID GetNextLeagueCharacterID() { }
+
+	// RVA: 0x15C6D38 Offset: 0x15C6D38 VA: 0x15C6D38
+	private void SetupLeagueCharacterQueue() { }
+
+	// RVA: 0x15C7E0C Offset: 0x15C7E0C VA: 0x15C7E0C
+	private DefinitionID GetAlternateCharacterID(DefinitionID characterID) { }
+
+	// RVA: 0x15C99AC Offset: 0x15C99AC VA: 0x15C99AC
+	public void .ctor() { }
+}
+
+
+================ KartManager ================
+// Namespace: Atlas.Gameplay.Kart
+public class KartManager // TypeDefIndex: 9960
+{
+	// Fields
+	private List<KartComposite> _loadedKarts; // 0x10
+	private KartCompositeFactory _kartCompositeFactory; // 0x18
+	private GameContextBase _gameContextBase; // 0x20
+	private ActorManager _actorManager; // 0x28
+	private AtlasQualitySettings _atlasQualitySettings; // 0x30
+	private LightWorld _lightWorld; // 0x38
+	private CameraManager _cameraManager; // 0x40
+	private KartComposite _localPlayerKartComposite; // 0x48
+	private NetworkResultsUpdater _networkResultsUpdater; // 0x50
+	private AtlasAudioManager _audioManager; // 0x58
+	private readonly float _sideFrontCosFoV; // 0x60
+	private readonly float _sideBackCosFoV; // 0x64
+	private readonly float _halfFrontCosFoV; // 0x68
+	private readonly float _velocitySimThreshold; // 0x6C
+	private KartManager.SideOnKartData[][] _kartSideOnTimeRelationships; // 0x70
+	private const float _sideSneerTriggerTime = 2;
+	private const float _animSpeedThreshold = 24;
+	private const float _overtakingSpeedThreshold = 10;
+	private const float _animDistanceThreshold = 5;
+	private const int _kartNumAnimLimit = 2;
+	private NativeArray<float4> _kartPositions; // 0x78
+	private NativeArray<float> _kartDistanceValues; // 0x88
+	private NativeArray<float> _kartToCameraDistanceValues; // 0x98
+	private KartPhysicsFixedUpdateAllJob _kartsFixedUpdateJob; // 0xA8
+	private int _kartsFixedUpdatePrepared; // 0x128
+
+	// Properties
+	public List<KartComposite> LoadedKarts { get; }
+	public KartComposite LocalPlayerKartComposite { get; }
+	public KartPhysicsFixedUpdateAllJob FixedUpdateAllJob { get; }
+
+	// Methods
+
+	// RVA: 0x15CE0D8 Offset: 0x15CE0D8 VA: 0x15CE0D8
+	public List<KartComposite> get_LoadedKarts() { }
+
+	// RVA: 0x15CE0E0 Offset: 0x15CE0E0 VA: 0x15CE0E0
+	public KartComposite get_LocalPlayerKartComposite() { }
+
+	// RVA: 0x15CE0E8 Offset: 0x15CE0E8 VA: 0x15CE0E8
+	public ref KartPhysicsFixedUpdateAllJob get_FixedUpdateAllJob() { }
+
+	// RVA: 0x15CE0F0 Offset: 0x15CE0F0 VA: 0x15CE0F0
+	public void Init(KartCompositeFactory kartCompositeFactory, GameContextBase gameContextBase, LightWorld lightWorld, DependencyManager dependencyManager) { }
+
+	// RVA: 0x15CE4F8 Offset: 0x15CE4F8 VA: 0x15CE4F8
+	public void JobRegistered(int kartIndex, bool run) { }
+
+	// RVA: 0x15CE528 Offset: 0x15CE528 VA: 0x15CE528
+	public void FixedUpdateKartJobRun() { }
+
+	// RVA: 0x15CE5C4 Offset: 0x15CE5C4 VA: 0x15CE5C4
+	public void DeInit() { }
+
+	// RVA: 0x15CEAF4 Offset: 0x15CEAF4 VA: 0x15CEAF4
+	public void RequestLoadKarts(Transform[] spawnLocations) { }
+
+	// RVA: 0x15CEB1C Offset: 0x15CEB1C VA: 0x15CEB1C
+	public void Update(IUpdateParams updateParams) { }
+
+	// RVA: 0x15CF46C Offset: 0x15CF46C VA: 0x15CF46C
+	public void PreLateUpdate(IUpdateParams updateParams) { }
+
+	[IteratorStateMachineAttribute] // RVA: 0x3B4EC Offset: 0x3B4EC VA: 0x3B4EC
+	// RVA: 0x15CF5DC Offset: 0x15CF5DC VA: 0x15CF5DC
+	public IEnumerator WaitOnLoad() { }
+
+	// RVA: 0x15CF650 Offset: 0x15CF650 VA: 0x15CF650
+	public void InitKarts(DefinitionID kartAIHandlingID, DefinitionID kartAIDefinitionID, bool enableKartObjectOnSpawn = True) { }
+
+	// RVA: 0x15CFDA0 Offset: 0x15CFDA0 VA: 0x15CFDA0
+	public void PostInitKarts(NetworkResultsUpdater networkResultsUpdater, PostProcessingEffectBehaviour postProcessingEffectBehaviour) { }
+
+	// RVA: 0x15D01CC Offset: 0x15D01CC VA: 0x15D01CC
+	public float GetKartToKartDistance(KartComposite kart1, KartComposite kart2) { }
+
+	// RVA: 0x15D01F0 Offset: 0x15D01F0 VA: 0x15D01F0
+	public float GetKartToKartDistance(int kartManagerIndex1, int kartManagerIndex2) { }
+
+	// RVA: 0x15CE8AC Offset: 0x15CE8AC VA: 0x15CE8AC
+	public void UnloadKarts() { }
+
+	// RVA: 0x15D0274 Offset: 0x15D0274 VA: 0x15D0274
+	public void FreezeAllKarts(bool freeze) { }
+
+	// RVA: 0x15D03AC Offset: 0x15D03AC VA: 0x15D03AC
+	public void FreezeKartByNetworkPlayer(bool freeze, NetworkPlayer networkPlayer) { }
+
+	// RVA: 0x15D04F8 Offset: 0x15D04F8 VA: 0x15D04F8
+	public void SetActiveKartVisuals(bool active) { }
+
+	// RVA: 0x15D0630 Offset: 0x15D0630 VA: 0x15D0630
+	public void SetInputTypeByNetworkPlayer(KartInputType inputType, NetworkPlayer networkPlayer) { }
+
+	// RVA: 0x15D0770 Offset: 0x15D0770 VA: 0x15D0770
+	public static int GetLocalPlayerIndex(List<KartComposite> playerList) { }
+
+	// RVA: 0x15CF8B8 Offset: 0x15CF8B8 VA: 0x15CF8B8
+	private void InitKartSideOnTimeRelationships() { }
+
+	// RVA: 0x15CEAEC Offset: 0x15CEAEC VA: 0x15CEAEC
+	private void DeInitKartSideOnTimeRelationships() { }
+
+	// RVA: 0x15CEBD8 Offset: 0x15CEBD8 VA: 0x15CEBD8
+	private void UpdateDistanceMatrix() { }
+
+	// RVA: 0x15CF470 Offset: 0x15CF470 VA: 0x15CF470
+	private void UpdateKartCameraDistance() { }
+
+	// RVA: 0x15CECEC Offset: 0x15CECEC VA: 0x15CECEC
+	private void UpdateContextualEvents(float deltaTime) { }
+
+	// RVA: 0x15D092C Offset: 0x15D092C VA: 0x15D092C
+	private bool CanPlayOvertakeAnimations(KartComposite kart, KartComposite compareTo, float timeSpentBySide) { }
+
+	// RVA: 0x15D08C8 Offset: 0x15D08C8 VA: 0x15D08C8
+	private void ResetAllKartSideOnTimePairings(ref KartManager.SideOnKartData[] kartSideOnTimeRelationship) { }
+
+	// RVA: 0x15CFA30 Offset: 0x15CFA30 VA: 0x15CFA30
+	private void ApplyVFXSettings(string settingName) { }
+
+	// RVA: 0x15CFC14 Offset: 0x15CFC14 VA: 0x15CFC14
+	private void ApplyOutlineSettings(string settingName) { }
+
+	// RVA: 0x15CFD9C Offset: 0x15CFD9C VA: 0x15CFD9C
+	private void ApplyDebugSettings(string settingName) { }
+
+	// RVA: 0x15D0B88 Offset: 0x15D0B88 VA: 0x15D0B88
+	public void .ctor() { }
+}
+
+
+================ KartUsableManager ================
+// Namespace: Atlas.Gameplay.Kart
+public class KartUsableManager // TypeDefIndex: 9968
+{
+	// Fields
+	private NetworkSessionTime _prevNetworkTime; // 0x10
+	[CompilerGeneratedAttribute] // RVA: 0x30910 Offset: 0x30910 VA: 0x30910
+	private int <CurrentGroupId>k__BackingField; // 0x28
+	private AtlasDefinitions _definitions; // 0x30
+	private UsableManager _usableManager; // 0x38
+	private PauseManager _pauseManager; // 0x40
+	private Network _network; // 0x48
+	private NetworkIdentifiers _networkIdentifiers; // 0x50
+	private KartComposite _kartComposite; // 0x58
+	private bool _useFlag; // 0x60
+	private GameContextBase _context; // 0x68
+	private KartUsableManager.UsableStatus _currentlyHeldStatus; // 0x70
+	private DefinitionID _shuffledUsableDefinitionID; // 0xA0
+	private int _shuffleTimer; // 0xA8
+	private int _shuffleGroupId; // 0xAC
+	private int _shuffleDuration; // 0xB0
+	private int _equippingTimer; // 0xB4
+	private int _activatingTimer; // 0xB8
+	private int _reequipTimer; // 0xBC
+	private Dictionary<int, KartUsableManager.CommandsReceived> _usableGroupHistory; // 0xC0
+	private bool _ignoreUseCount; // 0xC8
+
+	// Properties
+	public int CurrentGroupId { get; set; }
+	public int UsesRemaining { get; }
+	public Usable CurHeldUsable { get; }
+	public bool HasUsableEquipped { get; }
+	public bool CanStartUseLocal { get; }
+	public bool IsEquipping { get; }
+	public bool IsActivating { get; }
+	public bool IsShuffling { get; }
+	public bool HasUsableEquippedOrShuffling { get; }
+	public bool IsReEquipping { get; }
+	public bool IgnoreUseCount { get; set; }
+
+	// Methods
+
+	[CompilerGeneratedAttribute] // RVA: 0x3B5C4 Offset: 0x3B5C4 VA: 0x3B5C4
+	// RVA: 0x15E1A64 Offset: 0x15E1A64 VA: 0x15E1A64
+	public int get_CurrentGroupId() { }
+
+	[CompilerGeneratedAttribute] // RVA: 0x3B5D4 Offset: 0x3B5D4 VA: 0x3B5D4
+	// RVA: 0x15E1A6C Offset: 0x15E1A6C VA: 0x15E1A6C
+	private void set_CurrentGroupId(int value) { }
+
+	// RVA: 0x15E1A74 Offset: 0x15E1A74 VA: 0x15E1A74
+	public int get_UsesRemaining() { }
+
+	// RVA: 0x15E1B30 Offset: 0x15E1B30 VA: 0x15E1B30
+	public Usable get_CurHeldUsable() { }
+
+	// RVA: 0x15E1AAC Offset: 0x15E1AAC VA: 0x15E1AAC
+	public bool get_HasUsableEquipped() { }
+
+	// RVA: 0x15E1B38 Offset: 0x15E1B38 VA: 0x15E1B38
+	public bool get_CanStartUseLocal() { }
+
+	// RVA: 0x15E1C04 Offset: 0x15E1C04 VA: 0x15E1C04
+	public bool get_IsEquipping() { }
+
+	// RVA: 0x15E1BD4 Offset: 0x15E1BD4 VA: 0x15E1BD4
+	public bool get_IsActivating() { }
+
+	// RVA: 0x15E1BC4 Offset: 0x15E1BC4 VA: 0x15E1BC4
+	public bool get_IsShuffling() { }
+
+	// RVA: 0x15E1C24 Offset: 0x15E1C24 VA: 0x15E1C24
+	public bool get_HasUsableEquippedOrShuffling() { }
+
+	// RVA: 0x15E1BF4 Offset: 0x15E1BF4 VA: 0x15E1BF4
+	public bool get_IsReEquipping() { }
+
+	// RVA: 0x15E1C44 Offset: 0x15E1C44 VA: 0x15E1C44
+	public bool get_IgnoreUseCount() { }
+
+	// RVA: 0x15E1C4C Offset: 0x15E1C4C VA: 0x15E1C4C
+	public void set_IgnoreUseCount(bool value) { }
+
+	// RVA: 0x15E1C54 Offset: 0x15E1C54 VA: 0x15E1C54
+	private int IncrementGroupID() { }
+
+	// RVA: 0x15E1C68 Offset: 0x15E1C68 VA: 0x15E1C68
+	public void Init(AtlasDefinitions definitions, UsableManager usableManager, PauseManager pauseManager, KartComposite kartComposite, GameContextBase context, Network network, NetworkIdentifiers networkIdentifiers) { }
+
+	// RVA: 0x15E1E30 Offset: 0x15E1E30 VA: 0x15E1E30
+	public void DeInit() { }
+
+	// RVA: 0x15E1F1C Offset: 0x15E1F1C VA: 0x15E1F1C
+	public void Update(IUpdateParams updateParams) { }
+
+	// RVA: 0x15E1FB0 Offset: 0x15E1FB0 VA: 0x15E1FB0
+	private void UpdateTimers() { }
+
+	// RVA: 0x15E2998 Offset: 0x15E2998 VA: 0x15E2998
+	public void StartShuffleLocal(DefinitionID definitionID) { }
+
+	// RVA: 0x15E2B7C Offset: 0x15E2B7C VA: 0x15E2B7C
+	public void UpdateShuffleData(DefinitionID definitionID) { }
+
+	// RVA: 0x15E2504 Offset: 0x15E2504 VA: 0x15E2504
+	private bool HasUsesRemaining(DefinitionID definitionID) { }
+
+	// RVA: 0x15E248C Offset: 0x15E248C VA: 0x15E248C
+	private bool CanEquipLocal() { }
+
+	// RVA: 0x15E2584 Offset: 0x15E2584 VA: 0x15E2584
+	private KartUsableManager.KartUsableCommand CreateEquipCommand(int groupId, UsableDefinition usableDef) { }
+
+	// RVA: 0x15E2C24 Offset: 0x15E2C24 VA: 0x15E2C24
+	public void ForceEquipLocal(DefinitionID definitionID) { }
+
+	// RVA: 0x15E27C8 Offset: 0x15E27C8 VA: 0x15E27C8
+	private void StartEquipLocal(DefinitionID definitionID) { }
+
+	// RVA: 0x15E2D28 Offset: 0x15E2D28 VA: 0x15E2D28
+	public void ConsumeLocal() { }
+
+	// RVA: 0x15E21CC Offset: 0x15E21CC VA: 0x15E21CC
+	public void StartUseLocal() { }
+
+	// RVA: 0x15E2DF0 Offset: 0x15E2DF0 VA: 0x15E2DF0
+	public void UnEquipLocal(bool unEquipImmediately = False) { }
+
+	// RVA: 0x15E2668 Offset: 0x15E2668 VA: 0x15E2668
+	private void AddNetworkUsableCommand(KartUsableManager.KartUsableCommand command, UsableType type = 0, bool execute = True) { }
+
+	// RVA: 0x15E30F8 Offset: 0x15E30F8 VA: 0x15E30F8
+	public void MigrationForceEquip(DefinitionID definition, int usesLeft, NetworkSessionTime time) { }
+
+	// RVA: 0x15E2C2C Offset: 0x15E2C2C VA: 0x15E2C2C
+	public void ExecuteCommand(KartUsableManager.KartUsableCommand command) { }
+
+	// RVA: 0x15E23F4 Offset: 0x15E23F4 VA: 0x15E23F4
+	private void ReEquip() { }
+
+	// RVA: 0x15E31DC Offset: 0x15E31DC VA: 0x15E31DC
+	private void EquipUsable(KartUsableManager.KartUsableCommand command, bool equipImmediate = False) { }
+
+	// RVA: 0x15E3A50 Offset: 0x15E3A50 VA: 0x15E3A50
+	private Usable SpawnUsable(KartUsableManager.UsableStatus status) { }
+
+	// RVA: 0x15E3588 Offset: 0x15E3588 VA: 0x15E3588
+	private void StartUse(KartUsableManager.KartUsableCommand command) { }
+
+	// RVA: 0x15E39EC Offset: 0x15E39EC VA: 0x15E39EC
+	private void Consume(KartUsableManager.KartUsableCommand command) { }
+
+	// RVA: 0x15E3D30 Offset: 0x15E3D30 VA: 0x15E3D30
+	private void SpawnAndUseImmediate(KartUsableManager.KartUsableCommand command) { }
+
+	// RVA: 0x15E233C Offset: 0x15E233C VA: 0x15E233C
+	private void FinishUse() { }
+
+	// RVA: 0x15E28B4 Offset: 0x15E28B4 VA: 0x15E28B4
+	private void CancelShuffle() { }
+
+	// RVA: 0x15E2F84 Offset: 0x15E2F84 VA: 0x15E2F84
+	private void UnEquip(KartUsableManager.KartUsableCommand command, bool immediate = False) { }
+
+	// RVA: 0x15E3AB0 Offset: 0x15E3AB0 VA: 0x15E3AB0
+	private void AttachToHandVisuals(Usable toHold) { }
+
+	// RVA: 0x15E3BE0 Offset: 0x15E3BE0 VA: 0x15E3BE0
+	private void RegisterStartUseReceived(KartUsableManager.KartUsableCommand command) { }
+
+	// RVA: 0x15E1ABC Offset: 0x15E1ABC VA: 0x15E1ABC
+	private int GetUsesLeft(int usableGroupID, int numberOfUses) { }
+
+	// RVA: 0x15E3F2C Offset: 0x15E3F2C VA: 0x15E3F2C
+	private void OnHostMigrationStarted(bool isHost) { }
+
+	// RVA: 0x15E3F34 Offset: 0x15E3F34 VA: 0x15E3F34
+	private string CommandToString(KartUsableManager.KartUsableCommand command) { }
+
+	// RVA: 0x15E4190 Offset: 0x15E4190 VA: 0x15E4190
+	public void .ctor() { }
+}
+
+
+================ KartVisualAnimation ================
+// Namespace: Atlas.Gameplay.Kart
+public class KartVisualAnimation // TypeDefIndex: 9969
+{
+	// Fields
+	public const string BoostSplatID = "BoostSplash";
+	private const float ImpactTimeBetweenAnimations = 0.75;
+	private const float ImpactMinimumVisualForce = 0.3;
+	private const float ImpactMinimumForceToPlayAnimation = 15;
+	private const float ImpactMaximumForceToPlayAnimation = 25;
+	private const float IncomingCooldownTime = 4;
+	private const float SatelliteVFXTime = 2.5;
+	private KartComposite _kartComposite; // 0x10
+	private CameraManager _cameraManager; // 0x18
+	private KartAudio _kartAudio; // 0x20
+	private KartVisualComposite _kartVisualComposite; // 0x28
+	private KartVisualBehaviour _kartVisualBehaviour; // 0x30
+	private CharacterVisualBehaviour _characterVisualBehaviour; // 0x38
+	private KartPhysics _kartPhysics; // 0x40
+	private KartVisualSettingsDefinition _kartVisualSettingsDefinition; // 0x48
+	private PostProcessingEffectBehaviour _postProcessingEffectBehaviour; // 0x50
+	private bool _driftEnabled; // 0x58
+	private bool _kickupEnabled; // 0x59
+	private bool _tyreSmokeEnabled; // 0x5A
+	private bool _forceGliderOn; // 0x5B
+	private bool _forceBoostersOn; // 0x5C
+	private DriftBoostType _currentDriftState; // 0x60
+	private bool _wasHitLastFrame; // 0x64
+	private bool _wasInvulnLastFrame; // 0x65
+	private Vector3 _kartVisualRootLocalPos; // 0x68
+	private float _timeSinceLastImpact; // 0x74
+	private float _incomingCooldownTimer; // 0x78
+	private float _sideSneerCooldownTimer; // 0x7C
+	private float _overtakenCooldownTimer; // 0x80
+	private float _overtakingCooldownTimer; // 0x84
+	private float _triggerStartLineAnimationTimer; // 0x88
+	private float _satelliteHitVFXTimer; // 0x8C
+	private float _laserWheelVFXTimer; // 0x90
+	private float _hopBoostSuccessVFXTimer; // 0x94
+	private bool _wasFlying; // 0x98
+	private float _landForce; // 0x9C
+	private bool _wasBoosting; // 0xA0
+	private byte _networkHopCounter; // 0xA1
+	private byte _networkHopBoostCounter; // 0xA2
+	private byte _networkRespawnCounter; // 0xA3
+	private float _networkSteeringWheel; // 0xA4
+	private bool _networkHitInvuln; // 0xA8
+
+	// Properties
+	public CharacterVisualBehaviour CharacterVisualBehaviour { get; }
+	public bool DriftEnabled { set; }
+	public bool KickupEnabled { set; }
+	public bool TyreSmokeEnabled { set; }
+	public bool HitInvuln { get; }
+
+	// Methods
+
+	// RVA: 0x15E41AC Offset: 0x15E41AC VA: 0x15E41AC
+	public CharacterVisualBehaviour get_CharacterVisualBehaviour() { }
+
+	// RVA: 0x15E41B4 Offset: 0x15E41B4 VA: 0x15E41B4
+	public void set_DriftEnabled(bool value) { }
+
+	// RVA: 0x15E41BC Offset: 0x15E41BC VA: 0x15E41BC
+	public void set_KickupEnabled(bool value) { }
+
+	// RVA: 0x15E41C4 Offset: 0x15E41C4 VA: 0x15E41C4
+	public void set_TyreSmokeEnabled(bool value) { }
+
+	// RVA: 0x15E41CC Offset: 0x15E41CC VA: 0x15E41CC
+	public bool get_HitInvuln() { }
+
+	// RVA: 0x15E4214 Offset: 0x15E4214 VA: 0x15E4214
+	public void Init(KartComposite kartComposite, CameraManager cameraManager, KartVisualSettingsDefinition kartVisualSettingsDefinition, KartAudio kartAudio) { }
+
+	// RVA: 0x15E436C Offset: 0x15E436C VA: 0x15E436C
+	public void PostInit(PostProcessingEffectBehaviour postProcessingEffectBehaviour) { }
+
+	// RVA: 0x15E4374 Offset: 0x15E4374 VA: 0x15E4374
+	public void DeInit() { }
+
+	// RVA: 0x15E4464 Offset: 0x15E4464 VA: 0x15E4464
+	public void Update(IUpdateParams updateParams) { }
+
+	// RVA: 0x15E5E58 Offset: 0x15E5E58 VA: 0x15E5E58
+	public void SetCharacterVisualBehaviour(CharacterVisualBehaviour characterVisualBehaviour) { }
+
+	// RVA: 0x15E5E60 Offset: 0x15E5E60 VA: 0x15E5E60
+	public void SetKartVisualBehaviour(KartVisualBehaviour kartVisualBehaviour) { }
+
+	// RVA: 0x15E5E68 Offset: 0x15E5E68 VA: 0x15E5E68
+	public void TriggerSatelliteHitVFX(bool isShield) { }
+
+	// RVA: 0x15E5EB0 Offset: 0x15E5EB0 VA: 0x15E5EB0
+	public void TriggerLaserWheelSpark(bool on, float duration) { }
+
+	// RVA: 0x15E5EEC Offset: 0x15E5EEC VA: 0x15E5EEC
+	public void LateUpdate(IUpdateParams updateParams) { }
+
+	// RVA: 0x15E683C Offset: 0x15E683C VA: 0x15E683C
+	public void OnHitOtherKartWithUsable(Transform hitTransform, UsableDefinition usableDefinition) { }
+
+	// RVA: 0x15E693C Offset: 0x15E693C VA: 0x15E693C
+	public void OnHomingProjectileIncoming() { }
+
+	// RVA: 0x15E69B0 Offset: 0x15E69B0 VA: 0x15E69B0
+	public void FinishResultsUpdated(int finishingPosition) { }
+
+	// RVA: 0x15E69F0 Offset: 0x15E69F0 VA: 0x15E69F0
+	public void SetFinishLineIndexParam(int finishingPosition) { }
+
+	// RVA: 0x15E6A60 Offset: 0x15E6A60 VA: 0x15E6A60
+	public void TriggerRandomStartLineAnimation(float delay = 0) { }
+
+	// RVA: 0x15E6A68 Offset: 0x15E6A68 VA: 0x15E6A68
+	public void TriggerAutoDriveReaction() { }
+
+	// RVA: 0x15E6A40 Offset: 0x15E6A40 VA: 0x15E6A40
+	private static int GetFinishLineIndexParamIdFromFinishingPosition(int finishingPosition) { }
+
+	// RVA: 0x15E6AA4 Offset: 0x15E6AA4 VA: 0x15E6AA4
+	public void PlaySideSneer(BaseVisualBehaviour.Side side) { }
+
+	// RVA: 0x15E6B28 Offset: 0x15E6B28 VA: 0x15E6B28
+	public void PlayOvertaken() { }
+
+	// RVA: 0x15E6B84 Offset: 0x15E6B84 VA: 0x15E6B84
+	public void PlayOvertaking() { }
+
+	// RVA: 0x15E3E50 Offset: 0x15E3E50 VA: 0x15E3E50
+	public void UnEquipItem() { }
+
+	// RVA: 0x15E3AF0 Offset: 0x15E3AF0 VA: 0x15E3AF0
+	public void PlayItemPickup(bool ignoreItemPickupParam) { }
+
+	// RVA: 0x15E3CF4 Offset: 0x15E3CF4 VA: 0x15E3CF4
+	public void PlayItemUse(UsableDefinition.UseType useAnimationType, float timeIntoAnim) { }
+
+	// RVA: 0x15E6FAC Offset: 0x15E6FAC VA: 0x15E6FAC
+	private void PlayItemTimeCheater() { }
+
+	// RVA: 0x15E6EC4 Offset: 0x15E6EC4 VA: 0x15E6EC4
+	private void PlayItemPropane() { }
+
+	// RVA: 0x15E6DD0 Offset: 0x15E6DD0 VA: 0x15E6DD0
+	private void PlayItemActivate(float timeIntoAnim) { }
+
+	// RVA: 0x15E6BE0 Offset: 0x15E6BE0 VA: 0x15E6BE0
+	public void PlayItemThrowForward(float timeIntoAnim) { }
+
+	// RVA: 0x15E6CD8 Offset: 0x15E6CD8 VA: 0x15E6CD8
+	public void PlayItemThrowBackward(float timeIntoAnim) { }
+
+	// RVA: 0x15E7088 Offset: 0x15E7088 VA: 0x15E7088
+	public bool TryPlayAnimatorStateOverride(int stateHash, bool needsKartToSucceed = True, bool needsCharacterToSucceed = True) { }
+
+	// RVA: 0x15E71B0 Offset: 0x15E71B0 VA: 0x15E71B0
+	public void SetBoostIntensityParameter(float boostIntensity) { }
+
+	// RVA: 0x15E729C Offset: 0x15E729C VA: 0x15E729C
+	private void OnCollisionEnter(KartPhysicsCollisionInfo other) { }
+
+	// RVA: 0x15E739C Offset: 0x15E739C VA: 0x15E739C
+	private void OnCollisionExit(KartPhysicsCollisionInfo other) { }
+
+	// RVA: 0x15E73A0 Offset: 0x15E73A0 VA: 0x15E73A0
+	public void SetGlidingOverride(bool forceGliding) { }
+
+	// RVA: 0x15E73A8 Offset: 0x15E73A8 VA: 0x15E73A8
+	public void SetBoosterOverride(bool boosterOverride) { }
+
+	// RVA: 0x15E73B0 Offset: 0x15E73B0 VA: 0x15E73B0
+	public void .ctor() { }
+}
+
+
+================ KartVisualComposite ================
+// Namespace: Atlas.Gameplay.Kart
+public class KartVisualComposite // TypeDefIndex: 9970
+{
+	// Fields
+	public const int AnyMaterialId = -1;
+	public const int CharacterMaterialId = 0;
+	public const int KartMaterialId = 1;
+	public const int GliderMaterialId = 2;
+	public const int WheelsMaterialId = 3;
+	public const int AntennaMaterialId = 4;
+	public const int BoostMaterialId = 5;
+	private const string UntaggedTag = "Untagged";
+	private const string DontOverrideTag = "DontOverrideCellShading";
+	private const int InitialMeshRendererMaterialCapacity = 10;
+	private const int InitialMeshRendererCapacity = 10;
+	private const int InitialMaterialCapacity = 2;
+	private const string GreyScaleToonShaderKeyword = "GREYSCALE";
+	private const float GliderRegionId = 8;
+	private const float AntennaRegionId = 10;
+	private const float KartRegionId = 12;
+	private const float CharacterRegionId = 14;
+	private const float WheelsRegionId = 16;
+	private const float BoostRegionId = 16;
+	protected GameObject _kartRootObject; // 0x10
+	protected GameObject _visualCompositeParent; // 0x18
+	private MaterialDuplicator _overridableToonMaterialDuplicator; // 0x20
+	private MaterialDuplicator _toonMaterialDuplicator; // 0x28
+	private RuntimeAnimatorController _originalKartController; // 0x30
+	private List<GameObject> _boostsGameObjects; // 0x38
+	protected GameObject _kartVisual; // 0x40
+	protected GameObject _characterVisual; // 0x48
+	protected GameObject _gliderVisual; // 0x50
+	protected GameObject _antennaVisual; // 0x58
+	protected GameObject _boostDriftVisualLeft; // 0x60
+	protected GameObject _boostDriftVisualRight; // 0x68
+	protected GameObject _boostAccelerationVisualLeft1; // 0x70
+	protected GameObject _boostAccelerationVisualRight1; // 0x78
+	protected GameObject _boostAccelerationVisualLeft2; // 0x80
+	protected GameObject _boostAccelerationVisualRight2; // 0x88
+	protected GameObject _boostAccelerationVisualLeft3; // 0x90
+	protected GameObject _boostAccelerationVisualRight3; // 0x98
+	protected GameObject _wheelFLVisual; // 0xA0
+	protected GameObject _wheelFRVisual; // 0xA8
+	protected GameObject _wheelRLVisual; // 0xB0
+	protected GameObject _wheelRRVisual; // 0xB8
+	protected KartLoadout _currentLoadout; // 0xC0
+	protected AtlasShaders _atlasShaders; // 0x100
+	protected KartVisualBehaviour _kartVisualsBehaviour; // 0x108
+	protected CharacterVisualBehaviour _characterVisualBehaviour; // 0x110
+	protected GliderVisualBehaviour _gliderVisualBehaviour; // 0x118
+	protected AntennaVisualBehaviour _antennaVisualBehaviour; // 0x120
+	protected BoostVisualBehaviour _boostVisualBehaviourLeft; // 0x128
+	protected BoostVisualBehaviour _boostVisualBehaviourRight; // 0x130
+	protected BoostAccelerationVisualBehaviour _boostAccelerationBehaviourLeft1; // 0x138
+	protected BoostAccelerationVisualBehaviour _boostAccelerationBehaviourRight1; // 0x140
+	protected BoostAccelerationVisualBehaviour _boostAccelerationBehaviourLeft2; // 0x148
+	protected BoostAccelerationVisualBehaviour _boostAccelerationBehaviourRight2; // 0x150
+	protected BoostAccelerationVisualBehaviour _boostAccelerationBehaviourLeft3; // 0x158
+	protected BoostAccelerationVisualBehaviour _boostAccelerationBehaviourRight3; // 0x160
+	protected GameObject _boostAccelerationSparks; // 0x168
+	protected WheelVisualBehaviour _wheelFLVisualBehaviour; // 0x170
+	protected WheelVisualBehaviour _wheelFRVisualBehaviour; // 0x178
+	protected WheelVisualBehaviour _wheelRLVisualBehaviour; // 0x180
+	protected WheelVisualBehaviour _wheelRRVisualBehaviour; // 0x188
+	private bool _isFrontEndKart; // 0x190
+	private List<LODGroup> _lodChildren; // 0x198
+	private List<LODGroup> _pendingForcedLODs; // 0x1A0
+	private Vector3 _characterPrefabPosition; // 0x1A8
+	private Quaternion _characterPrefabRotation; // 0x1B4
+	private Vector3 _characterPrefabScale; // 0x1C4
+
+	// Properties
+	public GameObject CharacterVisual { get; }
+	public GameObject KartVisual { get; }
+	public GameObject GliderVisual { get; }
+	public GameObject AntennaVisual { get; }
+	public GameObject WheelFLVisual { get; }
+	public GameObject WheelFRVisual { get; }
+	public GameObject WheelRLVisual { get; }
+	public GameObject WheelRRVisual { get; }
+	public KartLoadout CurrentKartLoadout { get; }
+	public KartVisualBehaviour KartVisualsBehaviour { get; }
+	public CharacterVisualBehaviour CharacterVisualBehaviour { get; }
+	public GliderVisualBehaviour GliderVisualBehaviour { get; }
+	public AntennaVisualBehaviour AntennaVisualBehaviour { get; }
+	public WheelVisualBehaviour WheelFLVisualBehaviour { get; }
+	public WheelVisualBehaviour WheelFRVisualBehaviour { get; }
+	public WheelVisualBehaviour WheelRLVisualBehaviour { get; }
+	public WheelVisualBehaviour WheelRRVisualBehaviour { get; }
+	public bool IsFrontEndKart { get; }
+	public GameObject KartVisualsRoot { get; }
+	public MaterialDuplicator OverridableToonMaterialDuplicator { get; }
+	public MaterialDuplicator ToonMaterialDuplicator { get; }
+	public float LargestVisualAxisMagnitude { get; }
+	public MaterialDuplicator MaterialDuplicator { get; }
+
+	// Methods
+
+	// RVA: 0x15E8814 Offset: 0x15E8814 VA: 0x15E8814
+	public GameObject get_CharacterVisual() { }
+
+	// RVA: 0x15E881C Offset: 0x15E881C VA: 0x15E881C
+	public GameObject get_KartVisual() { }
+
+	// RVA: 0x15E8824 Offset: 0x15E8824 VA: 0x15E8824
+	public GameObject get_GliderVisual() { }
+
+	// RVA: 0x15E882C Offset: 0x15E882C VA: 0x15E882C
+	public GameObject get_AntennaVisual() { }
+
+	// RVA: 0x15E8834 Offset: 0x15E8834 VA: 0x15E8834
+	public GameObject get_WheelFLVisual() { }
+
+	// RVA: 0x15E883C Offset: 0x15E883C VA: 0x15E883C
+	public GameObject get_WheelFRVisual() { }
+
+	// RVA: 0x15E8844 Offset: 0x15E8844 VA: 0x15E8844
+	public GameObject get_WheelRLVisual() { }
+
+	// RVA: 0x15E884C Offset: 0x15E884C VA: 0x15E884C
+	public GameObject get_WheelRRVisual() { }
+
+	// RVA: 0x15E8854 Offset: 0x15E8854 VA: 0x15E8854
+	public KartLoadout get_CurrentKartLoadout() { }
+
+	// RVA: 0x15E8868 Offset: 0x15E8868 VA: 0x15E8868
+	public KartVisualBehaviour get_KartVisualsBehaviour() { }
+
+	// RVA: 0x15E8870 Offset: 0x15E8870 VA: 0x15E8870
+	public CharacterVisualBehaviour get_CharacterVisualBehaviour() { }
+
+	// RVA: 0x15E8878 Offset: 0x15E8878 VA: 0x15E8878
+	public GliderVisualBehaviour get_GliderVisualBehaviour() { }
+
+	// RVA: 0x15E8880 Offset: 0x15E8880 VA: 0x15E8880
+	public AntennaVisualBehaviour get_AntennaVisualBehaviour() { }
+
+	// RVA: 0x15E8888 Offset: 0x15E8888 VA: 0x15E8888
+	public WheelVisualBehaviour get_WheelFLVisualBehaviour() { }
+
+	// RVA: 0x15E8890 Offset: 0x15E8890 VA: 0x15E8890
+	public WheelVisualBehaviour get_WheelFRVisualBehaviour() { }
+
+	// RVA: 0x15E8898 Offset: 0x15E8898 VA: 0x15E8898
+	public WheelVisualBehaviour get_WheelRLVisualBehaviour() { }
+
+	// RVA: 0x15E88A0 Offset: 0x15E88A0 VA: 0x15E88A0
+	public WheelVisualBehaviour get_WheelRRVisualBehaviour() { }
+
+	// RVA: 0x15E88A8 Offset: 0x15E88A8 VA: 0x15E88A8
+	public bool get_IsFrontEndKart() { }
+
+	// RVA: 0x15E88B0 Offset: 0x15E88B0 VA: 0x15E88B0
+	public GameObject get_KartVisualsRoot() { }
+
+	// RVA: 0x15E88B8 Offset: 0x15E88B8 VA: 0x15E88B8
+	public MaterialDuplicator get_OverridableToonMaterialDuplicator() { }
+
+	// RVA: 0x15E88C0 Offset: 0x15E88C0 VA: 0x15E88C0
+	public MaterialDuplicator get_ToonMaterialDuplicator() { }
+
+	// RVA: 0x15E88C8 Offset: 0x15E88C8 VA: 0x15E88C8
+	public float get_LargestVisualAxisMagnitude() { }
+
+	// RVA: 0x15E88D0 Offset: 0x15E88D0 VA: 0x15E88D0
+	public MaterialDuplicator get_MaterialDuplicator() { }
+
+	// RVA: 0x15E88D8 Offset: 0x15E88D8 VA: 0x15E88D8
+	public void Init(GameObject kartRootObj, GameObject visualCompositeParent, GameObject kartVisualPrefab, GameObject characterPrefab, GameObject gliderPrefab, GameObject antennaPrefab, GameObject frontWheelsPrefab, GameObject rearWheelsPrefab, GameObject boostPrefab, KartLoadout loadout, AtlasShaders atlasShaders) { }
+
+	// RVA: 0x15E899C Offset: 0x15E899C VA: 0x15E899C
+	public void Init(GameObject kartRootObj, GameObject visualCompositeParent, AtlasShaders atlasShaders) { }
+
+	// RVA: 0x15E9EE0 Offset: 0x15E9EE0 VA: 0x15E9EE0
+	public void DeInit() { }
+
+	// RVA: 0x15EA148 Offset: 0x15EA148 VA: 0x15EA148
+	public void SetKartInFrontEnd() { }
+
+	// RVA: 0x15E8AB0 Offset: 0x15E8AB0 VA: 0x15E8AB0
+	public void SetKart(GameObject kartPrefab) { }
+
+	// RVA: 0x15E8CDC Offset: 0x15E8CDC VA: 0x15E8CDC
+	public void SetCharacter(GameObject characterPrefab) { }
+
+	// RVA: 0x15E8EAC Offset: 0x15E8EAC VA: 0x15E8EAC
+	public void SetGlider(GameObject gliderPrefab) { }
+
+	// RVA: 0x15E90D4 Offset: 0x15E90D4 VA: 0x15E90D4
+	public void SetFrontWheels(GameObject frontWheelPrefab) { }
+
+	// RVA: 0x15E92D0 Offset: 0x15E92D0 VA: 0x15E92D0
+	public void SetRearWheels(GameObject rearWheelPrefab) { }
+
+	// RVA: 0x15E8FB0 Offset: 0x15E8FB0 VA: 0x15E8FB0
+	public void SetAntenna(GameObject antennaPrefab) { }
+
+	// RVA: 0x15E94CC Offset: 0x15E94CC VA: 0x15E94CC
+	public void SetBoost(GameObject boostPrefab) { }
+
+	// RVA: 0x15EA850 Offset: 0x15EA850 VA: 0x15EA850
+	public bool HasAntenna() { }
+
+	// RVA: 0x15EA45C Offset: 0x15EA45C VA: 0x15EA45C
+	private void PostSetKartOrCharacter() { }
+
+	// RVA: 0x15EA8C4 Offset: 0x15EA8C4 VA: 0x15EA8C4
+	private void AttachCharacterToKart() { }
+
+	// RVA: 0x15EA9A4 Offset: 0x15EA9A4 VA: 0x15EA9A4
+	private void AdjustForSeatingPosition() { }
+
+	// RVA: 0x15EAB0C Offset: 0x15EAB0C VA: 0x15EAB0C
+	private void ApplyCharacterSpecificKartAnimatorOverride() { }
+
+	// RVA: 0x15EACA0 Offset: 0x15EACA0 VA: 0x15EACA0
+	public void SetVisualRootActive(bool active) { }
+
+	// RVA: 0x15EACDC Offset: 0x15EACDC VA: 0x15EACDC
+	public void SetGreyScale(bool greyScaleEnabled, int materialDuplicatorId) { }
+
+	// RVA: 0x15EAFC0 Offset: 0x15EAFC0 VA: 0x15EAFC0
+	public void SetOutlineTextureBias(float mipBias) { }
+
+	// RVA: 0x15EB390 Offset: 0x15EB390 VA: 0x15EB390
+	public void SetOutlineTextureBias(int materialDuplicatorId, float mipBias) { }
+
+	// RVA: 0x15EB048 Offset: 0x15EB048 VA: 0x15EB048
+	private void SetTextureBias(int textureMaterialParamId, int materialDuplicatorId, float mipBias) { }
+
+	// RVA: 0x15EB41C Offset: 0x15EB41C VA: 0x15EB41C
+	private void SetRegionId(int materialDuplicatorId, float regionId) { }
+
+	// RVA: -1 Offset: -1
+	private void InstantiatePartAndParentTo<TVisualBehaviour>(GameObject prefab, GameObject attachmentPoint, int materialDuplicatorId, float regionId, ref GameObject visualRef, out TVisualBehaviour visualBehaviour) { }
+	/* GenericInstMethod :
+	|
+	|-RVA: 0x1871DD0 Offset: 0x1871DD0 VA: 0x1871DD0
+	|-KartVisualComposite.InstantiatePartAndParentTo<AntennaVisualBehaviour>
+	|-KartVisualComposite.InstantiatePartAndParentTo<BoostAccelerationVisualBehaviour>
+	|-KartVisualComposite.InstantiatePartAndParentTo<BoostVisualBehaviour>
+	|-KartVisualComposite.InstantiatePartAndParentTo<CharacterVisualBehaviour>
+	|-KartVisualComposite.InstantiatePartAndParentTo<GliderVisualBehaviour>
+	|-KartVisualComposite.InstantiatePartAndParentTo<KartVisualBehaviour>
+	|-KartVisualComposite.InstantiatePartAndParentTo<object>
+	|-KartVisualComposite.InstantiatePartAndParentTo<WheelVisualBehaviour>
+	*/
+
+	// RVA: 0x15EA154 Offset: 0x15EA154 VA: 0x15EA154
+	private void UnParentPart(GameObject visualRef) { }
+
+	// RVA: 0x15EA314 Offset: 0x15EA314 VA: 0x15EA314
+	private void DestroyPart(GameObject visualRef, int materialDuplicatorId) { }
+
+	// RVA: 0x15EA20C Offset: 0x15EA20C VA: 0x15EA20C
+	private void ParentPartTo(GameObject attachmentPoint, GameObject visualRef) { }
+
+	// RVA: 0x15EB740 Offset: 0x15EB740 VA: 0x15EB740
+	public void Update() { }
+
+	// RVA: 0x15EA52C Offset: 0x15EA52C VA: 0x15EA52C
+	private void SetWheelRotation(Transform wheelVisualTransform, bool isRightHandSide) { }
+
+	// RVA: -1 Offset: -1
+	private void DestroyAndNullOut<TVisualBehaviour>(ref GameObject visualObject, ref TVisualBehaviour behaviour) { }
+	/* GenericInstMethod :
+	|
+	|-RVA: 0x1871C5C Offset: 0x1871C5C VA: 0x1871C5C
+	|-KartVisualComposite.DestroyAndNullOut<AntennaVisualBehaviour>
+	|-KartVisualComposite.DestroyAndNullOut<BoostAccelerationVisualBehaviour>
+	|-KartVisualComposite.DestroyAndNullOut<BoostVisualBehaviour>
+	|-KartVisualComposite.DestroyAndNullOut<CharacterVisualBehaviour>
+	|-KartVisualComposite.DestroyAndNullOut<GliderVisualBehaviour>
+	|-KartVisualComposite.DestroyAndNullOut<KartVisualBehaviour>
+	|-KartVisualComposite.DestroyAndNullOut<object>
+	|-KartVisualComposite.DestroyAndNullOut<WheelVisualBehaviour>
+	*/
+
+	// RVA: 0x15EA580 Offset: 0x15EA580 VA: 0x15EA580
+	private void ToggleKartNonDefaultBoosterVFX(bool toggle) { }
+
+	// RVA: 0x15EB93C Offset: 0x15EB93C VA: 0x15EB93C
+	public void .ctor() { }
+}
+
+
+================ KartPhysics ================
+// Namespace: Atlas.Gameplay.Kart
+public class KartPhysics // TypeDefIndex: 9978
+{
+	// Fields
+	[CompilerGeneratedAttribute] // RVA: 0x30B34 Offset: 0x30B34 VA: 0x30B34
+	private OnTriggerDelegate OnTriggerEnterDelegate; // 0x10
+	[CompilerGeneratedAttribute] // RVA: 0x30B44 Offset: 0x30B44 VA: 0x30B44
+	private OnTriggerDelegate OnTriggerExitDelegate; // 0x18
+	[CompilerGeneratedAttribute] // RVA: 0x30B54 Offset: 0x30B54 VA: 0x30B54
+	private OnCollisionDelegate OnCollisionEnterDelegate; // 0x20
+	[CompilerGeneratedAttribute] // RVA: 0x30B64 Offset: 0x30B64 VA: 0x30B64
+	private OnCollisionDelegate OnCollisionExitDelegate; // 0x28
+	protected KartRootBehaviour _physicsRootBehaviour; // 0x30
+	protected KartPhysicsSetup _setup; // 0x38
+	protected KartPhysicsHandling _handling; // 0x40
+	protected KartPhysicsInput _input; // 0x48
+	protected GameObject _colliders; // 0x50
+	protected Replicator _replicator; // 0x58
+	private KartPhysicsHandlingModifiersManager _handlingModifiersManager; // 0x60
+	private KartComposite _kartComposite; // 0x68
+	private Rigidbody _rigidBody; // 0x70
+	private KartPhysicsState _state; // 0x78
+	private KartPhysicsConfig _config; // 0x358
+	private Vector3 _resetPosition; // 0x400
+	private Quaternion _resetRotation; // 0x40C
+	private Vector3 _resetVelocity; // 0x41C
+	private bool _reset; // 0x428
+	private bool _intialized; // 0x429
+	private KartVisualSettingsDefinition _kartVisualSettingsDefinition; // 0x430
+	private BurstCompatiblePhysicsHandling _handlingBurst; // 0x438
+	private KartManager _kartManager; // 0x580
+	private NativeArray<DriftBoostLevel> _driftBoostLevelsTable; // 0x588
+	private KartSuspensionState[] _wheels; // 0x598
+	private KartPhysicsRaycastResult[] _suspensionsRaycastResults; // 0x5A0
+	private RaycastHit[] _rayCastHitResults; // 0x5A8
+	private bool _burstContainersInited; // 0x5B0
+	private float _colCoolDown; // 0x5B4
+	private float _colTriggerCoolDown; // 0x5B8
+	private bool _performRaycast; // 0x5BC
+	private bool _performedRaycastThisFrame; // 0x5BD
+	private bool _preparedJobThisFixedUpdate; // 0x5BE
+	private int _kartPhysicsLayer; // 0x5C0
+	private int _kartPhysicsGhostLayer; // 0x5C4
+	private float _initialMass; // 0x5C8
+	private byte _hopCounter; // 0x5CC
+	private byte _hopBoostCounter; // 0x5CD
+	private byte _respawnCounter; // 0x5CE
+	private static readonly ProfilerMarker EarlyUpdateProfilerMarker; // 0x0
+	private static readonly ProfilerMarker FixedUpdateProfilerMarker; // 0x8
+	private static readonly ProfilerMarker PreFixedUpdateProfilerMarker; // 0x10
+	private static readonly ProfilerMarker PostFixedUpdateProfilerMarker; // 0x18
+
+	// Properties
+	public KartPhysicsHandlingModifiersManager HandlingModifiersManager { get; }
+	public KartPhysicsConfig KartPhysicsConfig { get; }
+	public GameObject GameObject { get; }
+	public Rigidbody RigidBody { get; }
+	public Replicator Replicator { get; }
+	public KartPhysicsInput PhysicsInput { get; }
+	public KartPhysicsHandling PhysicsHandling { get; }
+	[IsReadOnlyAttribute] // RVA: 0x3D8EC Offset: 0x3D8EC VA: 0x3D8EC
+	public KartPhysicsState PhysicsState { get; }
+	[IsReadOnlyAttribute] // RVA: 0x3D8FC Offset: 0x3D8FC VA: 0x3D8FC
+	public KartSuspensionState[] Wheels { get; }
+	[IsReadOnlyAttribute] // RVA: 0x3D90C Offset: 0x3D90C VA: 0x3D90C
+	public KartSuspensionState Suspension { get; }
+	[IsReadOnlyAttribute] // RVA: 0x3D91C Offset: 0x3D91C VA: 0x3D91C
+	public KartPhysicsLngForceState LngForce { get; }
+	[IsReadOnlyAttribute] // RVA: 0x3D92C Offset: 0x3D92C VA: 0x3D92C
+	public KartPhysicsForceState LatForce { get; }
+	[IsReadOnlyAttribute] // RVA: 0x3D93C Offset: 0x3D93C VA: 0x3D93C
+	public KartPhysicsForceState VertForce { get; }
+	[IsReadOnlyAttribute] // RVA: 0x3D94C Offset: 0x3D94C VA: 0x3D94C
+	public KartPhysicsForceState GlidingForce { get; }
+	[IsReadOnlyAttribute] // RVA: 0x3D95C Offset: 0x3D95C VA: 0x3D95C
+	public KartPhysicsRotForceState RotForce { get; }
+	[IsReadOnlyAttribute] // RVA: 0x3D96C Offset: 0x3D96C VA: 0x3D96C
+	public KartPhysicsAeroState Aero { get; }
+	[IsReadOnlyAttribute] // RVA: 0x3D97C Offset: 0x3D97C VA: 0x3D97C
+	public KartPhysicsBodyState Body { get; }
+	[IsReadOnlyAttribute] // RVA: 0x3D98C Offset: 0x3D98C VA: 0x3D98C
+	public KartPhysicsEventsState Events { get; }
+	[IsReadOnlyAttribute] // RVA: 0x3D99C Offset: 0x3D99C VA: 0x3D99C
+	public KartPhysicsVisualState VisualState { get; }
+	public bool HitInvuln { get; }
+	public bool HopInvuln { get; }
+	public bool IsInvuln { get; }
+	public float WheelRotation { get; }
+	public float SteerAngle { get; }
+	public float SteerWheelDisplay { get; }
+	public float DriftDisplay { get; }
+	public KartPhysicsSetup KartSetup { get; }
+
+	// Methods
+
+	[CompilerGeneratedAttribute] // RVA: 0x3B5E4 Offset: 0x3B5E4 VA: 0x3B5E4
+	// RVA: 0x15D1BD4 Offset: 0x15D1BD4 VA: 0x15D1BD4
+	public void add_OnTriggerEnterDelegate(OnTriggerDelegate value) { }
+
+	[CompilerGeneratedAttribute] // RVA: 0x3B5F4 Offset: 0x3B5F4 VA: 0x3B5F4
+	// RVA: 0x15D1C74 Offset: 0x15D1C74 VA: 0x15D1C74
+	public void remove_OnTriggerEnterDelegate(OnTriggerDelegate value) { }
+
+	[CompilerGeneratedAttribute] // RVA: 0x3B604 Offset: 0x3B604 VA: 0x3B604
+	// RVA: 0x15D1D14 Offset: 0x15D1D14 VA: 0x15D1D14
+	public void add_OnTriggerExitDelegate(OnTriggerDelegate value) { }
+
+	[CompilerGeneratedAttribute] // RVA: 0x3B614 Offset: 0x3B614 VA: 0x3B614
+	// RVA: 0x15D1DB4 Offset: 0x15D1DB4 VA: 0x15D1DB4
+	public void remove_OnTriggerExitDelegate(OnTriggerDelegate value) { }
+
+	[CompilerGeneratedAttribute] // RVA: 0x3B624 Offset: 0x3B624 VA: 0x3B624
+	// RVA: 0x15D1E54 Offset: 0x15D1E54 VA: 0x15D1E54
+	public void add_OnCollisionEnterDelegate(OnCollisionDelegate value) { }
+
+	[CompilerGeneratedAttribute] // RVA: 0x3B634 Offset: 0x3B634 VA: 0x3B634
+	// RVA: 0x15D1EF4 Offset: 0x15D1EF4 VA: 0x15D1EF4
+	public void remove_OnCollisionEnterDelegate(OnCollisionDelegate value) { }
+
+	[CompilerGeneratedAttribute] // RVA: 0x3B644 Offset: 0x3B644 VA: 0x3B644
+	// RVA: 0x15D1F94 Offset: 0x15D1F94 VA: 0x15D1F94
+	public void add_OnCollisionExitDelegate(OnCollisionDelegate value) { }
+
+	[CompilerGeneratedAttribute] // RVA: 0x3B654 Offset: 0x3B654 VA: 0x3B654
+	// RVA: 0x15D2034 Offset: 0x15D2034 VA: 0x15D2034
+	public void remove_OnCollisionExitDelegate(OnCollisionDelegate value) { }
+
+	// RVA: 0x15D20D4 Offset: 0x15D20D4 VA: 0x15D20D4
+	public KartPhysicsHandlingModifiersManager get_HandlingModifiersManager() { }
+
+	// RVA: 0x15D20DC Offset: 0x15D20DC VA: 0x15D20DC
+	public KartPhysicsConfig get_KartPhysicsConfig() { }
+
+	// RVA: 0x15CB1DC Offset: 0x15CB1DC VA: 0x15CB1DC
+	public GameObject get_GameObject() { }
+
+	// RVA: 0x15D2114 Offset: 0x15D2114 VA: 0x15D2114
+	public Rigidbody get_RigidBody() { }
+
+	// RVA: 0x15D211C Offset: 0x15D211C VA: 0x15D211C
+	public Replicator get_Replicator() { }
+
+	// RVA: 0x15D2124 Offset: 0x15D2124 VA: 0x15D2124
+	public KartPhysicsInput get_PhysicsInput() { }
+
+	// RVA: 0x15D212C Offset: 0x15D212C VA: 0x15D212C
+	public KartPhysicsHandling get_PhysicsHandling() { }
+
+	// RVA: 0x15D2134 Offset: 0x15D2134 VA: 0x15D2134
+	public ref KartPhysicsState get_PhysicsState() { }
+
+	// RVA: 0x15D213C Offset: 0x15D213C VA: 0x15D213C
+	public ref KartSuspensionState[] get_Wheels() { }
+
+	// RVA: 0x15D2144 Offset: 0x15D2144 VA: 0x15D2144
+	public ref KartSuspensionState get_Suspension() { }
+
+	// RVA: 0x15D214C Offset: 0x15D214C VA: 0x15D214C
+	public ref KartPhysicsLngForceState get_LngForce() { }
+
+	// RVA: 0x15D2154 Offset: 0x15D2154 VA: 0x15D2154
+	public ref KartPhysicsForceState get_LatForce() { }
+
+	// RVA: 0x15D215C Offset: 0x15D215C VA: 0x15D215C
+	public ref KartPhysicsForceState get_VertForce() { }
+
+	// RVA: 0x15D2164 Offset: 0x15D2164 VA: 0x15D2164
+	public ref KartPhysicsForceState get_GlidingForce() { }
+
+	// RVA: 0x15D216C Offset: 0x15D216C VA: 0x15D216C
+	public ref KartPhysicsRotForceState get_RotForce() { }
+
+	// RVA: 0x15D2174 Offset: 0x15D2174 VA: 0x15D2174
+	public ref KartPhysicsAeroState get_Aero() { }
+
+	// RVA: 0x15C3028 Offset: 0x15C3028 VA: 0x15C3028
+	public ref KartPhysicsBodyState get_Body() { }
+
+	// RVA: 0x15D217C Offset: 0x15D217C VA: 0x15D217C
+	public ref KartPhysicsEventsState get_Events() { }
+
+	// RVA: 0x15D2184 Offset: 0x15D2184 VA: 0x15D2184
+	public ref KartPhysicsVisualState get_VisualState() { }
+
+	// RVA: 0x15D218C Offset: 0x15D218C VA: 0x15D218C
+	public bool get_HitInvuln() { }
+
+	// RVA: 0x15D21AC Offset: 0x15D21AC VA: 0x15D21AC
+	public bool get_HopInvuln() { }
+
+	// RVA: 0x15D21B4 Offset: 0x15D21B4 VA: 0x15D21B4
+	public bool get_IsInvuln() { }
+
+	// RVA: 0x15D21FC Offset: 0x15D21FC VA: 0x15D21FC
+	public float get_WheelRotation() { }
+
+	// RVA: 0x15D2204 Offset: 0x15D2204 VA: 0x15D2204
+	public float get_SteerAngle() { }
+
+	// RVA: 0x15D220C Offset: 0x15D220C VA: 0x15D220C
+	public float get_SteerWheelDisplay() { }
+
+	// RVA: 0x15D2214 Offset: 0x15D2214 VA: 0x15D2214
+	public float get_DriftDisplay() { }
+
+	// RVA: 0x15D221C Offset: 0x15D221C VA: 0x15D221C
+	public KartPhysicsSetup get_KartSetup() { }
+
+	// RVA: 0x15C9760 Offset: 0x15C9760 VA: 0x15C9760
+	public void Init(KartComposite kartComposite, KartRootBehaviour kartRootBehaviour, KartPhysicsInput input, KartPhysicsHandling handling, KartVisualSettingsDefinition kartVisualsSettings, bool performRaycastFirst) { }
+
+	// RVA: 0x15C9458 Offset: 0x15C9458 VA: 0x15C9458
+	public void RayCastRBToGround() { }
+
+	// RVA: 0x15C1EE8 Offset: 0x15C1EE8 VA: 0x15C1EE8
+	public void DeInit() { }
+
+	// RVA: 0x15D2804 Offset: 0x15D2804 VA: 0x15D2804
+	private void KartPhysicsJobDispose() { }
+
+	// RVA: 0x15D2900 Offset: 0x15D2900 VA: 0x15D2900
+	private void KartPhysicsJobInit() { }
+
+	// RVA: 0x15D270C Offset: 0x15D270C VA: 0x15D270C
+	private void InitCollidersAndRigidbody() { }
+
+	// RVA: 0x15D2D20 Offset: 0x15D2D20 VA: 0x15D2D20
+	private void PostInitCollidersAndRigidbody() { }
+
+	// RVA: 0x15D2860 Offset: 0x15D2860 VA: 0x15D2860
+	private void DisablePhysics() { }
+
+	// RVA: 0x15D2224 Offset: 0x15D2224 VA: 0x15D2224
+	private void InitPhysics() { }
+
+	// RVA: 0x15C1CE0 Offset: 0x15C1CE0 VA: 0x15C1CE0
+	public void PostInit() { }
+
+	// RVA: 0x15C2700 Offset: 0x15C2700 VA: 0x15C2700
+	public void EarlyUpdate(IUpdateParams updateParams) { }
+
+	// RVA: 0x15C30C4 Offset: 0x15C30C4 VA: 0x15C30C4
+	public void PrintState() { }
+
+	// RVA: 0x15C20D0 Offset: 0x15C20D0 VA: 0x15C20D0
+	public void PreFixedUpdate(IUpdateParams updateParams) { }
+
+	// RVA: 0x15C2368 Offset: 0x15C2368 VA: 0x15C2368
+	public void FixedUpdate(IUpdateParams updateParams) { }
+
+	// RVA: 0x15C2588 Offset: 0x15C2588 VA: 0x15C2588
+	public void PostFixedUpdate(IUpdateParams updateParams) { }
+
+	// RVA: 0x15D3278 Offset: 0x15D3278 VA: 0x15D3278
+	private bool PreFixedUpdate(IUpdateParams updateParams, ref KartPhysicsState stateBurst) { }
+
+	// RVA: 0x15D4420 Offset: 0x15D4420 VA: 0x15D4420
+	private void FixedUpdate() { }
+
+	// RVA: 0x15D4454 Offset: 0x15D4454 VA: 0x15D4454
+	private void PostFixedUpdate(IUpdateParams updateParams, ref KartPhysicsState stateBurst) { }
+
+	// RVA: 0x15D2E04 Offset: 0x15D2E04 VA: 0x15D2E04
+	private void CacheRigidBodyValues() { }
+
+	// RVA: 0x15D2F78 Offset: 0x15D2F78 VA: 0x15D2F78
+	private void UpdateReplication(IUpdateParams tick) { }
+
+	// RVA: 0x15C3760 Offset: 0x15C3760 VA: 0x15C3760
+	public void LateUpdate(IUpdateParams updateParams) { }
+
+	// RVA: 0x15D4B74 Offset: 0x15D4B74 VA: 0x15D4B74
+	public bool IsBoosting() { }
+
+	// RVA: 0x15D4BB0 Offset: 0x15D4BB0 VA: 0x15D4BB0
+	public bool IsDrifting() { }
+
+	// RVA: 0x15D4BD8 Offset: 0x15D4BD8 VA: 0x15D4BD8
+	public bool IsGliding() { }
+
+	// RVA: 0x15D4BC8 Offset: 0x15D4BC8 VA: 0x15D4BC8
+	public bool IsDriftStartLeftSide() { }
+
+	// RVA: 0x15D4BC0 Offset: 0x15D4BC0 VA: 0x15D4BC0
+	public bool IsWheelTouchingGround() { }
+
+	// RVA: 0x15D4BE0 Offset: 0x15D4BE0 VA: 0x15D4BE0
+	public bool IsFlying() { }
+
+	// RVA: 0x15D4C00 Offset: 0x15D4C00 VA: 0x15D4C00
+	private void OnBoostEnter() { }
+
+	// RVA: 0x15D4C34 Offset: 0x15D4C34 VA: 0x15D4C34
+	private void OnGlideEnter() { }
+
+	// RVA: 0x15C533C Offset: 0x15C533C VA: 0x15C533C
+	public void OnUsableBoost(float duration, float speedOffset, float boostRatio, bool useVFX = True) { }
+
+	// RVA: 0x15C4DF0 Offset: 0x15C4DF0 VA: 0x15C4DF0
+	public void OnTriggerEnter(Collider collider) { }
+
+	// RVA: 0x15C5044 Offset: 0x15C5044 VA: 0x15C5044
+	public void OnTriggerStay(Collider collider) { }
+
+	// RVA: 0x15C510C Offset: 0x15C510C VA: 0x15C510C
+	public void OnTriggerExit(Collider collider) { }
+
+	// RVA: 0x15D4C54 Offset: 0x15D4C54 VA: 0x15D4C54
+	private void OnHopGravityTriggerEnter() { }
+
+	// RVA: 0x15D4C7C Offset: 0x15D4C7C VA: 0x15D4C7C
+	private void OnHopGravityTriggerExit() { }
+
+	// RVA: 0x15D4C44 Offset: 0x15D4C44 VA: 0x15D4C44
+	private void OnHopBoostTriggerEnter() { }
+
+	// RVA: 0x15D4C64 Offset: 0x15D4C64 VA: 0x15D4C64
+	private void OnHopBoostTriggerExit() { }
+
+	// RVA: 0x15C3F58 Offset: 0x15C3F58 VA: 0x15C3F58
+	public void OnCollisionEnter(Collision collision) { }
+
+	// RVA: 0x15C4B80 Offset: 0x15C4B80 VA: 0x15C4B80
+	public void OnCollisionStay(Collision collision) { }
+
+	// RVA: 0x15C4D1C Offset: 0x15C4D1C VA: 0x15C4D1C
+	public void OnCollisionExit(Collision collision) { }
+
+	// RVA: 0x15D4C94 Offset: 0x15D4C94 VA: 0x15D4C94
+	private void CollisionStopGliding(float contactVelocity, float3 normal) { }
+
+	// RVA: 0x15D4CD8 Offset: 0x15D4CD8 VA: 0x15D4CD8
+	public void StopGliding() { }
+
+	// RVA: 0x15D4CF4 Offset: 0x15D4CF4 VA: 0x15D4CF4
+	public void Reset(Vector3 pos, Quaternion rot, Vector3 velocity) { }
+
+	// RVA: 0x15D4E48 Offset: 0x15D4E48 VA: 0x15D4E48
+	public void SetPhysicsLayerNormal() { }
+
+	// RVA: 0x15D4E70 Offset: 0x15D4E70 VA: 0x15D4E70
+	public void SetPhysicsLayerGhost() { }
+
+	// RVA: 0x15D4E98 Offset: 0x15D4E98 VA: 0x15D4E98
+	public void DisableCollisions() { }
+
+	// RVA: 0x15D4B34 Offset: 0x15D4B34 VA: 0x15D4B34
+	public void ResetStates() { }
+
+	// RVA: 0x15C52F0 Offset: 0x15C52F0 VA: 0x15C52F0
+	public void ResetBoosts() { }
+
+	// RVA: 0x15C3EA8 Offset: 0x15C3EA8 VA: 0x15C3EA8
+	public void OnUsableHit(KartTriggerEffectParameters kartTriggerEffectParams, Vector3 triggerPosition) { }
+
+	// RVA: 0x15D4EBC Offset: 0x15D4EBC VA: 0x15D4EBC
+	public static bool IsDriftingStateRequirementsMet(KartPhysicsHandling handling, float steer, in KartPhysicsBodyState bodyState, float driftspeedMinModifer) { }
+
+	// RVA: 0x15D4F00 Offset: 0x15D4F00 VA: 0x15D4F00
+	public static bool IsDriftingStateRequirementsMet(BurstCompatiblePhysicsHandling handling, float steer, KartPhysicsBodyState bodyState, float driftspeedMinModifer) { }
+
+	// RVA: 0x15C9688 Offset: 0x15C9688 VA: 0x15C9688
+	public void .ctor() { }
+
+	// RVA: 0x15D4F30 Offset: 0x15D4F30 VA: 0x15D4F30
+	private static void .cctor() { }
+}
+
+
+================ KartPhysicsHandling ================
+// Namespace: Atlas.Gameplay.Kart
+[CreateAssetMenuAttribute] // RVA: 0x250FC Offset: 0x250FC VA: 0x250FC
+public class KartPhysicsHandling : Definition // TypeDefIndex: 9990
+{
+	// Fields
+	[HeaderAttribute] // RVA: 0x30B74 Offset: 0x30B74 VA: 0x30B74
+	[SerializeField] // RVA: 0x30B74 Offset: 0x30B74 VA: 0x30B74
+	protected AnimationCurve _forwardAccelCurve; // 0x20
+	[SerializeField] // RVA: 0x30BC0 Offset: 0x30BC0 VA: 0x30BC0
+	protected AnimationCurve _reverseAccelCurve; // 0x28
+	[SerializeField] // RVA: 0x30BD0 Offset: 0x30BD0 VA: 0x30BD0
+	[TooltipAttribute] // RVA: 0x30BD0 Offset: 0x30BD0 VA: 0x30BD0
+	protected float _speedHardCap; // 0x30
+	[SerializeField] // RVA: 0x30C1C Offset: 0x30C1C VA: 0x30C1C
+	protected float _verticalSpeedCap; // 0x34
+	[TooltipAttribute] // RVA: 0x30C2C Offset: 0x30C2C VA: 0x30C2C
+	[SerializeField] // RVA: 0x30C2C Offset: 0x30C2C VA: 0x30C2C
+	protected float _braking; // 0x38
+	[SerializeField] // RVA: 0x30C78 Offset: 0x30C78 VA: 0x30C78
+	protected float _driftSpeedMin; // 0x3C
+	[TooltipAttribute] // RVA: 0x30C88 Offset: 0x30C88 VA: 0x30C88
+	[SerializeField] // RVA: 0x30C88 Offset: 0x30C88 VA: 0x30C88
+	[HeaderAttribute] // RVA: 0x30C88 Offset: 0x30C88 VA: 0x30C88
+	protected float _slopeCompensationUp; // 0x40
+	[SerializeField] // RVA: 0x30CF8 Offset: 0x30CF8 VA: 0x30CF8
+	[TooltipAttribute] // RVA: 0x30CF8 Offset: 0x30CF8 VA: 0x30CF8
+	protected float _slopeCompensationDown; // 0x44
+	[TooltipAttribute] // RVA: 0x30D44 Offset: 0x30D44 VA: 0x30D44
+	[SerializeField] // RVA: 0x30D44 Offset: 0x30D44 VA: 0x30D44
+	protected float _slopeCompensationAngleStart; // 0x48
+	[TooltipAttribute] // RVA: 0x30D90 Offset: 0x30D90 VA: 0x30D90
+	[SerializeField] // RVA: 0x30D90 Offset: 0x30D90 VA: 0x30D90
+	protected float _slopeCompensationAngleMax; // 0x4C
+	[HeaderAttribute] // RVA: 0x30DDC Offset: 0x30DDC VA: 0x30DDC
+	[SerializeField] // RVA: 0x30DDC Offset: 0x30DDC VA: 0x30DDC
+	protected AnimationCurve _rotSpeedFromKartSpeedCurve; // 0x50
+	[SerializeField] // RVA: 0x30E28 Offset: 0x30E28 VA: 0x30E28
+	protected AnimationCurve _rotSpeedFromSteerAngleCurve; // 0x58
+	[TooltipAttribute] // RVA: 0x30E38 Offset: 0x30E38 VA: 0x30E38
+	[RangeAttribute] // RVA: 0x30E38 Offset: 0x30E38 VA: 0x30E38
+	[SerializeField] // RVA: 0x30E38 Offset: 0x30E38 VA: 0x30E38
+	protected float _rotateToSurfaceSpeed; // 0x60
+	[TooltipAttribute] // RVA: 0x30EA0 Offset: 0x30EA0 VA: 0x30EA0
+	[SerializeField] // RVA: 0x30EA0 Offset: 0x30EA0 VA: 0x30EA0
+	protected float _rotateToSurfaceMaxAngle; // 0x64
+	[SerializeField] // RVA: 0x30EEC Offset: 0x30EEC VA: 0x30EEC
+	[TooltipAttribute] // RVA: 0x30EEC Offset: 0x30EEC VA: 0x30EEC
+	protected float _tireGrip; // 0x68
+	[TooltipAttribute] // RVA: 0x30F38 Offset: 0x30F38 VA: 0x30F38
+	[SerializeField] // RVA: 0x30F38 Offset: 0x30F38 VA: 0x30F38
+	protected float _turnSpeedCompensation; // 0x6C
+	[TooltipAttribute] // RVA: 0x30F84 Offset: 0x30F84 VA: 0x30F84
+	[SerializeField] // RVA: 0x30F84 Offset: 0x30F84 VA: 0x30F84
+	protected float _steerMinToDrift; // 0x70
+	[TooltipAttribute] // RVA: 0x30FD0 Offset: 0x30FD0 VA: 0x30FD0
+	[SerializeField] // RVA: 0x30FD0 Offset: 0x30FD0 VA: 0x30FD0
+	protected float _rotSpeedDriftRatio; // 0x74
+	[SerializeField] // RVA: 0x3101C Offset: 0x3101C VA: 0x3101C
+	[TooltipAttribute] // RVA: 0x3101C Offset: 0x3101C VA: 0x3101C
+	protected float _tireGripDrift; // 0x78
+	[TooltipAttribute] // RVA: 0x31068 Offset: 0x31068 VA: 0x31068
+	[SerializeField] // RVA: 0x31068 Offset: 0x31068 VA: 0x31068
+	protected float _tireGripDriftMaxSteer; // 0x7C
+	[SerializeField] // RVA: 0x310B4 Offset: 0x310B4 VA: 0x310B4
+	[TooltipAttribute] // RVA: 0x310B4 Offset: 0x310B4 VA: 0x310B4
+	protected float _driftSteerMinDefault; // 0x80
+	[SerializeField] // RVA: 0x31100 Offset: 0x31100 VA: 0x31100
+	[TooltipAttribute] // RVA: 0x31100 Offset: 0x31100 VA: 0x31100
+	protected float _driftSteerMaxDefault; // 0x84
+	[TooltipAttribute] // RVA: 0x3114C Offset: 0x3114C VA: 0x3114C
+	[SerializeField] // RVA: 0x3114C Offset: 0x3114C VA: 0x3114C
+	protected float _driftSteerNeutralDefault; // 0x88
+	[TooltipAttribute] // RVA: 0x31198 Offset: 0x31198 VA: 0x31198
+	[SerializeField] // RVA: 0x31198 Offset: 0x31198 VA: 0x31198
+	protected float _turnSpeedDriftCompensation; // 0x8C
+	[TooltipAttribute] // RVA: 0x311E4 Offset: 0x311E4 VA: 0x311E4
+	[SerializeField] // RVA: 0x311E4 Offset: 0x311E4 VA: 0x311E4
+	protected float _turnSpeedDriftSideForceRatio; // 0x90
+	[SerializeField] // RVA: 0x31230 Offset: 0x31230 VA: 0x31230
+	[TooltipAttribute] // RVA: 0x31230 Offset: 0x31230 VA: 0x31230
+	protected float _driftVisualYawVelMax; // 0x94
+	[TooltipAttribute] // RVA: 0x3127C Offset: 0x3127C VA: 0x3127C
+	[SerializeField] // RVA: 0x3127C Offset: 0x3127C VA: 0x3127C
+	protected float _driftVisualAngleOffset; // 0x98
+	[SerializeField] // RVA: 0x312C8 Offset: 0x312C8 VA: 0x312C8
+	[TooltipAttribute] // RVA: 0x312C8 Offset: 0x312C8 VA: 0x312C8
+	[RangeAttribute] // RVA: 0x312C8 Offset: 0x312C8 VA: 0x312C8
+	protected float _driftVisualAngleSpeedIn; // 0x9C
+	[RangeAttribute] // RVA: 0x31330 Offset: 0x31330 VA: 0x31330
+	[SerializeField] // RVA: 0x31330 Offset: 0x31330 VA: 0x31330
+	[TooltipAttribute] // RVA: 0x31330 Offset: 0x31330 VA: 0x31330
+	protected float _driftVisualAngleSpeedOut; // 0xA0
+	[HeaderAttribute] // RVA: 0x31398 Offset: 0x31398 VA: 0x31398
+	[TooltipAttribute] // RVA: 0x31398 Offset: 0x31398 VA: 0x31398
+	[SerializeField] // RVA: 0x31398 Offset: 0x31398 VA: 0x31398
+	protected float _boostSpeedOffset; // 0xA4
+	[TooltipAttribute] // RVA: 0x31408 Offset: 0x31408 VA: 0x31408
+	[SerializeField] // RVA: 0x31408 Offset: 0x31408 VA: 0x31408
+	protected float _boost; // 0xA8
+	[SerializeField] // RVA: 0x31454 Offset: 0x31454 VA: 0x31454
+	[TooltipAttribute] // RVA: 0x31454 Offset: 0x31454 VA: 0x31454
+	protected float _boostDuration; // 0xAC
+	[SerializeField] // RVA: 0x314A0 Offset: 0x314A0 VA: 0x314A0
+	[TooltipAttribute] // RVA: 0x314A0 Offset: 0x314A0 VA: 0x314A0
+	protected float _smallBoostSpeedOffset; // 0xB0
+	[SerializeField] // RVA: 0x314EC Offset: 0x314EC VA: 0x314EC
+	[TooltipAttribute] // RVA: 0x314EC Offset: 0x314EC VA: 0x314EC
+	protected float _hopBoostRatio; // 0xB4
+	[TooltipAttribute] // RVA: 0x31538 Offset: 0x31538 VA: 0x31538
+	[SerializeField] // RVA: 0x31538 Offset: 0x31538 VA: 0x31538
+	protected float _hopBoostDuration; // 0xB8
+	[SerializeField] // RVA: 0x31584 Offset: 0x31584 VA: 0x31584
+	[TooltipAttribute] // RVA: 0x31584 Offset: 0x31584 VA: 0x31584
+	protected float _hopBoostSpeedThreshold; // 0xBC
+	[SerializeField] // RVA: 0x315D0 Offset: 0x315D0 VA: 0x315D0
+	[TooltipAttribute] // RVA: 0x315D0 Offset: 0x315D0 VA: 0x315D0
+	protected float _hopBoostGravityScale; // 0xC0
+	[TooltipAttribute] // RVA: 0x3161C Offset: 0x3161C VA: 0x3161C
+	[SerializeField] // RVA: 0x3161C Offset: 0x3161C VA: 0x3161C
+	protected float _midAirBoostAccelFactor; // 0xC4
+	[SerializeField] // RVA: 0x31668 Offset: 0x31668 VA: 0x31668
+	[TooltipAttribute] // RVA: 0x31668 Offset: 0x31668 VA: 0x31668
+	protected float _glidingBoostAccelFactor; // 0xC8
+	[TooltipAttribute] // RVA: 0x316B4 Offset: 0x316B4 VA: 0x316B4
+	[SerializeField] // RVA: 0x316B4 Offset: 0x316B4 VA: 0x316B4
+	protected DriftBoostLevel[] _driftBoostLevelsTable; // 0xD0
+	[SerializeField] // RVA: 0x31700 Offset: 0x31700 VA: 0x31700
+	protected float _driftInBoostAccumulationFactor; // 0xD8
+	[SerializeField] // RVA: 0x31710 Offset: 0x31710 VA: 0x31710
+	protected float _driftOutBoostAccumulationFactor; // 0xDC
+	private readonly DriftBoostLevel _driftBoostLevelInvalid; // 0xE0
+	[SerializeField] // RVA: 0x31720 Offset: 0x31720 VA: 0x31720
+	[HeaderAttribute] // RVA: 0x31720 Offset: 0x31720 VA: 0x31720
+	[TooltipAttribute] // RVA: 0x31720 Offset: 0x31720 VA: 0x31720
+	protected float _smallLandingSpeedVertical; // 0xFC
+	[TooltipAttribute] // RVA: 0x31790 Offset: 0x31790 VA: 0x31790
+	[SerializeField] // RVA: 0x31790 Offset: 0x31790 VA: 0x31790
+	protected float _slowerKartBounceMin; // 0x100
+	[TooltipAttribute] // RVA: 0x317DC Offset: 0x317DC VA: 0x317DC
+	[SerializeField] // RVA: 0x317DC Offset: 0x317DC VA: 0x317DC
+	protected float _slowerKartBounceMax; // 0x104
+	[TooltipAttribute] // RVA: 0x31828 Offset: 0x31828 VA: 0x31828
+	[SerializeField] // RVA: 0x31828 Offset: 0x31828 VA: 0x31828
+	protected float _fasterKartBounceMin; // 0x108
+	[TooltipAttribute] // RVA: 0x31874 Offset: 0x31874 VA: 0x31874
+	[SerializeField] // RVA: 0x31874 Offset: 0x31874 VA: 0x31874
+	protected float _fasterKartBounceMax; // 0x10C
+	[TooltipAttribute] // RVA: 0x318C0 Offset: 0x318C0 VA: 0x318C0
+	[SerializeField] // RVA: 0x318C0 Offset: 0x318C0 VA: 0x318C0
+	protected float _kartToKartSeparationThreshold; // 0x110
+	[TooltipAttribute] // RVA: 0x3190C Offset: 0x3190C VA: 0x3190C
+	[SerializeField] // RVA: 0x3190C Offset: 0x3190C VA: 0x3190C
+	protected float _kartToStaticBounce; // 0x114
+	[SerializeField] // RVA: 0x31958 Offset: 0x31958 VA: 0x31958
+	[TooltipAttribute] // RVA: 0x31958 Offset: 0x31958 VA: 0x31958
+	protected float _kartToStaticCollisionEnterSeparationThreshold; // 0x118
+	[TooltipAttribute] // RVA: 0x319A4 Offset: 0x319A4 VA: 0x319A4
+	[SerializeField] // RVA: 0x319A4 Offset: 0x319A4 VA: 0x319A4
+	protected float _kartToStaticCollisionStaySeparationThreshold; // 0x11C
+	[TooltipAttribute] // RVA: 0x319F0 Offset: 0x319F0 VA: 0x319F0
+	[SerializeField] // RVA: 0x319F0 Offset: 0x319F0 VA: 0x319F0
+	protected float _kartToStaticBounceMin; // 0x120
+	[TooltipAttribute] // RVA: 0x31A3C Offset: 0x31A3C VA: 0x31A3C
+	[SerializeField] // RVA: 0x31A3C Offset: 0x31A3C VA: 0x31A3C
+	protected float _kartToStaticBounceMax; // 0x124
+	[TooltipAttribute] // RVA: 0x31A88 Offset: 0x31A88 VA: 0x31A88
+	[SerializeField] // RVA: 0x31A88 Offset: 0x31A88 VA: 0x31A88
+	protected float _kartToStaticSpeedPenaltyFactor; // 0x128
+	[TooltipAttribute] // RVA: 0x31AD4 Offset: 0x31AD4 VA: 0x31AD4
+	[SerializeField] // RVA: 0x31AD4 Offset: 0x31AD4 VA: 0x31AD4
+	protected float _kartToStaticSpeedPenaltyMinThreshold; // 0x12C
+	[TooltipAttribute] // RVA: 0x31B20 Offset: 0x31B20 VA: 0x31B20
+	[SerializeField] // RVA: 0x31B20 Offset: 0x31B20 VA: 0x31B20
+	protected float _crashSpeedThreshold; // 0x130
+	[TooltipAttribute] // RVA: 0x31B6C Offset: 0x31B6C VA: 0x31B6C
+	[SerializeField] // RVA: 0x31B6C Offset: 0x31B6C VA: 0x31B6C
+	protected float _impactSpeedThreshold; // 0x134
+	[TooltipAttribute] // RVA: 0x31BB8 Offset: 0x31BB8 VA: 0x31BB8
+	[SerializeField] // RVA: 0x31BB8 Offset: 0x31BB8 VA: 0x31BB8
+	protected float _lostControlTimerOnCrash; // 0x138
+	[TooltipAttribute] // RVA: 0x31C04 Offset: 0x31C04 VA: 0x31C04
+	[SerializeField] // RVA: 0x31C04 Offset: 0x31C04 VA: 0x31C04
+	protected float _collisionEnterCooldown; // 0x13C
+	[SerializeField] // RVA: 0x31C50 Offset: 0x31C50 VA: 0x31C50
+	[HeaderAttribute] // RVA: 0x31C50 Offset: 0x31C50 VA: 0x31C50
+	[TooltipAttribute] // RVA: 0x31C50 Offset: 0x31C50 VA: 0x31C50
+	protected float _airRotSpeedRatio; // 0x140
+	[TooltipAttribute] // RVA: 0x31CC0 Offset: 0x31CC0 VA: 0x31CC0
+	[RangeAttribute] // RVA: 0x31CC0 Offset: 0x31CC0 VA: 0x31CC0
+	[SerializeField] // RVA: 0x31CC0 Offset: 0x31CC0 VA: 0x31CC0
+	protected float _rotateToVerticalInAirSpeed; // 0x144
+	[HeaderAttribute] // RVA: 0x31D28 Offset: 0x31D28 VA: 0x31D28
+	[SerializeField] // RVA: 0x31D28 Offset: 0x31D28 VA: 0x31D28
+	protected AnimationCurve _glidingAccelCurve; // 0x148
+	[TooltipAttribute] // RVA: 0x31D74 Offset: 0x31D74 VA: 0x31D74
+	[SerializeField] // RVA: 0x31D74 Offset: 0x31D74 VA: 0x31D74
+	protected float _glidingSpeedPitchUp; // 0x150
+	[TooltipAttribute] // RVA: 0x31DC0 Offset: 0x31DC0 VA: 0x31DC0
+	[SerializeField] // RVA: 0x31DC0 Offset: 0x31DC0 VA: 0x31DC0
+	protected float _glidingYawSpeed; // 0x154
+	[TooltipAttribute] // RVA: 0x31E0C Offset: 0x31E0C VA: 0x31E0C
+	[SerializeField] // RVA: 0x31E0C Offset: 0x31E0C VA: 0x31E0C
+	protected float _glidingRollSpeed; // 0x158
+	[TooltipAttribute] // RVA: 0x31E58 Offset: 0x31E58 VA: 0x31E58
+	[SerializeField] // RVA: 0x31E58 Offset: 0x31E58 VA: 0x31E58
+	protected float _glidingPitchSpeed; // 0x15C
+	[TooltipAttribute] // RVA: 0x31EA4 Offset: 0x31EA4 VA: 0x31EA4
+	[SerializeField] // RVA: 0x31EA4 Offset: 0x31EA4 VA: 0x31EA4
+	protected float _glidingYawFromRoll; // 0x160
+	[TooltipAttribute] // RVA: 0x31EF0 Offset: 0x31EF0 VA: 0x31EF0
+	[SerializeField] // RVA: 0x31EF0 Offset: 0x31EF0 VA: 0x31EF0
+	protected float _glidingPitchUpMax; // 0x164
+	[SerializeField] // RVA: 0x31F3C Offset: 0x31F3C VA: 0x31F3C
+	[TooltipAttribute] // RVA: 0x31F3C Offset: 0x31F3C VA: 0x31F3C
+	protected float _glidingPitchDownMax; // 0x168
+	[SerializeField] // RVA: 0x31F88 Offset: 0x31F88 VA: 0x31F88
+	[TooltipAttribute] // RVA: 0x31F88 Offset: 0x31F88 VA: 0x31F88
+	protected float _glidingRollMax; // 0x16C
+	[TooltipAttribute] // RVA: 0x31FD4 Offset: 0x31FD4 VA: 0x31FD4
+	[SerializeField] // RVA: 0x31FD4 Offset: 0x31FD4 VA: 0x31FD4
+	protected float _glidingPitchStabilisation; // 0x170
+	[TooltipAttribute] // RVA: 0x32020 Offset: 0x32020 VA: 0x32020
+	[SerializeField] // RVA: 0x32020 Offset: 0x32020 VA: 0x32020
+	protected float _glidingRollStabilisation; // 0x174
+	[TooltipAttribute] // RVA: 0x3206C Offset: 0x3206C VA: 0x3206C
+	[SerializeField] // RVA: 0x3206C Offset: 0x3206C VA: 0x3206C
+	protected float _glidingRatio; // 0x178
+	[SerializeField] // RVA: 0x320B8 Offset: 0x320B8 VA: 0x320B8
+	[TooltipAttribute] // RVA: 0x320B8 Offset: 0x320B8 VA: 0x320B8
+	protected float _glidingRatioPitchUp; // 0x17C
+	[TooltipAttribute] // RVA: 0x32104 Offset: 0x32104 VA: 0x32104
+	[SerializeField] // RVA: 0x32104 Offset: 0x32104 VA: 0x32104
+	protected float _lateralAirGrip; // 0x180
+	[SerializeField] // RVA: 0x32150 Offset: 0x32150 VA: 0x32150
+	[TooltipAttribute] // RVA: 0x32150 Offset: 0x32150 VA: 0x32150
+	protected float _verticalAirGrip; // 0x184
+	[SerializeField] // RVA: 0x3219C Offset: 0x3219C VA: 0x3219C
+	[TooltipAttribute] // RVA: 0x3219C Offset: 0x3219C VA: 0x3219C
+	protected float _glidingTorque; // 0x188
+	[SerializeField] // RVA: 0x321E8 Offset: 0x321E8 VA: 0x321E8
+	[TooltipAttribute] // RVA: 0x321E8 Offset: 0x321E8 VA: 0x321E8
+	protected float _glidingUpdraftForce; // 0x18C
+	[HeaderAttribute] // RVA: 0x32234 Offset: 0x32234 VA: 0x32234
+	[TooltipAttribute] // RVA: 0x32234 Offset: 0x32234 VA: 0x32234
+	[SerializeField] // RVA: 0x32234 Offset: 0x32234 VA: 0x32234
+	protected float _hopForce; // 0x190
+	[SerializeField] // RVA: 0x322A4 Offset: 0x322A4 VA: 0x322A4
+	[TooltipAttribute] // RVA: 0x322A4 Offset: 0x322A4 VA: 0x322A4
+	protected float _hopTimer; // 0x194
+	[TooltipAttribute] // RVA: 0x322F0 Offset: 0x322F0 VA: 0x322F0
+	[SerializeField] // RVA: 0x322F0 Offset: 0x322F0 VA: 0x322F0
+	protected float _hopGravityScale; // 0x198
+	[SerializeField] // RVA: 0x3233C Offset: 0x3233C VA: 0x3233C
+	[HeaderAttribute] // RVA: 0x3233C Offset: 0x3233C VA: 0x3233C
+	protected float _initialSteeringlock; // 0x19C
+	[SerializeField] // RVA: 0x32388 Offset: 0x32388 VA: 0x32388
+	[TooltipAttribute] // RVA: 0x32388 Offset: 0x32388 VA: 0x32388
+	protected float _hitStateSteerCap; // 0x1A0
+	[SerializeField] // RVA: 0x323D4 Offset: 0x323D4 VA: 0x323D4
+	protected float _steeringlockReleaseTime; // 0x1A4
+	[HeaderAttribute] // RVA: 0x323E4 Offset: 0x323E4 VA: 0x323E4
+	[SerializeField] // RVA: 0x323E4 Offset: 0x323E4 VA: 0x323E4
+	protected KartHandlingSurfaceType[] KartHandlingSurfaceTypes; // 0x1A8
+	[HeaderAttribute] // RVA: 0x32430 Offset: 0x32430 VA: 0x32430
+	[SerializeField] // RVA: 0x32430 Offset: 0x32430 VA: 0x32430
+	protected KartPhysicsInputConfig _kartPhysicsInputConfig; // 0x1B0
+	private KartHandlingSurfaceModifiers _default; // 0x1B8
+	private float _topSpeed; // 0x1C0
+	private float _topAcceleration; // 0x1C4
+	private float _steerSpeed; // 0x1C8
+	private float _glidingSpeed; // 0x1CC
+	private Dictionary<FloorSurfaceType, KartHandlingSurfaceType> _cachedSurfaceTypes; // 0x1D0
+
+	// Properties
+	public float SpeedHardCap { get; }
+	public float VerticalSpeedCap { get; }
+	public float TopSpeed { get; }
+	public float TopSpeedBoost { get; }
+	public float TopAcceleration { get; }
+	public float DriftSpeedMin { get; }
+	public float Braking { get; }
+	public float BoostSpeedOffset { get; }
+	public float Boost { get; }
+	public float BoostDuration { get; }
+	public float SmallBoostSpeedOffset { get; }
+	public float HopBoostRatio { get; }
+	public float HopBoostDuration { get; }
+	public float HopBoostSpeedThreshold { get; }
+	public float HopBoostGravityScale { get; }
+	public float MidAirBoostAccelFactor { get; }
+	public float GlidingBoostAccelFactor { get; }
+	public AnimationCurve ForwardAccelCurve { get; }
+	public AnimationCurve ReverseAccelCurve { get; }
+	public float SlopeCompensationUp { get; }
+	public float SlopeCompensationDown { get; }
+	public float SlopeCompensationAngleStart { get; }
+	public float SlopeCompensationAngleMax { get; }
+	public float RotateToSurfaceMaxAngle { get; }
+	public float SmallLandingSpeedVertical { get; }
+	public float SlowerKartBounceMin { get; }
+	public float SlowerKartBounceMax { get; }
+	public float FasterKartBounceMin { get; }
+	public float FasterKartBounceMax { get; }
+	public float KartToStaticBounce { get; }
+	public float KartToKartSeparationThreshold { get; }
+	public float KartToStaticCollisionEnterSeparationThreshold { get; }
+	public float KartToStaticCollisionStaySeparationThreshold { get; }
+	public float KartToStaticBounceMin { get; }
+	public float KartToStaticBounceMax { get; }
+	public float KartToStaticSpeedPenaltyFactor { get; }
+	public float KartToStaticSpeedPenaltyMinThreshold { get; }
+	public float CrashSpeedThreshold { get; }
+	public float ImpactSpeedThreshold { get; }
+	public float LostControlTimerOnCrash { get; }
+	public float CollisionEnterCooldown { get; }
+	public AnimationCurve RotSpeedFromKartSpeedCurve { get; }
+	public AnimationCurve RotSpeedFromSteerAngleCurve { get; }
+	public float SteerSpeed { get; }
+	public float RotateToSurfaceSpeed { get; }
+	public float TireGrip { get; }
+	public float TurnSpeedCompensation { get; }
+	public float SteerMinToDrift { get; }
+	public float RotSpeedDriftRatio { get; }
+	public float TireGripDrift { get; }
+	public float TireGripDriftMaxSteer { get; }
+	public float TurnSpeedDriftCompensation { get; }
+	public float TurnSpeedDriftSideForceRatio { get; }
+	public float DriftSteerMin { get; }
+	public float DriftSteerMax { get; }
+	public float DriftSteerNeutral { get; }
+	public float DriftVisualYawVelMax { get; }
+	public float DriftVisualAngleOffset { get; }
+	public float DriftVisualAngleSpeedIn { get; }
+	public float DriftVisualAngleSpeedOut { get; }
+	public float AirRotSpeedRatio { get; }
+	public float RotateToVerticalInAirSpeed { get; }
+	public AnimationCurve GlidingAccelCurve { get; }
+	public float GlidingSpeed { get; }
+	public float GlidingSpeedPitchUp { get; }
+	public float GlidingYawSpeed { get; }
+	public float GlidingRollSpeed { get; }
+	public float GlidingPitchSpeed { get; }
+	public float GlidingYawFromRoll { get; }
+	public float GlidingRatio { get; }
+	public float GlidingRatioPitchUp { get; }
+	public float LateralAirGrip { get; }
+	public float VerticalAirGrip { get; }
+	public float GlidingTorque { get; }
+	public float GlidingUpdraftForce { get; }
+	public float GlidingPitchUpMax { get; }
+	public float GlidingPitchDownMax { get; }
+	public float GlidingRollMax { get; }
+	public float GlidingPitchStabilisation { get; }
+	public float GlidingRollStabilisation { get; }
+	public float HopForce { get; }
+	public float HopTimer { get; }
+	public float HopGravityScale { get; }
+	public float InitialSteeringlock { get; }
+	public float HitStateSteerCap { get; }
+	public float SteeringlockReleaseTime { get; }
+	public KartPhysicsInputConfig KartPhysicsInputConfig { get; }
+	public DriftBoostLevel[] DriftBoostLevelsTable { get; }
+	public float DriftInBoostAccumulationFactor { get; }
+	public float DriftOutBoostAccumulationFactor { get; }
+
+	// Methods
+
+	// RVA: 0x15D8E28 Offset: 0x15D8E28 VA: 0x15D8E28
+	public float get_SpeedHardCap() { }
+
+	// RVA: 0x15D8E30 Offset: 0x15D8E30 VA: 0x15D8E30
+	public float get_VerticalSpeedCap() { }
+
+	// RVA: 0x15D8E38 Offset: 0x15D8E38 VA: 0x15D8E38
+	public float get_TopSpeed() { }
+
+	// RVA: 0x15D8E40 Offset: 0x15D8E40 VA: 0x15D8E40
+	public float get_TopSpeedBoost() { }
+
+	// RVA: 0x15D8E50 Offset: 0x15D8E50 VA: 0x15D8E50
+	public float get_TopAcceleration() { }
+
+	// RVA: 0x15D8E58 Offset: 0x15D8E58 VA: 0x15D8E58
+	public float get_DriftSpeedMin() { }
+
+	// RVA: 0x15D8E60 Offset: 0x15D8E60 VA: 0x15D8E60
+	public float get_Braking() { }
+
+	// RVA: 0x15D8E68 Offset: 0x15D8E68 VA: 0x15D8E68
+	public float get_BoostSpeedOffset() { }
+
+	// RVA: 0x15D8E70 Offset: 0x15D8E70 VA: 0x15D8E70
+	public float get_Boost() { }
+
+	// RVA: 0x15D8E78 Offset: 0x15D8E78 VA: 0x15D8E78
+	public float get_BoostDuration() { }
+
+	// RVA: 0x15D8E80 Offset: 0x15D8E80 VA: 0x15D8E80
+	public float get_SmallBoostSpeedOffset() { }
+
+	// RVA: 0x15D8E88 Offset: 0x15D8E88 VA: 0x15D8E88
+	public float get_HopBoostRatio() { }
+
+	// RVA: 0x15D8E90 Offset: 0x15D8E90 VA: 0x15D8E90
+	public float get_HopBoostDuration() { }
+
+	// RVA: 0x15D8E98 Offset: 0x15D8E98 VA: 0x15D8E98
+	public float get_HopBoostSpeedThreshold() { }
+
+	// RVA: 0x15D8EA0 Offset: 0x15D8EA0 VA: 0x15D8EA0
+	public float get_HopBoostGravityScale() { }
+
+	// RVA: 0x15D8EA8 Offset: 0x15D8EA8 VA: 0x15D8EA8
+	public float get_MidAirBoostAccelFactor() { }
+
+	// RVA: 0x15D8EB0 Offset: 0x15D8EB0 VA: 0x15D8EB0
+	public float get_GlidingBoostAccelFactor() { }
+
+	// RVA: 0x15D8EB8 Offset: 0x15D8EB8 VA: 0x15D8EB8
+	public AnimationCurve get_ForwardAccelCurve() { }
+
+	// RVA: 0x15D8EC0 Offset: 0x15D8EC0 VA: 0x15D8EC0
+	public AnimationCurve get_ReverseAccelCurve() { }
+
+	// RVA: 0x15D8EC8 Offset: 0x15D8EC8 VA: 0x15D8EC8
+	public float get_SlopeCompensationUp() { }
+
+	// RVA: 0x15D8ED0 Offset: 0x15D8ED0 VA: 0x15D8ED0
+	public float get_SlopeCompensationDown() { }
+
+	// RVA: 0x15D50F8 Offset: 0x15D50F8 VA: 0x15D50F8
+	public float get_SlopeCompensationAngleStart() { }
+
+	// RVA: 0x15D510C Offset: 0x15D510C VA: 0x15D510C
+	public float get_SlopeCompensationAngleMax() { }
+
+	// RVA: 0x15D8ED8 Offset: 0x15D8ED8 VA: 0x15D8ED8
+	public float get_RotateToSurfaceMaxAngle() { }
+
+	// RVA: 0x15D8EE0 Offset: 0x15D8EE0 VA: 0x15D8EE0
+	public float get_SmallLandingSpeedVertical() { }
+
+	// RVA: 0x15D8EE8 Offset: 0x15D8EE8 VA: 0x15D8EE8
+	public float get_SlowerKartBounceMin() { }
+
+	// RVA: 0x15D8EF0 Offset: 0x15D8EF0 VA: 0x15D8EF0
+	public float get_SlowerKartBounceMax() { }
+
+	// RVA: 0x15D8EF8 Offset: 0x15D8EF8 VA: 0x15D8EF8
+	public float get_FasterKartBounceMin() { }
+
+	// RVA: 0x15D8F00 Offset: 0x15D8F00 VA: 0x15D8F00
+	public float get_FasterKartBounceMax() { }
+
+	// RVA: 0x15D8F08 Offset: 0x15D8F08 VA: 0x15D8F08
+	public float get_KartToStaticBounce() { }
+
+	// RVA: 0x15D8F10 Offset: 0x15D8F10 VA: 0x15D8F10
+	public float get_KartToKartSeparationThreshold() { }
+
+	// RVA: 0x15D8F18 Offset: 0x15D8F18 VA: 0x15D8F18
+	public float get_KartToStaticCollisionEnterSeparationThreshold() { }
+
+	// RVA: 0x15D8F20 Offset: 0x15D8F20 VA: 0x15D8F20
+	public float get_KartToStaticCollisionStaySeparationThreshold() { }
+
+	// RVA: 0x15D8F28 Offset: 0x15D8F28 VA: 0x15D8F28
+	public float get_KartToStaticBounceMin() { }
+
+	// RVA: 0x15D8F30 Offset: 0x15D8F30 VA: 0x15D8F30
+	public float get_KartToStaticBounceMax() { }
+
+	// RVA: 0x15D8F38 Offset: 0x15D8F38 VA: 0x15D8F38
+	public float get_KartToStaticSpeedPenaltyFactor() { }
+
+	// RVA: 0x15D8F40 Offset: 0x15D8F40 VA: 0x15D8F40
+	public float get_KartToStaticSpeedPenaltyMinThreshold() { }
+
+	// RVA: 0x15D8F48 Offset: 0x15D8F48 VA: 0x15D8F48
+	public float get_CrashSpeedThreshold() { }
+
+	// RVA: 0x15D8F50 Offset: 0x15D8F50 VA: 0x15D8F50
+	public float get_ImpactSpeedThreshold() { }
+
+	// RVA: 0x15D8F58 Offset: 0x15D8F58 VA: 0x15D8F58
+	public float get_LostControlTimerOnCrash() { }
+
+	// RVA: 0x15D8F60 Offset: 0x15D8F60 VA: 0x15D8F60
+	public float get_CollisionEnterCooldown() { }
+
+	// RVA: 0x15D8F68 Offset: 0x15D8F68 VA: 0x15D8F68
+	public AnimationCurve get_RotSpeedFromKartSpeedCurve() { }
+
+	// RVA: 0x15D8F70 Offset: 0x15D8F70 VA: 0x15D8F70
+	public AnimationCurve get_RotSpeedFromSteerAngleCurve() { }
+
+	// RVA: 0x15D8F78 Offset: 0x15D8F78 VA: 0x15D8F78
+	public float get_SteerSpeed() { }
+
+	// RVA: 0x15D8F80 Offset: 0x15D8F80 VA: 0x15D8F80
+	public float get_RotateToSurfaceSpeed() { }
+
+	// RVA: 0x15D8F88 Offset: 0x15D8F88 VA: 0x15D8F88
+	public float get_TireGrip() { }
+
+	// RVA: 0x15D8F90 Offset: 0x15D8F90 VA: 0x15D8F90
+	public float get_TurnSpeedCompensation() { }
+
+	// RVA: 0x15D8F98 Offset: 0x15D8F98 VA: 0x15D8F98
+	public float get_SteerMinToDrift() { }
+
+	// RVA: 0x15D8FA0 Offset: 0x15D8FA0 VA: 0x15D8FA0
+	public float get_RotSpeedDriftRatio() { }
+
+	// RVA: 0x15D8FA8 Offset: 0x15D8FA8 VA: 0x15D8FA8
+	public float get_TireGripDrift() { }
+
+	// RVA: 0x15D8FB0 Offset: 0x15D8FB0 VA: 0x15D8FB0
+	public float get_TireGripDriftMaxSteer() { }
+
+	// RVA: 0x15D8FB8 Offset: 0x15D8FB8 VA: 0x15D8FB8
+	public float get_TurnSpeedDriftCompensation() { }
+
+	// RVA: 0x15D8FC0 Offset: 0x15D8FC0 VA: 0x15D8FC0
+	public float get_TurnSpeedDriftSideForceRatio() { }
+
+	// RVA: 0x15D8FC8 Offset: 0x15D8FC8 VA: 0x15D8FC8
+	public float get_DriftSteerMin() { }
+
+	// RVA: 0x15D8FD0 Offset: 0x15D8FD0 VA: 0x15D8FD0
+	public float get_DriftSteerMax() { }
+
+	// RVA: 0x15D8FD8 Offset: 0x15D8FD8 VA: 0x15D8FD8
+	public float get_DriftSteerNeutral() { }
+
+	// RVA: 0x15D8FE0 Offset: 0x15D8FE0 VA: 0x15D8FE0
+	public float get_DriftVisualYawVelMax() { }
+
+	// RVA: 0x15D8FF4 Offset: 0x15D8FF4 VA: 0x15D8FF4
+	public float get_DriftVisualAngleOffset() { }
+
+	// RVA: 0x15D8FFC Offset: 0x15D8FFC VA: 0x15D8FFC
+	public float get_DriftVisualAngleSpeedIn() { }
+
+	// RVA: 0x15D9010 Offset: 0x15D9010 VA: 0x15D9010
+	public float get_DriftVisualAngleSpeedOut() { }
+
+	// RVA: 0x15D9024 Offset: 0x15D9024 VA: 0x15D9024
+	public float get_AirRotSpeedRatio() { }
+
+	// RVA: 0x15D902C Offset: 0x15D902C VA: 0x15D902C
+	public float get_RotateToVerticalInAirSpeed() { }
+
+	// RVA: 0x15D9034 Offset: 0x15D9034 VA: 0x15D9034
+	public AnimationCurve get_GlidingAccelCurve() { }
+
+	// RVA: 0x15D903C Offset: 0x15D903C VA: 0x15D903C
+	public float get_GlidingSpeed() { }
+
+	// RVA: 0x15D9044 Offset: 0x15D9044 VA: 0x15D9044
+	public float get_GlidingSpeedPitchUp() { }
+
+	// RVA: 0x15D904C Offset: 0x15D904C VA: 0x15D904C
+	public float get_GlidingYawSpeed() { }
+
+	// RVA: 0x15D9054 Offset: 0x15D9054 VA: 0x15D9054
+	public float get_GlidingRollSpeed() { }
+
+	// RVA: 0x15D905C Offset: 0x15D905C VA: 0x15D905C
+	public float get_GlidingPitchSpeed() { }
+
+	// RVA: 0x15D9064 Offset: 0x15D9064 VA: 0x15D9064
+	public float get_GlidingYawFromRoll() { }
+
+	// RVA: 0x15D906C Offset: 0x15D906C VA: 0x15D906C
+	public float get_GlidingRatio() { }
+
+	// RVA: 0x15D9074 Offset: 0x15D9074 VA: 0x15D9074
+	public float get_GlidingRatioPitchUp() { }
+
+	// RVA: 0x15D907C Offset: 0x15D907C VA: 0x15D907C
+	public float get_LateralAirGrip() { }
+
+	// RVA: 0x15D9084 Offset: 0x15D9084 VA: 0x15D9084
+	public float get_VerticalAirGrip() { }
+
+	// RVA: 0x15D908C Offset: 0x15D908C VA: 0x15D908C
+	public float get_GlidingTorque() { }
+
+	// RVA: 0x15D9094 Offset: 0x15D9094 VA: 0x15D9094
+	public float get_GlidingUpdraftForce() { }
+
+	// RVA: 0x15D8E14 Offset: 0x15D8E14 VA: 0x15D8E14
+	public float get_GlidingPitchUpMax() { }
+
+	// RVA: 0x15D909C Offset: 0x15D909C VA: 0x15D909C
+	public float get_GlidingPitchDownMax() { }
+
+	// RVA: 0x15D90B0 Offset: 0x15D90B0 VA: 0x15D90B0
+	public float get_GlidingRollMax() { }
+
+	// RVA: 0x15D90C4 Offset: 0x15D90C4 VA: 0x15D90C4
+	public float get_GlidingPitchStabilisation() { }
+
+	// RVA: 0x15D90CC Offset: 0x15D90CC VA: 0x15D90CC
+	public float get_GlidingRollStabilisation() { }
+
+	// RVA: 0x15D90D4 Offset: 0x15D90D4 VA: 0x15D90D4
+	public float get_HopForce() { }
+
+	// RVA: 0x15D90DC Offset: 0x15D90DC VA: 0x15D90DC
+	public float get_HopTimer() { }
+
+	// RVA: 0x15D90E4 Offset: 0x15D90E4 VA: 0x15D90E4
+	public float get_HopGravityScale() { }
+
+	// RVA: 0x15D90EC Offset: 0x15D90EC VA: 0x15D90EC
+	public float get_InitialSteeringlock() { }
+
+	// RVA: 0x15D90F4 Offset: 0x15D90F4 VA: 0x15D90F4
+	public float get_HitStateSteerCap() { }
+
+	// RVA: 0x15D90FC Offset: 0x15D90FC VA: 0x15D90FC
+	public float get_SteeringlockReleaseTime() { }
+
+	// RVA: 0x15D9104 Offset: 0x15D9104 VA: 0x15D9104
+	public KartPhysicsInputConfig get_KartPhysicsInputConfig() { }
+
+	// RVA: 0x15D910C Offset: 0x15D910C VA: 0x15D910C
+	public DriftBoostLevel[] get_DriftBoostLevelsTable() { }
+
+	// RVA: 0x15D9114 Offset: 0x15D9114 VA: 0x15D9114
+	public float get_DriftInBoostAccumulationFactor() { }
+
+	// RVA: 0x15D911C Offset: 0x15D911C VA: 0x15D911C
+	public float get_DriftOutBoostAccumulationFactor() { }
+
+	// RVA: 0x15D9124 Offset: 0x15D9124 VA: 0x15D9124
+	public void Init() { }
+
+	// RVA: 0x15D9338 Offset: 0x15D9338 VA: 0x15D9338
+	public void DeInit() { }
+
+	// RVA: 0x15D933C Offset: 0x15D933C VA: 0x15D933C
+	public KartHandlingSurfaceModifiers GetHandlingModifierFromSurfaceType(FloorSurfaceType type) { }
+
+	// RVA: 0x15D93E4 Offset: 0x15D93E4 VA: 0x15D93E4
+	public DriftBoostLevel FindBoostLevel(DriftBoostType driftBoostType) { }
+
+	// RVA: 0x15D9458 Offset: 0x15D9458 VA: 0x15D9458
+	public DriftBoostLevel GetBoostLevelFromDriftTime(float driftTime) { }
+
+	// RVA: 0x15D94C4 Offset: 0x15D94C4 VA: 0x15D94C4
+	private void ValidateDriftBoostLevels() { }
+
+	// RVA: 0x15D9128 Offset: 0x15D9128 VA: 0x15D9128
+	private void CalculateCacheValues() { }
+
+	// RVA: 0x15D95C8 Offset: 0x15D95C8 VA: 0x15D95C8
+	public void .ctor() { }
+}
+
+
+================ KartPhysicsHandlingModifiersManager ================
+// Namespace: Atlas.Gameplay.Kart
+public class KartPhysicsHandlingModifiersManager // TypeDefIndex: 9995
+{
+	// Fields
+	public const float FlipOutDisableItemUseDuration = 2;
+	protected KartPhysics _kartPhysics; // 0x10
+	protected float _aiSpeedMod; // 0x18
+	protected KartHandlingSurfaceModifiers _currentSurfaceMod; // 0x20
+	protected KartTriggerEffectParameters _currentSpinoutTriggerEffects; // 0x28
+	protected KartTriggerEffectParameters _currentPushTriggerEffects; // 0x30
+	protected KartTriggerEffectParameters _currentSpeedLimitTriggerEffects; // 0x38
+	protected KartTriggerEffectParameters _currentMagneticTriggerEffects; // 0x40
+	protected KartHandlingTurningModifiers _currentKartHandlingTurningModifiers; // 0x48
+	protected float _spinoutTimer; // 0x58
+	protected float _invulnTimer; // 0x5C
+	protected float _pushCooldownTimer; // 0x60
+	protected float _spinoutDuration; // 0x64
+	protected float _speedReductionTimer; // 0x68
+	protected float _speedReductionCooldownTimer; // 0x6C
+	protected bool _pushEffectPending; // 0x70
+	protected float3 _pushVelPending; // 0x74
+	protected float _handlingTurningModifierTimer; // 0x80
+	protected float _disableItemUseTimer; // 0x84
+	protected float _transitionInTime; // 0x88
+	protected float _transitionInTimer; // 0x8C
+	protected float _portalExitDelayTime; // 0x90
+	protected float _portalExitDelayTimer; // 0x94
+	protected float _exitingPortalTime; // 0x98
+	protected float _exitPortalInvulnTime; // 0x9C
+	protected float _exitingPortalTimer; // 0xA0
+	protected float _enteringPortalTime; // 0xA4
+	protected float _enteringPortalTimer; // 0xA8
+	protected float3 _respawnPosition; // 0xAC
+	protected Quaternion _respawnRotation; // 0xB8
+	protected ShieldUsable _currentShieldUsable; // 0xC8
+	protected float _aiSpeedModifier; // 0xD0
+	private bool _hasStartedRespawnThisFrame; // 0xD4
+	private bool _hasUpdatedRespawnThisFrame; // 0xD5
+	[CompilerGeneratedAttribute] // RVA: 0x3247C Offset: 0x3247C VA: 0x3247C
+	private OnKartRespawnDelegate OnKartRespawnEnd; // 0xD8
+	[CompilerGeneratedAttribute] // RVA: 0x3248C Offset: 0x3248C VA: 0x3248C
+	private OnKartRespawnDelegate OnStartTransitionEnd; // 0xE0
+	[CompilerGeneratedAttribute] // RVA: 0x3249C Offset: 0x3249C VA: 0x3249C
+	private OnKartRespawnDelegate OnKartPortalEntered; // 0xE8
+	[CompilerGeneratedAttribute] // RVA: 0x324AC Offset: 0x324AC VA: 0x324AC
+	private OnKartRespawnDelegate OnTransitionEnd; // 0xF0
+	[CompilerGeneratedAttribute] // RVA: 0x324BC Offset: 0x324BC VA: 0x324BC
+	private OnKartSpinOutDelegate OnSpinOutTriggered; // 0xF8
+	private static readonly ProfilerMarker UpdateProfilerMarker; // 0x0
+	private float _currentDeltaTime; // 0x100
+
+	// Properties
+	public bool HasStartedRespawnThisFrame { get; }
+	public bool IsHitSpin { get; }
+	public KartTriggerSpinoutType SpinoutType { get; }
+	public bool IsInvuln { get; }
+	public bool IsPushCoolDown { get; }
+	public bool IsSpeedReduced { get; }
+	public bool IsSpeedReductionCooldown { get; }
+	public float SpinoutFactor { get; }
+	public float SpinoutDuration { get; }
+	public KartTriggerEffectParameters CurrentSpinoutTriggerEffects { get; }
+	public KartTriggerEffectParameters CurrentPushTriggerEffects { get; }
+	public KartTriggerEffectParameters CurrentSpeedLimitTriggerEffects { get; }
+	public KartTriggerEffectParameters CurrentMagneticTriggerEffects { get; }
+	public bool PushEffectPending { get; }
+	public bool IsRespawning { get; }
+	public bool HasValidShield { get; }
+	public ShieldUsable CurrentShieldUsable { get; }
+
+	// Methods
+
+	// RVA: 0x15D96C0 Offset: 0x15D96C0 VA: 0x15D96C0
+	public bool get_HasStartedRespawnThisFrame() { }
+
+	// RVA: 0x15D96C8 Offset: 0x15D96C8 VA: 0x15D96C8
+	public bool get_IsHitSpin() { }
+
+	// RVA: 0x15D96D8 Offset: 0x15D96D8 VA: 0x15D96D8
+	public KartTriggerSpinoutType get_SpinoutType() { }
+
+	// RVA: 0x15D96F0 Offset: 0x15D96F0 VA: 0x15D96F0
+	public bool get_IsInvuln() { }
+
+	// RVA: 0x15D9700 Offset: 0x15D9700 VA: 0x15D9700
+	public bool get_IsPushCoolDown() { }
+
+	// RVA: 0x15D9710 Offset: 0x15D9710 VA: 0x15D9710
+	public bool get_IsSpeedReduced() { }
+
+	// RVA: 0x15D9720 Offset: 0x15D9720 VA: 0x15D9720
+	public bool get_IsSpeedReductionCooldown() { }
+
+	// RVA: 0x15D9730 Offset: 0x15D9730 VA: 0x15D9730
+	public float get_SpinoutFactor() { }
+
+	// RVA: 0x15D9794 Offset: 0x15D9794 VA: 0x15D9794
+	public float get_SpinoutDuration() { }
+
+	// RVA: 0x15D979C Offset: 0x15D979C VA: 0x15D979C
+	public KartTriggerEffectParameters get_CurrentSpinoutTriggerEffects() { }
+
+	// RVA: 0x15D97A4 Offset: 0x15D97A4 VA: 0x15D97A4
+	public KartTriggerEffectParameters get_CurrentPushTriggerEffects() { }
+
+	// RVA: 0x15D97AC Offset: 0x15D97AC VA: 0x15D97AC
+	public KartTriggerEffectParameters get_CurrentSpeedLimitTriggerEffects() { }
+
+	// RVA: 0x15D97B4 Offset: 0x15D97B4 VA: 0x15D97B4
+	public KartTriggerEffectParameters get_CurrentMagneticTriggerEffects() { }
+
+	// RVA: 0x15D97BC Offset: 0x15D97BC VA: 0x15D97BC
+	public bool get_PushEffectPending() { }
+
+	// RVA: 0x15D97C4 Offset: 0x15D97C4 VA: 0x15D97C4
+	public bool get_IsRespawning() { }
+
+	// RVA: 0x15D9800 Offset: 0x15D9800 VA: 0x15D9800
+	public bool get_HasValidShield() { }
+
+	// RVA: 0x15D9818 Offset: 0x15D9818 VA: 0x15D9818
+	public ShieldUsable get_CurrentShieldUsable() { }
+
+	[CompilerGeneratedAttribute] // RVA: 0x3B664 Offset: 0x3B664 VA: 0x3B664
+	// RVA: 0x15D9820 Offset: 0x15D9820 VA: 0x15D9820
+	public void add_OnKartRespawnEnd(OnKartRespawnDelegate value) { }
+
+	[CompilerGeneratedAttribute] // RVA: 0x3B674 Offset: 0x3B674 VA: 0x3B674
+	// RVA: 0x15D98C0 Offset: 0x15D98C0 VA: 0x15D98C0
+	public void remove_OnKartRespawnEnd(OnKartRespawnDelegate value) { }
+
+	[CompilerGeneratedAttribute] // RVA: 0x3B684 Offset: 0x3B684 VA: 0x3B684
+	// RVA: 0x15D9960 Offset: 0x15D9960 VA: 0x15D9960
+	public void add_OnStartTransitionEnd(OnKartRespawnDelegate value) { }
+
+	[CompilerGeneratedAttribute] // RVA: 0x3B694 Offset: 0x3B694 VA: 0x3B694
+	// RVA: 0x15D9A00 Offset: 0x15D9A00 VA: 0x15D9A00
+	public void remove_OnStartTransitionEnd(OnKartRespawnDelegate value) { }
+
+	[CompilerGeneratedAttribute] // RVA: 0x3B6A4 Offset: 0x3B6A4 VA: 0x3B6A4
+	// RVA: 0x15D9AA0 Offset: 0x15D9AA0 VA: 0x15D9AA0
+	public void add_OnKartPortalEntered(OnKartRespawnDelegate value) { }
+
+	[CompilerGeneratedAttribute] // RVA: 0x3B6B4 Offset: 0x3B6B4 VA: 0x3B6B4
+	// RVA: 0x15D9B40 Offset: 0x15D9B40 VA: 0x15D9B40
+	public void remove_OnKartPortalEntered(OnKartRespawnDelegate value) { }
+
+	[CompilerGeneratedAttribute] // RVA: 0x3B6C4 Offset: 0x3B6C4 VA: 0x3B6C4
+	// RVA: 0x15D9BE0 Offset: 0x15D9BE0 VA: 0x15D9BE0
+	public void add_OnTransitionEnd(OnKartRespawnDelegate value) { }
+
+	[CompilerGeneratedAttribute] // RVA: 0x3B6D4 Offset: 0x3B6D4 VA: 0x3B6D4
+	// RVA: 0x15D9C80 Offset: 0x15D9C80 VA: 0x15D9C80
+	public void remove_OnTransitionEnd(OnKartRespawnDelegate value) { }
+
+	[CompilerGeneratedAttribute] // RVA: 0x3B6E4 Offset: 0x3B6E4 VA: 0x3B6E4
+	// RVA: 0x15D9D20 Offset: 0x15D9D20 VA: 0x15D9D20
+	public void add_OnSpinOutTriggered(OnKartSpinOutDelegate value) { }
+
+	[CompilerGeneratedAttribute] // RVA: 0x3B6F4 Offset: 0x3B6F4 VA: 0x3B6F4
+	// RVA: 0x15D9DC0 Offset: 0x15D9DC0 VA: 0x15D9DC0
+	public void remove_OnSpinOutTriggered(OnKartSpinOutDelegate value) { }
+
+	// RVA: 0x15D9E60 Offset: 0x15D9E60 VA: 0x15D9E60
+	public void Init(KartPhysics kartPhysics) { }
+
+	// RVA: 0x15D9E68 Offset: 0x15D9E68 VA: 0x15D9E68
+	public void DeInit() { }
+
+	// RVA: 0x15D9E70 Offset: 0x15D9E70 VA: 0x15D9E70
+	public void OnUseShield(ShieldUsable shieldUsable) { }
+
+	// RVA: 0x15D9EC4 Offset: 0x15D9EC4 VA: 0x15D9EC4
+	public void ConsumeShieldHit(float invulnPeriod = -1) { }
+
+	// RVA: 0x15D9F40 Offset: 0x15D9F40 VA: 0x15D9F40
+	public void OnShieldExpired(ShieldUsable shieldUsable) { }
+
+	// RVA: 0x15D9F58 Offset: 0x15D9F58 VA: 0x15D9F58
+	public void SetRespawning(Vector3 pos, Quaternion rot, float transitionInTime, float portalExitDelay, float enteringPortalTime, float exitingPortalTime, float exitPortalInvulnTime) { }
+
+	// RVA: 0x15DA2DC Offset: 0x15DA2DC VA: 0x15DA2DC
+	public void Update(float deltaTime) { }
+
+	// RVA: 0x15DA5B0 Offset: 0x15DA5B0 VA: 0x15DA5B0
+	public void LateUpdate() { }
+
+	// RVA: 0x15DA5B8 Offset: 0x15DA5B8 VA: 0x15DA5B8
+	public float3 ConsumePendingPushVel() { }
+
+	// RVA: 0x15DA634 Offset: 0x15DA634 VA: 0x15DA634
+	public void SetKartTurningModifiers(KartHandlingTurningModifiers turningModifiers, float duration) { }
+
+	// RVA: 0x15DA644 Offset: 0x15DA644 VA: 0x15DA644
+	public void SetKartTriggerEffect(in KartTriggerEffectParameters triggerParam, Vector3 triggerPosition) { }
+
+	// RVA: 0x15DA8C8 Offset: 0x15DA8C8 VA: 0x15DA8C8
+	public void SetSpinout(float time, float invulnTime) { }
+
+	// RVA: 0x15DA938 Offset: 0x15DA938 VA: 0x15DA938
+	public void SetAISpeedModifier(float speedMod) { }
+
+	// RVA: 0x15DA940 Offset: 0x15DA940 VA: 0x15DA940
+	public float GetSpeedModifier() { }
+
+	// RVA: 0x15DA960 Offset: 0x15DA960 VA: 0x15DA960
+	public float GetReverseSpeedModifier() { }
+
+	// RVA: 0x15DA978 Offset: 0x15DA978 VA: 0x15DA978
+	public float GetBrakingModifier() { }
+
+	// RVA: 0x15DA990 Offset: 0x15DA990 VA: 0x15DA990
+	public float GetDriftSpeedMinModifier() { }
+
+	// RVA: 0x15DA9A8 Offset: 0x15DA9A8 VA: 0x15DA9A8
+	public float GetSurfaceDecelerationFactor() { }
+
+	// RVA: 0x15DA9C0 Offset: 0x15DA9C0 VA: 0x15DA9C0
+	public float GetRotSpeedFromKartSpeedModifier() { }
+
+	// RVA: 0x15DA9D8 Offset: 0x15DA9D8 VA: 0x15DA9D8
+	public float GetRotSpeedFromSteerAngleModifier() { }
+
+	// RVA: 0x15DA9F0 Offset: 0x15DA9F0 VA: 0x15DA9F0
+	public float GetTireGripModifier() { }
+
+	// RVA: 0x15DAA08 Offset: 0x15DAA08 VA: 0x15DAA08
+	public float GetTurnSpeedCompensationModifier() { }
+
+	// RVA: 0x15DAA20 Offset: 0x15DAA20 VA: 0x15DAA20
+	public float GetTurnSpeedDriftCompensationModifier() { }
+
+	// RVA: 0x15DAA38 Offset: 0x15DAA38 VA: 0x15DAA38
+	public float GetRotSpeedDriftRatioModifier() { }
+
+	// RVA: 0x15DAA50 Offset: 0x15DAA50 VA: 0x15DAA50
+	public float GetTireGripDriftMinModifier() { }
+
+	// RVA: 0x15DAA68 Offset: 0x15DAA68 VA: 0x15DAA68
+	public float GetTireGripDriftMaxModifier() { }
+
+	// RVA: 0x15DAA80 Offset: 0x15DAA80 VA: 0x15DAA80
+	public float GetHopForceModifier() { }
+
+	// RVA: 0x15DA058 Offset: 0x15DA058 VA: 0x15DA058
+	public void SetKinematic(bool value, KartKinematicChangeReason reason) { }
+
+	// RVA: 0x15DAA98 Offset: 0x15DAA98 VA: 0x15DAA98
+	public void ClearSpeedLimitEffect() { }
+
+	// RVA: 0x15DAAA8 Offset: 0x15DAAA8 VA: 0x15DAAA8
+	public void SetInvuln(float duration) { }
+
+	// RVA: 0x15DAABC Offset: 0x15DAABC VA: 0x15DAABC
+	private void ResetEffects() { }
+
+	// RVA: 0x15DA0FC Offset: 0x15DA0FC VA: 0x15DA0FC
+	private void UpdateRespawning(float deltaTime) { }
+
+	// RVA: 0x15DAB4C Offset: 0x15DAB4C VA: 0x15DAB4C
+	public void .ctor() { }
+
+	// RVA: 0x15DABBC Offset: 0x15DABBC VA: 0x15DABBC
+	private static void .cctor() { }
+}
+
+
+================ KartPhysicsInput ================
+// Namespace: Atlas.Gameplay.Kart
+public class KartPhysicsInput // TypeDefIndex: 9998
+{
+	// Fields
+	protected KartInputType _inputType; // 0x10
+	protected KartPhysicsInputConfig _inputConfig; // 0x18
+	protected bool _disableBrakeOnDrift; // 0x20
+	protected bool _disableReverse; // 0x21
+	protected bool _extraSteerEnabled; // 0x22
+	protected bool _disableItemUse; // 0x23
+	protected bool _disableAutoThrottle; // 0x24
+	protected KartComposite _kartComposite; // 0x28
+	protected KartAI _kartAI; // 0x30
+	private float _maxVirtualSteeringAngle; // 0x38
+	private Vector2 _leftStick; // 0x3C
+	private float _leftStickAngle; // 0x44
+	private KartPhysicsInputData _data; // 0x48
+	private AtlasInput.KartPhysicsActions _kartActions; // 0x70
+	private bool _inited; // 0x78
+	private float _steerTimer; // 0x7C
+	private int _prevSteerSign; // 0x80
+	[CompilerGeneratedAttribute] // RVA: 0x324CC Offset: 0x324CC VA: 0x324CC
+	private bool <GameplayFreeze>k__BackingField; // 0x84
+	[CompilerGeneratedAttribute] // RVA: 0x324DC Offset: 0x324DC VA: 0x324DC
+	private bool <LogicFreeze>k__BackingField; // 0x85
+	[CompilerGeneratedAttribute] // RVA: 0x324EC Offset: 0x324EC VA: 0x324EC
+	private bool <ForceBrake>k__BackingField; // 0x86
+
+	// Properties
+	public KartInputType InputType { get; set; }
+	public KartPhysicsInputData Data { get; set; }
+	public bool IsFrozen { get; }
+	public bool GameplayFreeze { get; set; }
+	public bool LogicFreeze { get; set; }
+	public bool ForceBrake { get; set; }
+	public bool DisableReverse { get; set; }
+	public bool DisableAutoThrottle { get; set; }
+	public bool DisableBrakeOnDrift { get; set; }
+
+	// Methods
+
+	// RVA: 0x15DAC3C Offset: 0x15DAC3C VA: 0x15DAC3C
+	public KartInputType get_InputType() { }
+
+	// RVA: 0x15DAC44 Offset: 0x15DAC44 VA: 0x15DAC44
+	public void set_InputType(KartInputType value) { }
+
+	// RVA: 0x15DAC4C Offset: 0x15DAC4C VA: 0x15DAC4C
+	public KartPhysicsInputData get_Data() { }
+
+	// RVA: 0x15DAC64 Offset: 0x15DAC64 VA: 0x15DAC64
+	public void set_Data(KartPhysicsInputData value) { }
+
+	// RVA: 0x15DAC7C Offset: 0x15DAC7C VA: 0x15DAC7C
+	public bool get_IsFrozen() { }
+
+	[CompilerGeneratedAttribute] // RVA: 0x3B704 Offset: 0x3B704 VA: 0x3B704
+	// RVA: 0x15DAC9C Offset: 0x15DAC9C VA: 0x15DAC9C
+	public bool get_GameplayFreeze() { }
+
+	[CompilerGeneratedAttribute] // RVA: 0x3B714 Offset: 0x3B714 VA: 0x3B714
+	// RVA: 0x15DACA4 Offset: 0x15DACA4 VA: 0x15DACA4
+	public void set_GameplayFreeze(bool value) { }
+
+	[CompilerGeneratedAttribute] // RVA: 0x3B724 Offset: 0x3B724 VA: 0x3B724
+	// RVA: 0x15DACAC Offset: 0x15DACAC VA: 0x15DACAC
+	public bool get_LogicFreeze() { }
+
+	[CompilerGeneratedAttribute] // RVA: 0x3B734 Offset: 0x3B734 VA: 0x3B734
+	// RVA: 0x15DACB4 Offset: 0x15DACB4 VA: 0x15DACB4
+	public void set_LogicFreeze(bool value) { }
+
+	[CompilerGeneratedAttribute] // RVA: 0x3B744 Offset: 0x3B744 VA: 0x3B744
+	// RVA: 0x15DACBC Offset: 0x15DACBC VA: 0x15DACBC
+	public bool get_ForceBrake() { }
+
+	[CompilerGeneratedAttribute] // RVA: 0x3B754 Offset: 0x3B754 VA: 0x3B754
+	// RVA: 0x15DACC4 Offset: 0x15DACC4 VA: 0x15DACC4
+	public void set_ForceBrake(bool value) { }
+
+	// RVA: 0x15DACCC Offset: 0x15DACCC VA: 0x15DACCC
+	public bool get_DisableReverse() { }
+
+	// RVA: 0x15DACD4 Offset: 0x15DACD4 VA: 0x15DACD4
+	public void set_DisableReverse(bool value) { }
+
+	// RVA: 0x15DACDC Offset: 0x15DACDC VA: 0x15DACDC
+	public bool get_DisableAutoThrottle() { }
+
+	// RVA: 0x15DACE4 Offset: 0x15DACE4 VA: 0x15DACE4
+	public void set_DisableAutoThrottle(bool value) { }
+
+	// RVA: 0x15DACEC Offset: 0x15DACEC VA: 0x15DACEC
+	public bool get_DisableBrakeOnDrift() { }
+
+	// RVA: 0x15DACF4 Offset: 0x15DACF4 VA: 0x15DACF4
+	public void set_DisableBrakeOnDrift(bool value) { }
+
+	// RVA: 0x15DACFC Offset: 0x15DACFC VA: 0x15DACFC
+	public void SetDisableItemUse(bool disable) { }
+
+	// RVA: 0x15DAD04 Offset: 0x15DAD04 VA: 0x15DAD04
+	public void Init(KartComposite kartComposite, KartInputManager kartInputManager, KartPhysicsInputConfig inputConfig, KartAI kartAI) { }
+
+	// RVA: 0x15DAD8C Offset: 0x15DAD8C VA: 0x15DAD8C
+	public void DeInit() { }
+
+	// RVA: 0x15DA590 Offset: 0x15DA590 VA: 0x15DA590
+	public void SetGamePlayFreezeAndBrake(bool b) { }
+
+	// RVA: 0x15DAD98 Offset: 0x15DAD98 VA: 0x15DAD98
+	public void SetLogicFreeze(bool b) { }
+
+	// RVA: 0x15DADBC Offset: 0x15DADBC VA: 0x15DADBC
+	public void ResetInput() { }
+
+	// RVA: 0x15DADEC Offset: 0x15DADEC VA: 0x15DADEC
+	public AtlasRawInput GetInput() { }
+
+	// RVA: 0x15DAF90 Offset: 0x15DAF90 VA: 0x15DAF90
+	private void GetPlayerInput(float deltaTime) { }
+
+	// RVA: 0x15DB4F8 Offset: 0x15DB4F8 VA: 0x15DB4F8
+	private void GetInputAI() { }
+
+	// RVA: 0x15DB590 Offset: 0x15DB590 VA: 0x15DB590
+	private void GetLimitedSteering() { }
+
+	// RVA: 0x15DB698 Offset: 0x15DB698 VA: 0x15DB698
+	public void Update(IUpdateParams updateParams) { }
+
+	// RVA: 0x15DB830 Offset: 0x15DB830 VA: 0x15DB830
+	private bool IsInputBlocked() { }
+
+	// RVA: 0x15DB8C4 Offset: 0x15DB8C4 VA: 0x15DB8C4
+	public void .ctor() { }
+}
+
+
+================ GameContextBase ================
+// Namespace: Atlas.Contexts
+public abstract class GameContextBase : AtlasContext // TypeDefIndex: 10225
+{
+	// Fields
+	public const string ContextName = "GameContextBase";
+	protected AtlasStats _atlasStats; // 0x18
+	protected StateMachine _stateMachine; // 0x20
+	protected GameContextBaseIntroState _introState; // 0x28
+	protected GameContextBaseInProgressState _inProgressState; // 0x30
+	protected GameContextBaseOutroState _outroState; // 0x38
+	protected GameContextPlayerManager _gameContextPlayerManager; // 0x40
+	protected GameInProgressScreen _gameInProgressScreen; // 0x48
+	protected EventDefinition.EventDuration _durationType; // 0x50
+	private static readonly DefinitionID SkipPostEventFTUEStage; // 0x0
+	private DependencyManager _dependencyManager; // 0x58
+	private CameraManager _cameraManager; // 0x60
+	private AtlasUIManager _uiManager; // 0x68
+	private ContextManager _contextManager; // 0x70
+	private KartCompositeFactory _kartCompositeFactory; // 0x78
+	private GameContextDebugBinding _gameContextDebugBinding; // 0x80
+	private AssetManager _assetManager; // 0x88
+	private AtlasPoolCreator _poolCreator; // 0x90
+	private PoolManager _poolManager; // 0x98
+	private ActorManager _actorManager; // 0xA0
+	private PooledActorManager _pooledActorManager; // 0xA8
+	private UsableManager _usableManager; // 0xB0
+	private AtlasDefinitions _atlasDefinitions; // 0xB8
+	private Network _network; // 0xC0
+	private AtlasQualitySettings _atlasQualitySettings; // 0xC8
+	private TransitionManager _transitionManager; // 0xD0
+	private PostProcessingManager _postProcessingManager; // 0xD8
+	private AchievementManager _achievementManager; // 0xE0
+	private DailyChallengeManager _dailyChallengeManager; // 0xE8
+	private FTUEManager _FTUEManager; // 0xF0
+	private LocalisationManager _localisationManager; // 0xF8
+	private MessageBoxManager _messageBoxManager; // 0x100
+	private MPErrorManager _mpErrorManager; // 0x108
+	private SeasonsManager _seasonsManager; // 0x110
+	private MatchMakingManager _matchMakingManager; // 0x118
+	private ServicesManager _servicesManager; // 0x120
+	private ToastManager _toastManager; // 0x128
+	private KartManager _kartManager; // 0x130
+	private KartFollowCamera _kartFollowCamera; // 0x138
+	private MapSequenceController _sequenceController; // 0x140
+	private MusicManager _musicManager; // 0x148
+	private AtlasAudioManager _audioManager; // 0x150
+	private SaveManager _saveManager; // 0x158
+	private UnlockManager _unlockManager; // 0x160
+	private PauseManager _pauseManager; // 0x168
+	private InputManager _inputManager; // 0x170
+	private BaseLayerFTUEManager _baseLayerFtueManager; // 0x178
+	private AddressablesSceneLoader _sceneLoader; // 0x180
+	private NetworkTimelineManager _networkTimelineManager; // 0x188
+	private NetworkCarUpdater _networkCarUpdater; // 0x190
+	private NetworkResultsUpdater _networkResults; // 0x198
+	private NetworkMigrationUpdater _networkMigrationUpdater; // 0x1A0
+	private AtlasShaders _shaders; // 0x1A8
+	private AtlasAnalyticsManager _analyticsManager; // 0x1B0
+	private bool _isUserPauseAllowed; // 0x1B8
+	private GameContextInfoBase _currentContextInfo; // 0x1C0
+	private GameContextDefinition _currentContextDefinition; // 0x1C8
+	private MapBehaviour _mapBehaviour; // 0x1D0
+	private ToonShaderBehaviour _toonShaderBehaviour; // 0x1D8
+	private List<MapSceneBehaviour> _mapSceneBehaviours; // 0x1E0
+	private PickupManager _pickupManager; // 0x1E8
+	private InteractableManager _interactableManager; // 0x1F0
+	private LightWorld _lightWorld; // 0x1F8
+	private PostProcessingEffectBehaviour _postProcessingEffectBehaviour; // 0x200
+	private VfxHitVolumeManager _vfxHitVolumeManager; // 0x208
+	private PickupLimitsDefinition _pickupLimitsDefinition; // 0x210
+	private DateTime _startTime; // 0x218
+	private double _perfTrackingFrameTimeAcculator; // 0x220
+	private uint _perfTrackingFrameCount; // 0x228
+	private ArcadeEvent _arcadeEvent; // 0x230
+	private bool _disableEndConditions; // 0x238
+	private LeagueManager _leagueManager; // 0x240
+	private bool _trackChallenges; // 0x248
+	private bool _isNetworkSessionValid; // 0x249
+	private bool _earlyExit; // 0x24A
+	private bool _restarting; // 0x24B
+	private static readonly ProfilerMarker UpdateProfilerMarker; // 0x8
+	private static readonly ProfilerMarker FixedUpdateProfilerMarker; // 0x10
+	private static readonly ProfilerMarker LateUpdateProfilerMarker; // 0x18
+
+	// Properties
+	public MapBehaviour MapBehaviour { get; set; }
+	public AtlasUIManager UIManager { get; }
+	public KartManager KartManager { get; }
+	public KartFollowCamera KartFollowCamera { get; }
+	public MapSequenceController SequenceController { get; }
+	public GameContextPlayerManager GameContextPlayerManager { get; }
+	public GameInProgressScreen GameInProgressScreen { get; }
+	public GameContextInfoBase CurrentContextInfo { get; }
+	public GameContextDefinition CurrentGameContextDefinition { get; }
+	public PickupManager PickupManager { get; }
+	public ActorManager ActorManager { get; }
+	public DependencyManager DependencyManager { get; }
+	public TransitionManager TransitionManager { get; }
+	public AtlasAudioManager AudioManager { get; }
+	public PostProcessingEffectBehaviour PostProcessingEffectBehaviour { get; }
+	public Network Network { get; }
+	public VfxHitVolumeManager VfxHitVolumeManager { get; }
+	public ArcadeEvent ArcadeEvent { get; }
+	public bool DisableEndConditions { get; set; }
+	public virtual int ScorePerHit { get; }
+	public bool IsUserPauseAllowed { get; set; }
+
+	// Methods
+
+	// RVA: 0x15982D0 Offset: 0x15982D0 VA: 0x15982D0 Slot: 13
+	public override string GetContextName() { }
+
+	// RVA: 0x1598314 Offset: 0x1598314 VA: 0x1598314
+	public MapBehaviour get_MapBehaviour() { }
+
+	// RVA: 0x159831C Offset: 0x159831C VA: 0x159831C
+	public void set_MapBehaviour(MapBehaviour value) { }
+
+	// RVA: 0x1598324 Offset: 0x1598324 VA: 0x1598324
+	public AtlasUIManager get_UIManager() { }
+
+	// RVA: 0x159832C Offset: 0x159832C VA: 0x159832C
+	public KartManager get_KartManager() { }
+
+	// RVA: 0x1598334 Offset: 0x1598334 VA: 0x1598334
+	public KartFollowCamera get_KartFollowCamera() { }
+
+	// RVA: 0x159833C Offset: 0x159833C VA: 0x159833C
+	public MapSequenceController get_SequenceController() { }
+
+	// RVA: 0x1598344 Offset: 0x1598344 VA: 0x1598344
+	public GameContextPlayerManager get_GameContextPlayerManager() { }
+
+	// RVA: 0x159834C Offset: 0x159834C VA: 0x159834C
+	public GameInProgressScreen get_GameInProgressScreen() { }
+
+	// RVA: 0x1598354 Offset: 0x1598354 VA: 0x1598354
+	public GameContextInfoBase get_CurrentContextInfo() { }
+
+	// RVA: 0x159835C Offset: 0x159835C VA: 0x159835C
+	public GameContextDefinition get_CurrentGameContextDefinition() { }
+
+	// RVA: 0x1598364 Offset: 0x1598364 VA: 0x1598364
+	public PickupManager get_PickupManager() { }
+
+	// RVA: 0x159836C Offset: 0x159836C VA: 0x159836C
+	public ActorManager get_ActorManager() { }
+
+	// RVA: 0x1598374 Offset: 0x1598374 VA: 0x1598374
+	public DependencyManager get_DependencyManager() { }
+
+	// RVA: 0x159837C Offset: 0x159837C VA: 0x159837C
+	public TransitionManager get_TransitionManager() { }
+
+	// RVA: 0x1598384 Offset: 0x1598384 VA: 0x1598384
+	public AtlasAudioManager get_AudioManager() { }
+
+	// RVA: 0x159838C Offset: 0x159838C VA: 0x159838C
+	public PostProcessingEffectBehaviour get_PostProcessingEffectBehaviour() { }
+
+	// RVA: 0x1598394 Offset: 0x1598394 VA: 0x1598394
+	public Network get_Network() { }
+
+	// RVA: 0x159839C Offset: 0x159839C VA: 0x159839C
+	public VfxHitVolumeManager get_VfxHitVolumeManager() { }
+
+	// RVA: 0x15983A4 Offset: 0x15983A4 VA: 0x15983A4
+	public ArcadeEvent get_ArcadeEvent() { }
+
+	// RVA: 0x15983AC Offset: 0x15983AC VA: 0x15983AC
+	public bool get_DisableEndConditions() { }
+
+	// RVA: 0x15983B4 Offset: 0x15983B4 VA: 0x15983B4
+	public void set_DisableEndConditions(bool value) { }
+
+	// RVA: 0x15983BC Offset: 0x15983BC VA: 0x15983BC Slot: 23
+	public virtual int get_ScorePerHit() { }
+
+	// RVA: 0x15983C4 Offset: 0x15983C4 VA: 0x15983C4
+	public bool get_IsUserPauseAllowed() { }
+
+	// RVA: 0x15983CC Offset: 0x15983CC VA: 0x15983CC
+	public void set_IsUserPauseAllowed(bool value) { }
+
+	[IteratorStateMachineAttribute] // RVA: 0x3C4B4 Offset: 0x3C4B4 VA: 0x3C4B4
+	// RVA: 0x15983D4 Offset: 0x15983D4 VA: 0x15983D4 Slot: 15
+	public override IEnumerator OnInit(IContextInfo contextInfo, DependencyManager dependencyManager) { }
+
+	// RVA: 0x159845C Offset: 0x159845C VA: 0x159845C
+	public NetworkResultsUpdater GetResultUpdater() { }
+
+	[IteratorStateMachineAttribute] // RVA: 0x3C51C Offset: 0x3C51C VA: 0x3C51C
+	// RVA: 0x1598464 Offset: 0x1598464 VA: 0x1598464 Slot: 16
+	public override IEnumerator OnPostInit(IContextInfo contextInfo, DependencyManager dependencyManager) { }
+
+	// RVA: 0x15984EC Offset: 0x15984EC VA: 0x15984EC Slot: 17
+	public override void OnUpdate(IUpdateParams updateParams) { }
+
+	// RVA: 0x1598B18 Offset: 0x1598B18 VA: 0x1598B18 Slot: 20
+	public override void OnPreLateUpdate(IUpdateParams updateParams) { }
+
+	// RVA: 0x1598B5C Offset: 0x1598B5C VA: 0x1598B5C Slot: 18
+	public override void OnLateUpdate(IUpdateParams updateParams) { }
+
+	// RVA: 0x1598D94 Offset: 0x1598D94 VA: 0x1598D94 Slot: 19
+	public override void OnFixedUpdate(IUpdateParams updateParams) { }
+
+	[IteratorStateMachineAttribute] // RVA: 0x3C584 Offset: 0x3C584 VA: 0x3C584
+	// RVA: 0x1598E54 Offset: 0x1598E54 VA: 0x1598E54 Slot: 21
+	public override IEnumerator OnDeInit() { }
+
+	// RVA: 0x1598EC8 Offset: 0x1598EC8 VA: 0x1598EC8 Slot: 22
+	public override void DeInitEditor() { }
+
+	// RVA: 0x1598F68 Offset: 0x1598F68 VA: 0x1598F68
+	public void InitLightWorld() { }
+
+	// RVA: 0x15992B4 Offset: 0x15992B4 VA: 0x15992B4
+	public void DeInitLightWorld() { }
+
+	// RVA: -1 Offset: -1
+	public void SetGameModeState<T>() { }
+	/* GenericInstMethod :
+	|
+	|-RVA: 0x185C0B0 Offset: 0x185C0B0 VA: 0x185C0B0
+	|-GameContextBase.SetGameModeState<GameContextBaseInProgressState>
+	|-GameContextBase.SetGameModeState<GameContextBaseIntroState>
+	|-GameContextBase.SetGameModeState<GameContextBaseOutroState>
+	|-GameContextBase.SetGameModeState<object>
+	*/
+
+	// RVA: -1 Offset: -1
+	public T GetGameModeState<T>() { }
+	/* GenericInstMethod :
+	|
+	|-RVA: 0x185C020 Offset: 0x185C020 VA: 0x185C020
+	|-GameContextBase.GetGameModeState<GameContextBaseInProgressState>
+	|-GameContextBase.GetGameModeState<object>
+	*/
+
+	// RVA: 0x15992E8 Offset: 0x15992E8 VA: 0x15992E8
+	public void ExitContext() { }
+
+	// RVA: 0x1599B98 Offset: 0x1599B98 VA: 0x1599B98
+	private void DispatchLeagueEventAnalytics(bool hasPlayedEventPreviously, int eventDayIndex, int previousPlayerPosition, int newPlayerPosition) { }
+
+	// RVA: 0x159A3AC Offset: 0x159A3AC VA: 0x159A3AC
+	public void InitPickupLimitsDefinition() { }
+
+	// RVA: 0x159A558 Offset: 0x159A558 VA: 0x159A558
+	private void UpdateLoadingProgress(float percentageComplete) { }
+
+	// RVA: 0x1599DA0 Offset: 0x1599DA0 VA: 0x1599DA0
+	private void SwitchToFrontEndContext(int challengesCompleted) { }
+
+	// RVA: 0x15987D0 Offset: 0x15987D0 VA: 0x15987D0
+	private void OnDisconnect() { }
+
+	// RVA: 0x1599C88 Offset: 0x1599C88 VA: 0x1599C88
+	private void EndOfTournamentRound() { }
+
+	// RVA: 0x159A5C8 Offset: 0x159A5C8 VA: 0x159A5C8
+	public bool IsUsingPoints() { }
+
+	// RVA: -1 Offset: -1
+	public T SpawnObject<T>(string poolName) { }
+	/* GenericInstMethod :
+	|
+	|-RVA: 0x185C0E0 Offset: 0x185C0E0 VA: 0x185C0E0
+	|-GameContextBase.SpawnObject<object>
+	|-GameContextBase.SpawnObject<PortalVFXBehaviour>
+	*/
+
+	// RVA: -1 Offset: -1
+	public void ReturnSpawnedObject<T>(T spawnedObject, string poolName) { }
+	/* GenericInstMethod :
+	|
+	|-RVA: 0x185C07C Offset: 0x185C07C VA: 0x185C07C
+	|-GameContextBase.ReturnSpawnedObject<object>
+	|-GameContextBase.ReturnSpawnedObject<PortalVFXBehaviour>
+	*/
+
+	// RVA: -1 Offset: -1
+	public T SpawnTimedObject<T>(string poolName, float timeAlive) { }
+	/* GenericInstMethod :
+	|
+	|-RVA: 0x185C108 Offset: 0x185C108 VA: 0x185C108
+	|-GameContextBase.SpawnTimedObject<object>
+	|-GameContextBase.SpawnTimedObject<PortalVFXBehaviour>
+	|-GameContextBase.SpawnTimedObject<VFXBehaviour>
+	*/
+
+	// RVA: 0x159A63C Offset: 0x159A63C VA: 0x159A63C
+	public VFXBehaviour SpawnAoE(string vfxPoolName, AoEHitData data, Vector3 centre, KartComposite ownerKart, UsableDefinition fromUsable, KartComposite excludeKart) { }
+
+	// RVA: 0x159A7E0 Offset: 0x159A7E0 VA: 0x159A7E0
+	public static bool TryGetLocalHumanPlayerFromCollider(Collider collider, out KartComposite localHumanPlayer) { }
+
+	// RVA: 0x159A8A0 Offset: 0x159A8A0 VA: 0x159A8A0
+	public static bool TryGetKartCompositeFromCollider(Collider collider, out KartComposite kartComposite) { }
+
+	// RVA: 0x159AA54 Offset: 0x159AA54 VA: 0x159AA54
+	public void StartTrackingChallenges() { }
+
+	// RVA: 0x159AA60 Offset: 0x159AA60 VA: 0x159AA60
+	public void ResetChallenges() { }
+
+	// RVA: 0x159882C Offset: 0x159882C VA: 0x159882C
+	protected void MapBehaviourUpdate(IUpdateParams updateParams) { }
+
+	// RVA: 0x159AC4C Offset: 0x159AC4C VA: 0x159AC4C
+	private void RandomizeInvalidKartVisuals() { }
+
+	// RVA: 0x159AE14 Offset: 0x159AE14 VA: 0x159AE14
+	private void InitPostProcessing(GameObject prefab) { }
+
+	// RVA: 0x159AED0 Offset: 0x159AED0 VA: 0x159AED0
+	private void FindAndInitCoreBehaviours(MapDefinition mapDefinition) { }
+
+	// RVA: 0x1598F08 Offset: 0x1598F08 VA: 0x1598F08
+	private void DeInitBehaviours() { }
+
+	[IteratorStateMachineAttribute] // RVA: 0x3C5EC Offset: 0x3C5EC VA: 0x3C5EC
+	// RVA: 0x159B634 Offset: 0x159B634 VA: 0x159B634
+	private IEnumerator InitFollowCam(List<KartComposite> loadedKarts) { }
+
+	// RVA: 0x159B6AC Offset: 0x159B6AC VA: 0x159B6AC
+	private void DeInitFollowCam() { }
+
+	// RVA: 0x159B6E0 Offset: 0x159B6E0 VA: 0x159B6E0
+	private void InitStates(EventDefinition eventDefinition) { }
+
+	// RVA: -1 Offset: -1
+	public bool IsActiveState<T>() { }
+	/* GenericInstMethod :
+	|
+	|-RVA: 0x185C060 Offset: 0x185C060 VA: 0x185C060
+	|-GameContextBase.IsActiveState<GameContextBaseInProgressState>
+	|-GameContextBase.IsActiveState<object>
+	*/
+
+	// RVA: 0x159C540 Offset: 0x159C540 VA: 0x159C540
+	private void DeInitStates() { }
+
+	[IteratorStateMachineAttribute] // RVA: 0x3C654 Offset: 0x3C654 VA: 0x3C654
+	// RVA: 0x159C578 Offset: 0x159C578 VA: 0x159C578
+	private IEnumerator InitPools() { }
+
+	// RVA: 0x159C5EC Offset: 0x159C5EC VA: 0x159C5EC
+	private void DeInitPools() { }
+
+	// RVA: 0x159C650 Offset: 0x159C650 VA: 0x159C650
+	private void InitAtlasPlayers(AtlasStats atlasStats) { }
+
+	// RVA: 0x159D368 Offset: 0x159D368 VA: 0x159D368
+	private void DeInitAtlasPlayers(AtlasStats atlasStats) { }
+
+	// RVA: 0x159DB90 Offset: 0x159DB90 VA: 0x159DB90
+	private void HandleUsableHitPlayer(GameContextPlayer hitPlayer, GameContextPlayer throwingPlayer, UsableDefinition usable) { }
+
+	// RVA: 0x159DD50 Offset: 0x159DD50 VA: 0x159DD50
+	private void OnQuitFromPause() { }
+
+	// RVA: 0x159E07C Offset: 0x159E07C VA: 0x159E07C
+	private void OnRestartFromPause() { }
+
+	// RVA: 0x1598A18 Offset: 0x1598A18 VA: 0x1598A18
+	private void UpdateFrameTiming(IUpdateParams updateParams) { }
+
+	// RVA: 0x159E0E0 Offset: 0x159E0E0 VA: 0x159E0E0
+	private void OnPartyInviteReceived(string lobbyCode) { }
+
+	// RVA: 0x159E164 Offset: 0x159E164 VA: 0x159E164
+	public void InProgressStateStartFirstUpdate() { }
+
+	// RVA: 0x159E178 Offset: 0x159E178 VA: 0x159E178
+	private void InitArcade() { }
+
+	// RVA: 0x159E1F0 Offset: 0x159E1F0 VA: 0x159E1F0
+	private void DeInitArcade(out int position) { }
+
+	// RVA: 0x159E270 Offset: 0x159E270 VA: 0x159E270
+	private void PostInitArcade() { }
+
+	// RVA: 0x159E2C0 Offset: 0x159E2C0 VA: 0x159E2C0
+	private void OnUsableUsed(GameContextPlayer player, UsableDefinition usable, int usesRemaining) { }
+
+	// RVA: -1 Offset: -1 Slot: 24
+	public abstract float GetRankingForPlayer(GameContextPlayer player, out NetworkSessionTime timeStamp);
+
+	// RVA: 0x159E2D4 Offset: 0x159E2D4 VA: 0x159E2D4 Slot: 25
+	public virtual void SetupGameContextScreen(GameInProgressScreen screen, GameInProgressScreenBehaviour screenBehaviour) { }
+
+	// RVA: 0x159E2DC Offset: 0x159E2DC VA: 0x159E2DC
+	public void PostSetupGameContextScreen(GameInProgressScreen screen, GameInProgressScreenBehaviour screenBehaviour) { }
+
+	// RVA: 0x159E2F0 Offset: 0x159E2F0 VA: 0x159E2F0
+	protected void .ctor() { }
+
+	// RVA: 0x159E300 Offset: 0x159E300 VA: 0x159E300
+	private static void .cctor() { }
+
+	[CompilerGeneratedAttribute] // RVA: 0x3C6BC Offset: 0x3C6BC VA: 0x3C6BC
+	[DebuggerHiddenAttribute] // RVA: 0x3C6BC Offset: 0x3C6BC VA: 0x3C6BC
+	// RVA: 0x159E450 Offset: 0x159E450 VA: 0x159E450
+	private IEnumerator <>n__0(IContextInfo info, DependencyManager dependencyManager) { }
+
+	[CompilerGeneratedAttribute] // RVA: 0x3C6F4 Offset: 0x3C6F4 VA: 0x3C6F4
+	[DebuggerHiddenAttribute] // RVA: 0x3C6F4 Offset: 0x3C6F4 VA: 0x3C6F4
+	// RVA: 0x159E458 Offset: 0x159E458 VA: 0x159E458
+	private IEnumerator <>n__1(IContextInfo info, DependencyManager dependencyManager) { }
+
+	[DebuggerHiddenAttribute] // RVA: 0x3C72C Offset: 0x3C72C VA: 0x3C72C
+	[CompilerGeneratedAttribute] // RVA: 0x3C72C Offset: 0x3C72C VA: 0x3C72C
+	// RVA: 0x159E460 Offset: 0x159E460 VA: 0x159E460
+	private IEnumerator <>n__2() { }
+}
+
+
+================ KartAudio ================
+// Namespace: Atlas.Audio
+public class KartAudio // TypeDefIndex: 10298
+{
+	// Fields
+	public const float FarAITreshold = 20;
+	private LerpFloat _revs; // 0x10
+	private LerpFloat _elevation; // 0x18
+	private LerpFloat _drift; // 0x20
+	private LerpFloat _slipAngle; // 0x28
+	private KartAudio.DriftLevelParameterTimePair[] _driftLevelsParams; // 0x30
+	private bool _isAI; // 0x38
+	private bool _airborne; // 0x39
+	private float _airborneEngineRevs; // 0x3C
+	private float _boosting; // 0x40
+	private AudioEvent _engine; // 0x48
+	private bool _engineAvailable; // 0x50
+	private bool _gliding; // 0x51
+	private float _hopping; // 0x54
+	private float _lastRPM; // 0x58
+	private float _maxElevation; // 0x5C
+	private float _incline; // 0x60
+	private float _triggerTimer; // 0x64
+	private float _collisionTimer; // 0x68
+	private float _offroadTimer; // 0x6C
+	private float _scrapeTimer; // 0x70
+	private float _realRPM; // 0x74
+	private Vector3 _lastPosition; // 0x78
+	private Vector3 _velocity; // 0x84
+	private AtlasAudioManager _audioManager; // 0x90
+	private KartPhysics _physics; // 0x98
+	private KartComposite _kartComposite; // 0xA0
+	private EventInstance _reverbHandle; // 0xA8
+	private AestheticSurfaceType _surfaceType; // 0xB0
+	private Transform _transform; // 0xB8
+	private int _ranking; // 0xC0
+	private EventInstance _glidingHandle; // 0xC8
+	private EventInstance _shieldSnapshot; // 0xD0
+	private float _shieldTimer; // 0xD8
+	private bool _shieldTimeout; // 0xDC
+	private AudioEvent _surfaceAudio; // 0xE0
+	private NormalShieldUsable _activeNormalShield; // 0xE8
+	private SuperShieldUsable _activeSuperShield; // 0xF0
+	private MetagameDefinition _metagameDefinition; // 0xF8
+	private string _kartPath; // 0x100
+	private PARAMETER_ID _idRPM; // 0x108
+	private PARAMETER_ID _idSpeed; // 0x110
+	private PARAMETER_ID _idSlipAngle; // 0x118
+	private PARAMETER_ID _idDriftSlide; // 0x120
+	private PARAMETER_ID _idElevation; // 0x128
+	private List<AudioEvent> _surfaceEvents; // 0x130
+	private Dictionary<KartAudio.EngineType, string> _engineTypes; // 0x138
+	private Dictionary<AestheticSurfaceType, float> _scrapeLookup; // 0x140
+	private Dictionary<AudioTrigger, EventInstance> _activeReverbs; // 0x148
+	private Dictionary<string, AudioEvent> _events; // 0x150
+	private int _boostType; // 0x158
+	private AudioTrigger _globalAmbience; // 0x160
+	private float _maxDistanceFromAmbienceSource; // 0x168
+	private string _kartID; // 0x170
+	private string _characterName; // 0x178
+	private float _characterID; // 0x180
+	private float _distanceFromPlayer; // 0x184
+	private int _chanceOfSpeaking; // 0x188
+	private float _weaponTargetCounter; // 0x18C
+	private DriftBoostType _currentDriftBoostLevel; // 0x190
+	private int _shieldReverbCount; // 0x194
+
+	// Properties
+	public bool IsPlayer { get; }
+	public bool IsAI { get; }
+	public AtlasAudioManager AudioManager { get; }
+	public int Ranking { get; }
+	public float DistanceFromPlayer { get; }
+	public Vector3 Velocity { get; }
+	public KartComposite KartComposite { get; }
+
+	// Methods
+
+	// RVA: 0x15BBED4 Offset: 0x15BBED4 VA: 0x15BBED4
+	public bool get_IsPlayer() { }
+
+	// RVA: 0x15BBEE4 Offset: 0x15BBEE4 VA: 0x15BBEE4
+	public bool get_IsAI() { }
+
+	// RVA: 0x15BBEEC Offset: 0x15BBEEC VA: 0x15BBEEC
+	public AtlasAudioManager get_AudioManager() { }
+
+	// RVA: 0x15BBEF4 Offset: 0x15BBEF4 VA: 0x15BBEF4
+	public int get_Ranking() { }
+
+	// RVA: 0x15BBEFC Offset: 0x15BBEFC VA: 0x15BBEFC
+	public float get_DistanceFromPlayer() { }
+
+	// RVA: 0x15BBF04 Offset: 0x15BBF04 VA: 0x15BBF04
+	public Vector3 get_Velocity() { }
+
+	// RVA: 0x15BBF10 Offset: 0x15BBF10 VA: 0x15BBF10
+	public KartComposite get_KartComposite() { }
+
+	// RVA: 0x15BBF18 Offset: 0x15BBF18 VA: 0x15BBF18
+	public void Init(KartComposite kartComposite, KartVisualComposite visual, DependencyManager dependencyManager) { }
+
+	// RVA: 0x15BCA84 Offset: 0x15BCA84 VA: 0x15BCA84
+	public void PostInit() { }
+
+	// RVA: 0x15BCBC8 Offset: 0x15BCBC8 VA: 0x15BCBC8
+	public void Deinit() { }
+
+	// RVA: 0x15BD214 Offset: 0x15BD214 VA: 0x15BD214
+	private string GetEnginePath(KartAudio.EngineType type) { }
+
+	// RVA: 0x15BD378 Offset: 0x15BD378 VA: 0x15BD378
+	public void StartEngine(KartAudio.EngineType type) { }
+
+	// RVA: 0x15BD980 Offset: 0x15BD980 VA: 0x15BD980
+	public void Update(IUpdateParams param) { }
+
+	// RVA: 0x15BD8CC Offset: 0x15BD8CC VA: 0x15BD8CC
+	private void StartAmbience() { }
+
+	// RVA: 0x15BD16C Offset: 0x15BD16C VA: 0x15BD16C
+	private void StopAmbience() { }
+
+	// RVA: 0x15BE77C Offset: 0x15BE77C VA: 0x15BE77C
+	private void HandleAmbience() { }
+
+	// RVA: 0x15BF088 Offset: 0x15BF088 VA: 0x15BF088
+	private void UpdateParameters(KartPhysicsBodyState body, float delta) { }
+
+	// RVA: 0x15BE5C0 Offset: 0x15BE5C0 VA: 0x15BE5C0
+	private void HandleEvents(KartPhysicsEventsState events) { }
+
+	// RVA: 0x15BE1F4 Offset: 0x15BE1F4 VA: 0x15BE1F4
+	private void HandleGliding(bool val) { }
+
+	// RVA: 0x15BEDB8 Offset: 0x15BEDB8 VA: 0x15BEDB8
+	private void CalcDistanceFromPlayer() { }
+
+	// RVA: 0x15BF694 Offset: 0x15BF694 VA: 0x15BF694
+	public void SetBoosting(float val = 100) { }
+
+	// RVA: 0x15BEA18 Offset: 0x15BEA18 VA: 0x15BEA18
+	private void DoDrifting(KartPhysicsBodyState body, float delta) { }
+
+	// RVA: 0x15BEE58 Offset: 0x15BEE58 VA: 0x15BEE58
+	private void HandleDriftHopBoost(KartPhysicsBodyState body, float delta) { }
+
+	// RVA: 0x15BEE60 Offset: 0x15BEE60 VA: 0x15BEE60
+	private void HandleAcceleration(float delta) { }
+
+	// RVA: 0x15BDE88 Offset: 0x15BDE88 VA: 0x15BDE88
+	private void HandleSlipSlide(KartPhysicsBodyState body, float delta) { }
+
+	// RVA: 0x15BDFCC Offset: 0x15BDFCC VA: 0x15BDFCC
+	private void HandleSurfaces(KartPhysicsBodyState body, float delta) { }
+
+	// RVA: 0x15BE188 Offset: 0x15BE188 VA: 0x15BE188
+	private void HandleElevation(float delta) { }
+
+	// RVA: 0x15BDCE4 Offset: 0x15BDCE4 VA: 0x15BDCE4
+	private void SetAirborne(bool val) { }
+
+	// RVA: 0x15BF01C Offset: 0x15BF01C VA: 0x15BF01C
+	private void HandleAirborne(float delta) { }
+
+	// RVA: 0x15BD6D8 Offset: 0x15BD6D8 VA: 0x15BD6D8
+	private void SetRpm(float val) { }
+
+	// RVA: 0x15BF8E4 Offset: 0x15BF8E4 VA: 0x15BF8E4
+	private void ClearCollisionEventParameters(AudioEvent a) { }
+
+	// RVA: 0x15BE478 Offset: 0x15BE478 VA: 0x15BE478
+	private void HandleScraping(float delta) { }
+
+	// RVA: 0x15BF9EC Offset: 0x15BF9EC VA: 0x15BF9EC
+	private void StopScraping() { }
+
+	// RVA: 0x15BF31C Offset: 0x15BF31C VA: 0x15BF31C
+	private void PlayCollision(AestheticSurfaceType surfaceType, KartAudio.CollisionLocation Location, int intensity, bool landing = False, bool isKart = False, KartAudio.CollisionDirection angle = 0, bool scenery = False) { }
+
+	// RVA: 0x15BFAD0 Offset: 0x15BFAD0 VA: 0x15BFAD0
+	private void OnCollisionEnter(KartPhysicsCollisionInfo other) { }
+
+	// RVA: 0x15BFD60 Offset: 0x15BFD60 VA: 0x15BFD60
+	private void OnCollisionExit(KartPhysicsCollisionInfo other) { }
+
+	// RVA: 0x15BFD9C Offset: 0x15BFD9C VA: 0x15BFD9C
+	private void OnTriggerEnter(KartPhysicsTriggerInfo other) { }
+
+	// RVA: 0x15C0124 Offset: 0x15C0124 VA: 0x15C0124
+	private void OnTriggerExit(KartPhysicsTriggerInfo other) { }
+
+	// RVA: 0x15C0064 Offset: 0x15C0064 VA: 0x15C0064
+	public void PickupPickedUp() { }
+
+	// RVA: 0x15BD784 Offset: 0x15BD784 VA: 0x15BD784
+	private void InitSurfaces() { }
+
+	// RVA: 0x15BF804 Offset: 0x15BF804 VA: 0x15BF804
+	private void PlaySurface(AestheticSurfaceType surf) { }
+
+	// RVA: 0x15C02A0 Offset: 0x15C02A0 VA: 0x15C02A0
+	public void PlayVFXAudio() { }
+
+	// RVA: 0x15B96A8 Offset: 0x15B96A8 VA: 0x15B96A8
+	public void OpenPortal(Transform trans) { }
+
+	// RVA: 0x15C0360 Offset: 0x15C0360 VA: 0x15C0360
+	public void ExitPortal(Transform trans) { }
+
+	// RVA: 0x15C04D8 Offset: 0x15C04D8 VA: 0x15C04D8
+	public float GetCharacterId() { }
+
+	// RVA: 0x15C04E0 Offset: 0x15C04E0 VA: 0x15C04E0
+	public Transform GetTransform() { }
+
+	// RVA: 0x15C04E8 Offset: 0x15C04E8 VA: 0x15C04E8
+	public void SetRanking(int rank) { }
+
+	// RVA: 0x15C0534 Offset: 0x15C0534 VA: 0x15C0534
+	public void StartShieldFilter(SuperShieldUsable superShieldRef) { }
+
+	// RVA: 0x15C05F0 Offset: 0x15C05F0 VA: 0x15C05F0
+	public void StopShieldFilter(SuperShieldUsable superShieldRef) { }
+
+	// RVA: 0x15C0650 Offset: 0x15C0650 VA: 0x15C0650
+	public void StartShield(NormalShieldUsable shieldUsableRef) { }
+
+	// RVA: 0x15C08DC Offset: 0x15C08DC VA: 0x15C08DC
+	public void ShieldTimeout() { }
+
+	// RVA: 0x15C0A24 Offset: 0x15C0A24 VA: 0x15C0A24
+	public void StopShield(NormalShieldUsable shieldUsableRef) { }
+
+	// RVA: 0x15BD068 Offset: 0x15BD068 VA: 0x15BD068
+	public void StopShieldImmediate() { }
+
+	// RVA: 0x15BE8E4 Offset: 0x15BE8E4 VA: 0x15BE8E4
+	private void HandleShield(float dt) { }
+
+	// RVA: 0x15C0BA8 Offset: 0x15C0BA8 VA: 0x15C0BA8
+	public void PlaySpinOut() { }
+
+	// RVA: 0x15C0C60 Offset: 0x15C0C60 VA: 0x15C0C60
+	public void OnUsableHit() { }
+
+	// RVA: 0x15C0C84 Offset: 0x15C0C84 VA: 0x15C0C84
+	public void HitByWeaponSpeech() { }
+
+	// RVA: 0x15B4160 Offset: 0x15B4160 VA: 0x15B4160
+	public void ThrowWeaponSpeech() { }
+
+	// RVA: 0x15C0D6C Offset: 0x15C0D6C VA: 0x15C0D6C
+	public void StartShuffle() { }
+
+	// RVA: 0x15C0E1C Offset: 0x15C0E1C VA: 0x15C0E1C
+	public void StopShuffleCancelled() { }
+
+	// RVA: 0x15C0ED0 Offset: 0x15C0ED0 VA: 0x15C0ED0
+	public void StopShuffleEquipped() { }
+
+	// RVA: 0x15C0FB8 Offset: 0x15C0FB8 VA: 0x15C0FB8
+	public void OnWeaponHit(KartComposite thrower, KartComposite victim, string eventName, string parameterName, float parameterValue) { }
+
+	// RVA: 0x15C0FBC Offset: 0x15C0FBC VA: 0x15C0FBC
+	public void LaserStrike(bool hitShield) { }
+
+	// RVA: 0x15C1120 Offset: 0x15C1120 VA: 0x15C1120
+	public void StopLaserCrackle() { }
+
+	// RVA: 0x15C11C8 Offset: 0x15C11C8 VA: 0x15C11C8
+	public void WeaponTargetted(float distance, float range, float delta) { }
+
+	// RVA: 0x15C133C Offset: 0x15C133C VA: 0x15C133C
+	public void OnRaceFinished() { }
+
+	// RVA: 0x15C1344 Offset: 0x15C1344 VA: 0x15C1344
+	public bool IsFarAI() { }
+
+	// RVA: 0x15C1368 Offset: 0x15C1368 VA: 0x15C1368
+	public bool ShouldISpeak() { }
+
+	// RVA: 0x15BD5FC Offset: 0x15BD5FC VA: 0x15BD5FC
+	private bool EventExists(string name) { }
+
+	// RVA: 0x15C13E0 Offset: 0x15C13E0 VA: 0x15C13E0
+	public void .ctor() { }
+}
+
+

@@ -50,6 +50,10 @@ namespace Atlas.Gameplay.Kart
 		public KartPhysicsSetup KartPhysicsSetup => _kartPhysicsSetup;
 		public Replicator Replicator => _replicator;
 		public Rigidbody RigidBody => _rigidBody;
+		public Rigidbody Rigidbody => _rigidBody;
+		public Collider[] Colliders => GetComponentsInChildren<Collider>();
+		public Transform VisualRoot => _visualCompositeParent;
+		public void SetOwner(ICollidableOwner owner) { Owner = owner; }
 		public GameObject PhysicsColliderObject => _physicsCollider;
 		public Vector3 PhysicsColliderWorldCentre => transform.position + _physicsColliderLocalCentre;
 		public float PhysicsColliderLength => _physicsColliderHeight;

@@ -87,10 +87,10 @@ namespace Atlas.Gameplay.Kart
 
 		public void Init(KartComposite kartComposite, GameContextBase gameContext, BattleKartAIDefinition battleKartAiDefinition, bool performHopRaycastThisFrame)
 		{
-			base.Init(kartComposite, gameContext, battleKartAiDefinition.KartAIUsableConfig, battleKartAiDefinition.KartAIHopConfig, performHopRaycastThisFrame);
+			base.Init(kartComposite, gameContext, performHopRaycastThisFrame);
 			_battleKartAIDefinition = battleKartAiDefinition;
 			_path = new NavMeshPath();
-			_battleAiMapBoundsBehaviour = gameContext.Scene.FindComponentInScene<BattleAIMapBoundsBehaviour>();
+			_battleAiMapBoundsBehaviour = gameContext.MapBehaviour != null ? gameContext.MapBehaviour.BattleAiMapBoundsBehaviour : UnityEngine.Object.FindObjectOfType<BattleAIMapBoundsBehaviour>();
 			_targetPoint = float3.zero;
 			_lookAheadPoint = float3.zero;
 			_trackingTarget = null;
@@ -138,13 +138,13 @@ namespace Atlas.Gameplay.Kart
 			_battleAIComputeJob = new BattleAIComputeJob
 			{
 				Result = _computeJobResult,
-				ProcessedPathCorners = _processedPathCorners
+				Path = _processedPathCorners
 			};
 			_battleAiProcessPathJob = new BattleAIProcessPathJob
 			{
-				InitialPathCorners = _initialPathCorners,
-				ProcessedPathCorners = _processedPathCorners,
-				ProcessedPathLength = _processedPathLength
+				Path = _initialPathCorners,
+				ProcessedPath = _processedPathCorners,
+				ProcessPathLength = _processedPathLength
 			};
 			_jobInited = true;
 		}
@@ -170,8 +170,7 @@ namespace Atlas.Gameplay.Kart
 
 		public override void Update(IUpdateParams updateParams)
 		{
-			base.Update(updateParams);
-			if (!_isActive || _kartComposite == null)
+			if (_kartComposite == null)
 			{
 				return;
 			}
@@ -305,11 +304,11 @@ namespace Atlas.Gameplay.Kart
 
 				if (Mathf.Abs(_inputData.Steer) > _driftThreshold && fwdDot > 0f && _kartComposite.KartPhysics.Body.LngSpeed > 15f)
 				{
-					_inputData.Drift = 1f;
+					_inputData.Drift = true;
 				}
 				else if (Mathf.Abs(_inputData.Steer) < _driftMaxSteerThreshold * 0.5f)
 				{
-					_inputData.Drift = 0f;
+					_inputData.Drift = false;
 				}
 
 				if (fwdDot < -0.5f && _kartComposite.KartPhysics.Body.LngSpeed > 5f)
@@ -328,11 +327,10 @@ namespace Atlas.Gameplay.Kart
 			}
 
 			float3 curPos = _kartComposite.KartPhysics.Rigidbody.position;
-			_battleAIComputeJob.CurrentPosition = new float4(curPos.x, curPos.y, curPos.z, 0f);
+			_battleAIComputeJob.KartPos = new float4(curPos.x, curPos.y, curPos.z, 0f);
 			_battleAIComputeJob.PathIndex = _pathIndex;
-			_battleAIComputeJob.CornersNum = _cornersNum;
-			_battleAIComputeJob.LookAheadDistance = _battleKartAIDefinition.LookAheadDistance;
-			_battleAIComputeJob.TargetReachedDistToleranceSq = _targetReachedDistToleranceSq;
+			_battleAIComputeJob.PathArrayLength = _cornersNum;
+			_battleAIComputeJob.LookAheadFixedDistance = _battleKartAIDefinition.LookAheadDistance;
 			_battleAIComputeJob.Schedule().Complete();
 
 			float4 res = _computeJobResult[0];
@@ -618,7 +616,8 @@ namespace Atlas.Gameplay.Kart
 				_initialPathCorners[i] = new float4(c.x, c.y, c.z, 0f);
 			}
 
-			_battleAiProcessPathJob.InitialPathLength = rawCount;
+			_battleAiProcessPathJob.PathArrayLength = rawCount;
+			_battleAiProcessPathJob.TargetReachedDistSq = _targetReachedDistToleranceSq;
 			_battleAiProcessPathJob.Schedule().Complete();
 
 			_cornersNum = _processedPathLength[0];

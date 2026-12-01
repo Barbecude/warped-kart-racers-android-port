@@ -9,7 +9,10 @@ namespace Atlas.Gameplay.Kart
 		None = 0,
 		Level1 = 1,
 		Level2 = 2,
-		Level3 = 3
+		Level3 = 3,
+		DriftBoostLevel1 = 1,
+		DriftBoostLevel2 = 2,
+		DriftBoostLevel3 = 3
 	}
 
 	[Serializable]
@@ -33,12 +36,16 @@ namespace Atlas.Gameplay.Kart
 		private float _driftSteerNeutral;
 
 		public DriftBoostType DriftBoostType => _driftBoostType;
+		public DriftBoostType BoostType => _driftBoostType;
 		public float TimeToActivate => _timeToActivate;
 		public float DriftBoostRatio => _driftBoostRatio;
 		public float DriftBoostDuration => _driftBoostDuration;
 		public float DriftSteerMin => _driftSteerMin;
 		public float DriftSteerMax => _driftSteerMax;
 		public float DriftSteerNeutral => _driftSteerNeutral;
+		public float MinSteer => _driftSteerMin;
+		public float MaxSteer => _driftSteerMax;
+		public float NeutralSteer => _driftSteerNeutral;
 
 		public bool IsValid()
 		{
@@ -57,6 +64,7 @@ namespace Atlas.Gameplay.Kart
 		Left = 2,
 		Right = 3,
 		Rear = 4,
+		Back = 4,
 		Top = 5
 	}
 
@@ -77,6 +85,8 @@ namespace Atlas.Gameplay.Kart
 		public float3 ContactVelocity;
 		public bool IsKartToKartCollision;
 		public KartPhysicsCollisionDirection CollisionDirection;
+		public Collision Collision => CollisionData;
+		public KartPhysicsCollisionDirection Direction => CollisionDirection;
 
 		public KartPhysicsCollisionInfo(KartComposite kart, Collision collision, float3 contactVelocity, bool isKartToKart = false, KartPhysicsCollisionDirection collisionDirection = KartPhysicsCollisionDirection.None)
 		{
@@ -95,7 +105,10 @@ namespace Atlas.Gameplay.Kart
 	{
 		RespawnStart = 0,
 		RespawnFinish = 1,
-		FrontEnd = 2
+		FrontEnd = 2,
+		Respawning = 0,
+		RespawningEnded = 1,
+		Debug = 2
 	}
 
 	public delegate void OnKartRespawnDelegate();
@@ -105,13 +118,18 @@ namespace Atlas.Gameplay.Kart
 	{
 		None = 0,
 		AiInput = 1,
+		AI = 1,
 		LocalPlayerInput = 2,
+		Player = 2,
 		RemotePlayerInput = 3
 	}
 
 	public struct KartPhysicsInputData
 	{
 		public float RawSteerInput;
+		public float RawSteer { get => RawSteerInput; set => RawSteerInput = value; }
+		public Vector2 RawStick { get => Yoke; set => Yoke = value; }
+		public float Engine { get => Throttle; set => Throttle = value; }
 		public float Steer;
 		public float Throttle;
 		public float Reverse;
@@ -149,6 +167,9 @@ namespace Atlas.Gameplay.Kart
 		public RaycastHit RaycastHit;
 		public FloorSurfaceType FloorSurfaceType;
 		public AestheticSurfaceType AestheticSurfaceType;
+		private bool _isValidOverride;
+		public RaycastHit Hit { get => RaycastHit; set => RaycastHit = value; }
+		public bool IsValid { get => _isValidOverride || RaycastHit.collider != null; set => _isValidOverride = value; }
 	}
 
 	public struct KartPhysicsVisualState
@@ -158,6 +179,7 @@ namespace Atlas.Gameplay.Kart
 		public float SteerWheelDisplay;
 		public float DriftDisplay;
 		public float VisualAngleOffset;
+		public float VisualSpinYaw { get => VisualAngleOffset; set => VisualAngleOffset = value; }
 	}
 
 	public struct KartSuspensionState
@@ -169,6 +191,9 @@ namespace Atlas.Gameplay.Kart
 		public float RideHeight;
 		public float VerticalVelocity;
 		public float CompressedLength;
+		public float ChassisHeight;
+		public float SuspensionOffset;
+		public float SuspensionHeight => SuspensionOffset;
 		public bool FindGround;
 		public bool TouchGround;
 		public FloorSurfaceType FloorSurfaceType;
@@ -218,8 +243,17 @@ namespace Atlas.Gameplay.Kart
 		public float CanInput;
 		public float HopBoostTimer;
 		public float HopBoostRatio;
+		public float PadBoostTimer { get => BoostTimer; set => BoostTimer = value; }
+		public float PadBoostRatio { get => Boost; set => Boost = value; }
+		public float PadBoostSpeedOffset { get => BoostSpeedOffset; set => BoostSpeedOffset = value; }
 		public int HopBoostAvailable;
 		public bool HopBoostPending;
+		public int HopBoostCount { get => HopBoostAvailable; set => HopBoostAvailable = value; }
+		public int HopBoostTriggerCount { get => HopBoostAvailable; set => HopBoostAvailable = value; }
+		public int InHopBoostTriggerCount { get => HopBoostAvailable; set => HopBoostAvailable = value; }
+		public bool IsHopBoostActive { get => HopBoostTimer > 0f; set { if (!value) HopBoostTimer = 0f; } }
+		public float UsableBoostRatio { get => UsableBoost; set => UsableBoost = value; }
+		public bool UsableBoostUseVFX { get => UsableBoostVFXOn; set => UsableBoostVFXOn = value; }
 	}
 
 	public struct KartPhysicsForceState
@@ -245,11 +279,15 @@ namespace Atlas.Gameplay.Kart
 		public float3 RelativeTorqueResult;
 		public float3 TorqueResult;
 		public quaternion NewRotation;
+		public float3 RelativeTorque { get => RelativeTorqueResult; set => RelativeTorqueResult = value; }
+		public float3 WorldTorque { get => TorqueResult; set => TorqueResult = value; }
+		public quaternion TargetRotation { get => NewRotation; set => NewRotation = value; }
 	}
 
 	public struct KartPhysicsAeroState
 	{
 		public float Force;
+		public float TotalForce { get => Force; set => Force = value; }
 	}
 
 	public enum GlidingState
@@ -323,6 +361,38 @@ namespace Atlas.Gameplay.Kart
 		public FloorSurfaceType FloorSurfaceType;
 		public AestheticSurfaceType AestheticSurfaceType;
 		public DriftBoostLevel CurrentAccumulatedDriftBoostLevel;
+
+		public float3 WorldPosition { get => RigidbodyPosition; set => RigidbodyPosition = value; }
+		public float3 Position { get => RigidbodyPosition; set => RigidbodyPosition = value; }
+		public quaternion WorldRotation { get => RigidbodyRotation; set => RigidbodyRotation = value; }
+		public float3 WorldVelocity { get => RigidbodyVelocity; set => RigidbodyVelocity = value; }
+		public float3 Velocity { get => RigidbodyVelocity; set => RigidbodyVelocity = value; }
+		public float3 AngularVelocity { get => RigidbodyAngularVelocity; set => RigidbodyAngularVelocity = value; }
+		public float3 Forward { get => RigidbodyForward; set => RigidbodyForward = value; }
+		public float3 Right { get => RigidbodyRight; set => RigidbodyRight = value; }
+		public float ForwardSpeed { get => LngSpeed; set => LngSpeed = value; }
+		public float CurrentSpeed { get => Speed; set => Speed = value; }
+		public float BoostTimer { get => Boosting; set => Boosting = value; }
+		public float BoostNormalizedTime;
+		public DriftBoostType BoostType { get => DriftBoostType; set => DriftBoostType = value; }
+		public bool BoostUseVFX { get => BoostVFXOn; set => BoostVFXOn = value; }
+		public DriftBoostLevel CurrentDriftBoostLevel { get => CurrentAccumulatedDriftBoostLevel; set => CurrentAccumulatedDriftBoostLevel = value; }
+		public float DriftDirection { get => DriftStartSign; set => DriftStartSign = value; }
+		public FloorSurfaceType CurrentSurfaceType { get => FloorSurfaceType; set => FloorSurfaceType = value; }
+		public bool HopInvuln;
+		public float FrontWallBounceDuration;
+		public float FrontWallBounceTimer;
+		public int GlidingFrameCount;
+		public int HopGravityTriggerCount;
+		public bool IsFlying { get => InAir; set => InAir = value; }
+		public bool IsGliding { get => Gliding; set => Gliding = value; }
+		public bool IsGrounded { get => WheelTouchGround; set => WheelTouchGround = value; }
+		public bool IsWheelTouchingGround { get => WheelTouchGround; set => WheelTouchGround = value; }
+		public float3 LandingVelocity;
+		public float3 LateralBounceForce;
+		public float3 PendingLinearVelocity { get => NewVelocity; set => NewVelocity = value; }
+		public float3 PendingAngularVelocity { get => NewAngularVelocity; set => NewAngularVelocity = value; }
+		public float WallFrictionFactor;
 
 		public void Initialize()
 		{
@@ -413,6 +483,11 @@ namespace Atlas.Gameplay.Kart
 		public bool StartUsableBoost;
 		public bool StopUsableBoost;
 		public bool HopBoostStart;
+		public bool Hop { get => Hopped; set => Hopped = value; }
+		public bool HopBoost { get => HopBoostStart; set => HopBoostStart = value; }
+		public bool HopBoosted { get => HopBoostStart; set => HopBoostStart = value; }
+		public bool StartPadBoost { get => StartBoost; set => StartBoost = value; }
+		public bool StopGliding { get => Landed; set => Landed = value; }
 
 		public void Reset()
 		{
@@ -488,5 +563,16 @@ namespace Atlas.Gameplay.Kart
 		public float3 AdditionalGravityForce;
 		public bool IsOverSpeedHardCap;
 		public float3 SpeedCap;
+		public KartPhysicsState State { get => OutState; set => OutState = value; }
+		public bool AddContinuousForce;
+		public float3 ContinuousForce;
+		public bool AddImpulseForce => HasExternalLatImpulseForce;
+		public float3 ImpulseForce => ExternalLatImpulseForce;
+		public bool AddVelocity;
+		public float3 VelocityToAdd;
+		public bool OverrideVelocity => HasNewVelocity;
+		public float3 OverrideVelocityValue => OutState.Body.NewVelocity;
+		public bool SetLinearVelocity => HasNewVelocity;
+		public bool SetAngularVelocity => HasNewAngularVelocity;
 	}
 }

@@ -41,6 +41,9 @@ namespace Atlas.Gameplay.Kart
 		public bool IsFrozen => GameplayFreeze || LogicFreeze;
 		public bool GameplayFreeze { get; set; }
 		public bool LogicFreeze { get; set; }
+		public bool IsLogicFrozen { get => LogicFreeze; set => LogicFreeze = value; }
+		public float FreezeTimer { get; set; }
+		public bool Use => _data.Use;
 		public bool ForceBrake { get; set; }
 
 		public bool DisableReverse
@@ -202,7 +205,7 @@ namespace Atlas.Gameplay.Kart
 				float maxSteer = handling.DriftMaxSteer;
 				float neutralSteer = handling.DriftNeutralSteer;
 
-				DriftBoostLevel boostLevel = _kartComposite.KartPhysics.Body.CurrentDriftBoostLevel;
+				DriftBoostLevel boostLevel = _kartComposite.KartPhysics.Body.CurrentAccumulatedDriftBoostLevel;
 				if (boostLevel.IsValid())
 				{
 					minSteer = boostLevel.MinSteer;
@@ -235,7 +238,7 @@ namespace Atlas.Gameplay.Kart
 			float yOver = Mathf.Abs(_leftStick.y) - glideDeadzone;
 			if (yOver > 0f && Mathf.Abs(_leftStick.x) < yOver * Mathf.Tan(glideAngle * Mathf.Deg2Rad))
 			{
-				_data.RawStick.y = Mathf.Sign(_leftStick.y) * Mathf.Clamp(Mathf.InverseLerp(glideDeadzone, 1f, Mathf.Abs(_leftStick.y)), 0f, 1f);
+				_data.Yoke.y = Mathf.Sign(_leftStick.y) * Mathf.Clamp(Mathf.InverseLerp(glideDeadzone, 1f, Mathf.Abs(_leftStick.y)), 0f, 1f);
 			}
 
 			float downAmount = Mathf.Max(-_leftStick.y, 0f);
@@ -286,7 +289,7 @@ namespace Atlas.Gameplay.Kart
 				_data.Engine = throttlePos;
 				_data.Drift = aiInput.Drift ? 1f : 0f;
 				_data.Hop = aiInput.Hop;
-				_data.RawStick.x = aiInput.Steer;
+				_data.Yoke.x = aiInput.Steer;
 				_data.Use = !_disableItemUse && aiInput.Use;
 			}
 		}

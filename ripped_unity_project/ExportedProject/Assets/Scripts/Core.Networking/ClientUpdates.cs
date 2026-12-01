@@ -1,6 +1,6 @@
 namespace Core.Networking
 {
-	public enum ClientUpdates
+	public enum ClientUpdates : byte
 	{
 		NONE = 0,
 		ClientCarUpdate = 1,

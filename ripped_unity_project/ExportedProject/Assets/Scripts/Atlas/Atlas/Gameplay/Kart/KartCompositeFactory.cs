@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using Atlas.Audio;
 using Atlas.Contexts;
 using Atlas.Definitions;
+using Atlas.FrontEnd;
 using Atlas.Gameplay.Usables;
 using Atlas.Input;
 using Atlas.League;
@@ -169,13 +170,13 @@ namespace Atlas.Gameplay.Kart
 				WheelsDefinition wheelsDef = _atlasDefinitions.GameDefinitions.GetDefinition<WheelsDefinition>(kartLoadout.WheelsID);
 
 				DefinitionID charId = kartLoadout.CharacterID;
-				if (netLoadout.NetworkPlayer.Type != NetworkPlayer.NetworkPlayerType.Local && gameContextInfoBase.GameMode == GameMode.League)
+				if (netLoadout.NetworkPlayer.Type != NetworkPlayer.NetworkPlayerType.Local && gameContextInfoBase.GameMode == GameType.League)
 				{
 					DefinitionID nextLeagueChar = GetNextLeagueCharacterID();
-					if (!string.IsNullOrEmpty(nextLeagueChar))
+					if (nextLeagueChar.IsValid)
 					{
 						charId = nextLeagueChar;
-						if (charId == _playerIDCharacterID && !string.IsNullOrEmpty(_playerIDCharacterID))
+						if (charId == _playerIDCharacterID && _playerIDCharacterID.IsValid)
 						{
 							charId = GetAlternateCharacterID(charId);
 						}
@@ -409,7 +410,7 @@ namespace Atlas.Gameplay.Kart
 			KartRootBehaviour rootBehaviour = rootGo.GetComponent<KartRootBehaviour>();
 
 			KartVisualComposite visualComposite = new KartVisualComposite();
-			visualComposite.Init(rootGo, rootBehaviour.VisualRoot.gameObject, kartPrefab, charPrefab, gliderPrefab, antennaPrefab, frontWheelPrefab, rearWheelPrefab, boostPrefab, _atlasShaders);
+			visualComposite.Init(rootGo, rootBehaviour.VisualRoot.gameObject, kartPrefab, charPrefab, gliderPrefab, antennaPrefab, frontWheelPrefab, rearWheelPrefab, boostPrefab, set.Loadout, _atlasShaders);
 
 			KartComposite kartComposite = new KartComposite();
 
@@ -437,8 +438,8 @@ namespace Atlas.Gameplay.Kart
 
 			InitialiseKartCompositeCommon(kartComposite, rootBehaviour, visualComposite, kartHandling, inputType, set.NetworkKartLoadout.NetworkPlayer, usableManager, gameContext, kartAI, kartVisualSettings);
 
-			kartComposite.KartVisualComposite.KartVisualBehaviour.ConfigureEffectsForPlayer(inputType == KartInputType.LocalPlayerInput);
-			usableManager.Init(_atlasDefinitions, _usableManager, _pauseManager, kartComposite, gameContext);
+			kartComposite.KartVisualComposite.KartVisualBehaviour.ConfigureEffectsForPlayer(set.NetworkKartLoadout.NetworkPlayer);
+			usableManager.Init(_atlasDefinitions, _usableManager, _pauseManager, kartComposite, gameContext, _network, _networkIdentifiers);
 
 			int spawnIdx = set.SpawnIndex;
 			if (_spawnLocations != null && spawnIdx >= 0 && spawnIdx < _spawnLocations.Length)
@@ -488,7 +489,7 @@ namespace Atlas.Gameplay.Kart
 
 			physicsInput.Init(kartComposite, _kartInputManager, kartHandling.InputConfig, kartAI);
 			physicsInput.InputType = kartInputType;
-			physics.Init(kartComposite, kartRootBehaviour, physicsInput, kartHandling, kartVisualSettingsDefinition, _kartsInited);
+			physics.Init(kartComposite, kartRootBehaviour, physicsInput, kartHandling, kartVisualSettingsDefinition, (_kartsInited & 1) == 0);
 			visualAnim.Init(kartComposite, _cameraManager, kartVisualSettingsDefinition, kartAudio);
 
 			_kartsInited++;
@@ -533,8 +534,8 @@ namespace Atlas.Gameplay.Kart
 				}
 				RaceKartAIDefinition def = _atlasDefinitions.GameDefinitions.GetDefinition<RaceKartAIDefinition>(id);
 				RaceKartAI ai = new RaceKartAI();
-				int aiGroup = 0;
-				if (gameContext.GameContextInfo.GameMode == GameMode.League)
+				RaceAIGroupCache aiGroup = null;
+				if (gameContext.GameContextInfo.GameMode == GameType.League)
 				{
 					aiGroup = isBaseCharacter
 						? _raceAiUtilityManager.GetAIGroupBasedOnCharacter(characterID, _saveManager)

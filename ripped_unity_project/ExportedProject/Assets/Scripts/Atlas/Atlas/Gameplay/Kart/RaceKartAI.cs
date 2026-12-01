@@ -145,11 +145,7 @@ namespace Atlas.Gameplay.Kart
 
 		public override void OnResetPosition()
 		{
-			_raceKartAIParams.RaceSplineCache.PolylineIndex = -1;
-			_raceKartAIParams.RaceSplineCache.KnotIndex = -1;
-			_raceKartAIParams.RaceSplineCache.NextKnotIndex = -1;
-			_raceKartAIParams.RaceSplineCache.PrevKnotIndex = -1;
-			_raceKartAIParams.RaceSplineCache.LastSwitchLoopIndex = -1;
+			_raceKartAIParams.RaceSplineCache.Init();
 			_raceKartAIParams.lowerIndexOnPoly = -1;
 			_raceKartAIParams.upperIndexOnPoly = -1;
 			_raceKartAIParams.DistCrossSectionInited = false;
@@ -158,13 +154,13 @@ namespace Atlas.Gameplay.Kart
 			_prevInputData.Steer = 0f;
 		}
 
-		public void OnTriggerEnterCheckReroute(KartPhysicsTriggerBehaviour kartTrigger)
+		public void OnTriggerEnterCheckReroute(KartPhysicsTriggerInfo info)
 		{
-			if (_kartComposite.IsLocalPlayerInput || _raceKartAIParams.Rerouting)
+			if (_kartComposite.IsLocalPlayerInput || _raceKartAIParams.Rerouting || info.ColliderData == null)
 			{
 				return;
 			}
-			AIRerouteBehaviour component = kartTrigger.GetComponent<AIRerouteBehaviour>();
+			AIRerouteBehaviour component = info.ColliderData.GetComponent<AIRerouteBehaviour>();
 			if (component != null)
 			{
 				_raceKartAIParams.LastTriggerReroutePosition = component.ReroutePosition;
@@ -172,9 +168,13 @@ namespace Atlas.Gameplay.Kart
 			}
 		}
 
-		public void OnTriggerExitCheckReroute(KartPhysicsTriggerBehaviour kartTrigger)
+		public void OnTriggerExitCheckReroute(KartPhysicsTriggerInfo info)
 		{
-			AIRerouteBehaviour component = kartTrigger.GetComponent<AIRerouteBehaviour>();
+			if (info.ColliderData == null)
+			{
+				return;
+			}
+			AIRerouteBehaviour component = info.ColliderData.GetComponent<AIRerouteBehaviour>();
 			if (component != null)
 			{
 				int count = _raceKartAIParams.RerouteTriggerCount - 1;
@@ -305,7 +305,7 @@ namespace Atlas.Gameplay.Kart
 
 		public override void Update(IUpdateParams updateParams)
 		{
-			using (KartAIUpdateMarker.Auto())
+			using (UpdateProfilerMarker.Auto())
 			{
 				if (!_postInited)
 				{
@@ -344,7 +344,7 @@ namespace Atlas.Gameplay.Kart
 
 		private void UpdateSpeedFactor(float dt)
 		{
-			using (KartAISpeedFactorMarker.Auto())
+			using (UpdateSpeedMod.Auto())
 			{
 				if (_kartComposite.IsLocalPlayerInput || _gameContext == null || _gameContext.PlayerManager == null)
 				{
@@ -410,9 +410,9 @@ namespace Atlas.Gameplay.Kart
 		private void PrepareJobUpdate(IUpdateParams updateParams)
 		{
 			_raceKartAIParams.InputData = _prevInputData;
-			_raceKartAIParams.UseUsableTimer = _useUsableTimer;
+			_raceKartAIParams.UseUsableTimer = _useUsableInternalTimer;
 
-			ref KartPhysicsBodyState body = ref _kartComposite.KartPhysics.Body;
+			KartPhysicsBodyState body = _kartComposite.KartPhysics.Body;
 			KartPhysicsHandlingModifiersManager modifiersManager = _kartComposite.KartPhysics.HandlingModifiersManager;
 			bool canStartUseLocal = _kartComposite.KartUsableManager.CanStartUseLocal;
 
@@ -500,7 +500,7 @@ namespace Atlas.Gameplay.Kart
 					{
 						if (otherKart != _kartComposite)
 						{
-							ref KartPhysicsBodyState otherBody = ref otherKart.KartPhysics.Body;
+							KartPhysicsBodyState otherBody = otherKart.KartPhysics.Body;
 							_raceKartAIUpdateJob.OtherKartsPositions[otherKartCount] = new float4(otherBody.Position, 1f);
 							otherKartCount++;
 						}
@@ -527,7 +527,7 @@ namespace Atlas.Gameplay.Kart
 			}
 			_inputData = _raceKartAIParams.InputData;
 			_wasInHopBoostTrigger = _raceKartAIParams.WasInHopBoostTrigger;
-			_useUsableTimer = _raceKartAIParams.UseUsableTimer;
+			_useUsableInternalTimer = _raceKartAIParams.UseUsableTimer;
 		}
 
 		private void UpdateWrongWay(float dt, int lowerIndex, int upperIndex)
@@ -557,7 +557,7 @@ namespace Atlas.Gameplay.Kart
 			PolyLinePointBurst lowerPoint = _raceKartAIUpdateJob.RaceSplineData.RacePolyLinePoints[lowerIndex];
 			Vector3 respawnPos = lowerPoint.Position;
 			Quaternion respawnRot = Quaternion.LookRotation(lowerPoint.Forward, lowerPoint.Up);
-			_kartComposite.InvokeRespawn(respawnPos, respawnRot, KartRespawnReason.WrongWay);
+			_kartComposite.InvokeRespawn(respawnPos, respawnRot, KartComposite.InvokeRespawnReason.WrongWay);
 			_wrongWayTimer = 0f;
 		}
 
@@ -565,7 +565,7 @@ namespace Atlas.Gameplay.Kart
 		{
 			if (_raceKartAIParams.IsStuckAI)
 			{
-				_kartComposite.InvokeRespawn(_raceKartAIParams.StuckAIRespawnPos, _raceKartAIParams.StuckAIRespawnRot, KartRespawnReason.StuckAI);
+				_kartComposite.InvokeRespawn(_raceKartAIParams.StuckAIRespawnPos, _raceKartAIParams.StuckAIRespawnRot, KartComposite.InvokeRespawnReason.StuckAI);
 				_raceKartAIParams.IsStuckAI = false;
 			}
 		}

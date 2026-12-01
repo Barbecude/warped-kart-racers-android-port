@@ -1,6 +1,6 @@
 namespace Core.Networking
 {
-	public enum HostUpdates
+	public enum HostUpdates : byte
 	{
 		NONE = 0,
 		HostCarUpdate = 1,

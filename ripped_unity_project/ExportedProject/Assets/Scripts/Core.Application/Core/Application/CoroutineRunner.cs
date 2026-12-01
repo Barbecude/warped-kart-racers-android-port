@@ -7,101 +7,104 @@ namespace Core.Application
 {
 	public class CoroutineRunner
 	{
+		private const int Capacity = 64;
+
 		private GameObject _rootGameObject;
 		private CoroutineRunnerBehaviour _runnerBehaviour;
 		private List<IEnumerator> _running;
 		private List<string> _names;
 
-		public void Init(Transform rootTransform)
+		public void Init(Transform parent = null)
 		{
-			_running = new List<IEnumerator>();
-			_names = new List<string>();
 			_rootGameObject = new GameObject("CoroutineRunner");
-			if (rootTransform != null)
+			if (parent != null)
 			{
-				_rootGameObject.transform.SetParent(rootTransform, false);
+				_rootGameObject.transform.SetParent(parent, false);
 			}
+
 			_runnerBehaviour = _rootGameObject.AddComponent<CoroutineRunnerBehaviour>();
+			_running = new List<IEnumerator>(Capacity);
+			_names = new List<string>(Capacity);
 		}
 
 		public void DeInit()
-		{
-			StopAllCoroutines();
-			if (_rootGameObject != null)
-			{
-				UnityEngine.Object.Destroy(_rootGameObject);
-				_rootGameObject = null;
-				_runnerBehaviour = null;
-			}
-		}
-
-		public Coroutine StartCoroutine(IEnumerator routine)
-		{
-			return _runnerBehaviour.StartCoroutine(routine);
-		}
-
-		public Coroutine StartTrackedCoroutine(IEnumerator routine, string routineName)
-		{
-			_running.Add(routine);
-			_names.Add(routineName);
-			return _runnerBehaviour.StartCoroutine(Runner(routine, () =>
-			{
-				int idx = _running.IndexOf(routine);
-				if (idx >= 0)
-				{
-					_running.RemoveAt(idx);
-					_names.RemoveAt(idx);
-				}
-			}));
-		}
-
-		public void LogRunningRoutines()
-		{
-		}
-
-		public bool TrackedRoutinesStillRunning()
-		{
-			return _running != null && _running.Count > 0;
-		}
-
-		public void StopTrackedCoroutines()
-		{
-			if (_running != null)
-			{
-				for (int i = 0; i < _running.Count; i++)
-				{
-					if (_runnerBehaviour != null && _running[i] != null)
-					{
-						_runnerBehaviour.StopCoroutine(_running[i]);
-					}
-				}
-				_running.Clear();
-				_names.Clear();
-			}
-		}
-
-		public void StopAllCoroutines()
 		{
 			if (_runnerBehaviour != null)
 			{
 				_runnerBehaviour.StopAllCoroutines();
 			}
-			_running?.Clear();
-			_names?.Clear();
+
+			if (_rootGameObject != null)
+			{
+				UnityEngine.Object.Destroy(_rootGameObject);
+			}
+
+			_rootGameObject = null;
+			_runnerBehaviour = null;
+
+			if (_running != null)
+			{
+				_running.Clear();
+				_running = null;
+			}
+
+			if (_names != null)
+			{
+				_names.Clear();
+				_names = null;
+			}
+		}
+
+		public Coroutine StartCoroutine(IEnumerator routine, Action finishedCallback = null)
+		{
+			if (_runnerBehaviour == null || routine == null)
+			{
+				return null;
+			}
+
+			_running.Add(routine);
+			_names.Add(routine.ToString());
+			return _runnerBehaviour.StartCoroutine(Runner(routine, () =>
+			{
+				if (_running != null && _running.Contains(routine))
+				{
+					int index = _running.IndexOf(routine);
+					_running.RemoveAt(index);
+					_names.RemoveAt(index);
+				}
+
+				finishedCallback?.Invoke();
+			}));
 		}
 
 		public void StopCoroutine(Coroutine routine)
 		{
-			if (_runnerBehaviour != null && routine != null)
+			if (_runnerBehaviour != null)
 			{
 				_runnerBehaviour.StopCoroutine(routine);
 			}
 		}
 
-		private IEnumerator Runner(IEnumerator routine, Action callback)
+		public void LogRunningRoutines()
 		{
-			yield return routine;
-			callback?.Invoke();
+			if (_running == null || _running.Count <= 0 || _names == null)
+			{
+				return;
+			}
+
+			foreach (string routineName in _names)
+			{
+				if (!string.IsNullOrEmpty(routineName))
+				{
+					// Debug logging stripped in release builds
+				}
+			}
+		}
+
+		private IEnumerator Runner(IEnumerator coroutine, Action finishedCallback)
+		{
+			yield return coroutine;
+			finishedCallback?.Invoke();
 		}
 	}
 }

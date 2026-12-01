@@ -273,7 +273,7 @@ namespace Core.Services
 		public static ErrorCode ServicesCreatePrivateMatch(IntPtr buffer) { return default; }
 		public static byte ServicesAreRemoteSavesReachable() { return default; }
 		public static byte ServicesAreRemoteSavesBackgroundSyncing() { return default; }
-		public static void ServicesClearLocalSaveStorage() { return default; }
+		public static void ServicesClearLocalSaveStorage() { }
 		public static IntPtr ServicesGetSaveAccountId() { return default; }
 		public static SaveAccountStatus ServicesGetSaveAccountStatus() { return default; }
 		public static SaveEnvironment ServicesGetSaveEnvironment() { return default; }
@@ -289,7 +289,7 @@ namespace Core.Services
 		public static IntPtr ServicesGetLocale() { return default; }
 		public static IntPtr ServicesGetLanguage() { return default; }
 		public static byte ServicesGetConnectionUseAlternativePorts() { return default; }
-		public static void ServicesSetConnectionUseAlternativePorts(byte enabled) { return default; }
+		public static void ServicesSetConnectionUseAlternativePorts(byte enabled) { }
 		public static DisconnectCause ServicesGetPreviousDisconnectCause() { return default; }
 		public static IntPtr ServicesGetConnectionRegion() { return default; }
 		public static IntPtr ServicesGetConnectionProtocol() { return default; }
@@ -307,7 +307,7 @@ namespace Core.Services
 		public static byte ServicesIsConnecting() { return default; }
 		public static byte ServicesIsGenuine() { return default; }
 		public static byte ServicesHasFeature(OptionalFeature feature) { return default; }
-		public static void ServicesRequestReview() { return default; }
+		public static void ServicesRequestReview() { }
 		public static int ServicesGetSessionTime() { return default; }
 		public static int ServicesGetSessionLocalTime() { return default; }
 		public static int ServicesGetSessionTimeOffset() { return default; }
@@ -316,10 +316,10 @@ namespace Core.Services
 		public static ErrorCode ServicesRequestOtherPlayersSessionData() { return default; }
 		public static byte ServicesIsInSession() { return default; }
 		public static byte ServicesIsSessionHost() { return default; }
-		public static void ServicesInitialise(ref Internal.NativeConfig config) { return default; }
-		public static void ServicesUpdate() { return default; }
-		public static void ServicesFinalise() { return default; }
-		public static void ServicesSetLogLevel(int logLevel) { return default; }
+		public static void ServicesInitialise(ref Internal.NativeConfig config) { }
+		public static void ServicesUpdate() { }
+		public static void ServicesFinalise() { }
+		public static void ServicesSetLogLevel(int logLevel) { }
 		public static ErrorCode ServicesShowGameCenterAccessPoint(GameCenterAccessPointLocation location, bool localeIndependant, bool showHighlights) { return default; }
 		public static ErrorCode ServicesHideGameCenterAccessPoint() { return default; }
 		public static ErrorCode ServicesSetGameCenterAccessPointFocused(bool focused) { return default; }

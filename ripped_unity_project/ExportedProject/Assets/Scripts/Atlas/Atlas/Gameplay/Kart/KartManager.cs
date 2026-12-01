@@ -20,6 +20,34 @@ using UnityEngine;
 
 namespace Atlas.Gameplay.Kart
 {
+	public struct KartDistancesJob : IJobParallelFor
+	{
+		[ReadOnly] public NativeArray<float4> KartPositions;
+		[NativeDisableParallelForRestriction] public NativeArray<float> KartDistances;
+
+		public void Execute(int index)
+		{
+			int count = KartPositions.Length;
+			float4 pos = KartPositions[index];
+			for (int j = 0; j < count; j++)
+			{
+				KartDistances[index * count + j] = math.distance(pos, KartPositions[j]);
+			}
+		}
+	}
+
+	public struct KartToCameraDistanceJob : IJobParallelFor
+	{
+		[ReadOnly] public NativeArray<float4> KartPositions;
+		public float4 CameraPosition;
+		public NativeArray<float> KartToCameraDistances;
+
+		public void Execute(int index)
+		{
+			KartToCameraDistances[index] = math.distance(KartPositions[index], CameraPosition);
+		}
+	}
+
 	public class KartManager
 	{
 		private struct SideOnKartData
@@ -61,6 +89,7 @@ namespace Atlas.Gameplay.Kart
 		private int _kartsFixedUpdatePrepared;
 
 		public List<KartComposite> LoadedKarts => _loadedKarts;
+		public List<KartComposite> Karts => _loadedKarts;
 		public KartComposite LocalPlayerKartComposite => _localPlayerKartComposite;
 		public ref KartPhysicsFixedUpdateAllJob FixedUpdateAllJob => ref _kartsFixedUpdateJob;
 
@@ -90,7 +119,15 @@ namespace Atlas.Gameplay.Kart
 		public void JobRegistered(int kartIndex, bool run)
 		{
 			_kartsFixedUpdatePrepared++;
-			_kartsFixedUpdateJob.Run[kartIndex] = run;
+			int bit = 1 << (kartIndex & 31);
+			if (run)
+			{
+				_kartsFixedUpdateJob.RunJobBit |= bit;
+			}
+			else
+			{
+				_kartsFixedUpdateJob.RunJobBit &= ~bit;
+			}
 			if (_kartsFixedUpdatePrepared >= _loadedKarts.Count)
 			{
 				FixedUpdateKartJobRun();
@@ -100,7 +137,8 @@ namespace Atlas.Gameplay.Kart
 
 		public void FixedUpdateKartJobRun()
 		{
-			_kartsFixedUpdateJob.Schedule(_loadedKarts.Count, 1).Complete();
+			_kartsFixedUpdateJob.NumKarts = _loadedKarts != null ? _loadedKarts.Count : 0;
+			_kartsFixedUpdateJob.Schedule().Complete();
 		}
 
 		public void DeInit()

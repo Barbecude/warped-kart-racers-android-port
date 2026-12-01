@@ -13,7 +13,7 @@ namespace Core.Application
 		public void Set()
 		{
 			DeltaTime = Time.deltaTime;
-			UnscaledTime = Time.unscaledTime;
+			UnscaledTime = Time.unscaledDeltaTime;
 			FrameCount = Time.frameCount;
 			FixedDeltaTime = Time.fixedDeltaTime;
 			LocalTime = Time.time;

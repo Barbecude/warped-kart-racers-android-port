@@ -11,6 +11,11 @@ namespace Atlas.Gameplay.Kart
 		public float tireGripModifier;
 		public float turnSpeedCompensationModifier;
 
+		public float RotSpeedFromKartSpeedMod => rotSpeedFromKartSpeedModifier;
+		public float RotSpeedFromSteerAngleMod => rotSpeedFromSteerAngleModifier;
+		public float TireGripMod => tireGripModifier;
+		public float TurnSpeedCompensationMod => turnSpeedCompensationModifier;
+
 		public static KartHandlingTurningModifiers CreateDefault()
 		{
 			KartHandlingTurningModifiers result = default;
@@ -51,6 +56,21 @@ namespace Atlas.Gameplay.Kart
 		public float tireGripDriftMaxModifier = 1f;
 		[Header("Hop")]
 		public float HopForceModifier = 1f;
+
+		public float SpeedMod => speedModifier;
+		public float ReverseSpeedMod => reverseSpeedModifier;
+		public float BrakingMod => brakingModifier;
+		public float DriftSpeedMinMod => driftSpeedMinModifier;
+		public float SurfaceDecelerationFactor => surfaceDecelerationFactor;
+		public float RotSpeedFromKartSpeedMod => turningModifiers.rotSpeedFromKartSpeedModifier;
+		public float RotSpeedFromSteerAngleMod => turningModifiers.rotSpeedFromSteerAngleModifier;
+		public float TireGripMod => turningModifiers.tireGripModifier;
+		public float TurnSpeedCompensationMod => turningModifiers.turnSpeedCompensationModifier;
+		public float TurnSpeedDriftCompensationMod => turnSpeedDriftCompensationModifier;
+		public float RotSpeedDriftRatioMod => rotSpeedDriftRatioModifier;
+		public float TireGripDriftMinMod => tireGripDriftMinModifier;
+		public float TireGripDriftMaxMod => tireGripDriftMaxModifier;
+		public float HopForceMod => HopForceModifier;
 
 		public KartHandlingSurfaceModifiers()
 		{

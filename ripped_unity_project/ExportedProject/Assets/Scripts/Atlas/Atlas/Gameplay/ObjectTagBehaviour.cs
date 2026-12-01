@@ -29,6 +29,7 @@ namespace Atlas.Gameplay
 		public FloorSurfaceType FloorSurfaceType => _floorSurfaceType;
 		public AestheticSurfaceType AestheticSurfaceType => _aestheticSurfaceType;
 		public bool CanHopOver => _canHopOver;
+		public bool IsJumpable => _canHopOver;
 		public bool IsGlideTrigger => _isGlideTrigger;
 		public bool IsBoostTrigger => _isBoostTrigger;
 		public bool IsHopBoostTrigger => _isHopBoostTrigger;

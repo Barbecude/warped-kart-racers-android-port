@@ -1,63 +1,477 @@
-using UnityEngine;
+using System;
+using System.Collections.Generic;
+using System.Text;
+using Unity.Collections.LowLevel.Unsafe;
 
-public class FixedArray : MonoBehaviour
+namespace Core.Containers
 {
-	/*
-	Dummy class. This could have happened for several reasons:
+	public class FixedArrayConstants
+	{
+		public const string GetterMethodName = "Get";
+		public const string SetterMethodName = "Set";
+		public const string LengthPropertyName = "Length";
+	}
 
-	1. No dll files were provided to AssetRipper.
+	public interface IFixedArray<T>
+	{
+		int Length { get; }
+		T Get(int idx);
+		void Set(int idx, ref T value);
+	}
 
-		Unity asset bundles and serialized files do not contain script information to decompile.
-			* For Mono games, that information is contained in .NET dll files.
-			* For Il2Cpp games, that information is contained in compiled C++ assemblies and the global metadata.
-			
-		AssetRipper usually expects games to conform to a normal file structure for Unity games of that platform.
-		A unexpected file structure could cause AssetRipper to not find the required files.
+	public static class FixedArrayExtensionMethods
+	{
+		public static bool Contains<TArray, TElem>(this TArray fixedArray, TElem elem) where TArray : IFixedArray<TElem>
+		{
+			EqualityComparer<TElem> comparer = EqualityComparer<TElem>.Default;
+			int len = fixedArray.Length;
+			for (int i = 0; i < len; i++)
+			{
+				if (comparer.Equals(fixedArray.Get(i), elem))
+				{
+					return true;
+				}
+			}
+			return false;
+		}
 
-	2. Incorrect dll files were provided to AssetRipper.
+		public static void SetAll<TArray, TElem>(this ref TArray fixedArray, TElem elem) where TArray : struct, IFixedArray<TElem>
+		{
+			int len = fixedArray.Length;
+			for (int i = 0; i < len; i++)
+			{
+				fixedArray.Set(i, ref elem);
+			}
+		}
+	}
 
-		Any of the following could cause this:
-			* Il2CppInterop assemblies
-			* Deobfuscated assemblies
-			* Older assemblies (compared to when the bundle was built)
-			* Newer assemblies (compared to when the bundle was built)
+	[Serializable]
+	public struct FixedArray2<T> : IFixedArray<T> where T : struct
+	{
+		public T _value0;
+		public T _value1;
+		public const int kLength = 2;
 
-		Note: Although assembly publicizing is bad, it alone cannot cause empty scripts. See: https://github.com/AssetRipper/AssetRipper/issues/653
+		public int Length => kLength;
 
-	3. Assembly Reconstruction has not been implemented.
+		public unsafe ref T this[int index]
+		{
+			get
+			{
+				if ((uint)index >= kLength)
+				{
+					throw new IndexOutOfRangeException();
+				}
+				return ref UnsafeUtility.ArrayElementAsRef<T>(UnsafeUtility.AddressOf(ref _value0), index);
+			}
+		}
 
-		Asset bundles contain a small amount of information about the script content.
-		This information can be used to recover the serializable fields of a script.
+		public FixedArray2(T val)
+		{
+			_value0 = val;
+			_value1 = val;
+		}
 
-		See: https://github.com/AssetRipper/AssetRipper/issues/655
+		public static explicit operator FixedArray2<T>(T[] array)
+		{
+			FixedArray2<T> result = default;
+			if (array != null)
+			{
+				int count = Math.Min(array.Length, kLength);
+				for (int i = 0; i < count; i++)
+				{
+					result[i] = array[i];
+				}
+			}
+			return result;
+		}
 
-	4. This script is unnecessary.
+		public T Get(int idx) => this[idx];
 
-		If this script has no asset or script references, it can be deleted.
-		Be sure to resolve any compile errors before deleting because they can hide references.
+		public void Set(int idx, ref T value)
+		{
+			this[idx] = value;
+		}
 
-	5. Script Content Level 0
+		public override string ToString()
+		{
+			return string.Concat("[", _value0.ToString(), ", ", _value1.ToString(), "]");
+		}
+	}
 
-		AssetRipper was set to not load any script information.
+	[Serializable]
+	public struct FixedArray4<T> : IFixedArray<T> where T : struct
+	{
+		private FixedArray2<T> _value0;
+		private FixedArray2<T> _value1;
+		public const int kLength = 4;
 
-	6. Cpp2IL failed to decompile Il2Cpp data
+		public int Length => kLength;
 
-		If this happened, there will be errors in the AssetRipper.log indicating that it happened.
-		This is an upstream problem, and the AssetRipper developer has very little control over it.
-		Please post a GitHub issue at: https://github.com/SamboyCoding/Cpp2IL/issues
+		public unsafe ref T this[int index]
+		{
+			get
+			{
+				if ((uint)index >= kLength)
+				{
+					throw new IndexOutOfRangeException();
+				}
+				return ref UnsafeUtility.ArrayElementAsRef<T>(UnsafeUtility.AddressOf(ref _value0), index);
+			}
+		}
 
-	7. An incorrect path was provided to AssetRipper.
+		public FixedArray4(T val)
+		{
+			_value0 = new FixedArray2<T>(val);
+			_value1 = new FixedArray2<T>(val);
+		}
 
-		This is characterized by "Mixed game structure has been found at" in the AssetRipper.log file.
-		AssetRipper expects games to conform to a normal file structure for Unity games of that platform.
-		An unexpected file structure could cause AssetRipper to not find the required files for script decompilation.
-		Generally, AssetRipper expects users to provide the root folder of the game. For example:
-			* Windows: the folder containing the game's .exe file
-			* Mac: the .app file/folder
-			* Linux: the folder containing the game's executable file
-			* Android: the apk file
-			* iOS: the ipa file
-			* Switch: the folder containing exefs and romfs
+		public static explicit operator FixedArray4<T>(T[] array)
+		{
+			FixedArray4<T> result = default;
+			if (array != null)
+			{
+				int count = Math.Min(array.Length, kLength);
+				for (int i = 0; i < count; i++)
+				{
+					result[i] = array[i];
+				}
+			}
+			return result;
+		}
 
-	*/
+		public T Get(int idx) => this[idx];
+
+		public void Set(int idx, ref T value)
+		{
+			this[idx] = value;
+		}
+
+		public override string ToString()
+		{
+			StringBuilder sb = new StringBuilder();
+			sb.Append('[');
+			for (int i = 0; i < kLength; i++)
+			{
+				if (i > 0) sb.Append(", ");
+				sb.Append(this[i]);
+			}
+			sb.Append(']');
+			return sb.ToString();
+		}
+	}
+
+	[Serializable]
+	public struct FixedArray8<T> : IFixedArray<T> where T : struct
+	{
+		private FixedArray4<T> _value0;
+		private FixedArray4<T> _value1;
+		public const int kLength = 8;
+
+		public int Length => kLength;
+
+		public unsafe ref T this[int index]
+		{
+			get
+			{
+				if ((uint)index >= kLength)
+				{
+					throw new IndexOutOfRangeException();
+				}
+				return ref UnsafeUtility.ArrayElementAsRef<T>(UnsafeUtility.AddressOf(ref _value0), index);
+			}
+		}
+
+		public FixedArray8(T val)
+		{
+			_value0 = new FixedArray4<T>(val);
+			_value1 = new FixedArray4<T>(val);
+		}
+
+		public static explicit operator FixedArray8<T>(T[] array)
+		{
+			FixedArray8<T> result = default;
+			if (array != null)
+			{
+				int count = Math.Min(array.Length, kLength);
+				for (int i = 0; i < count; i++)
+				{
+					result[i] = array[i];
+				}
+			}
+			return result;
+		}
+
+		public T Get(int idx) => this[idx];
+
+		public void Set(int idx, ref T value)
+		{
+			this[idx] = value;
+		}
+
+		public override string ToString()
+		{
+			StringBuilder sb = new StringBuilder();
+			sb.Append('[');
+			for (int i = 0; i < kLength; i++)
+			{
+				if (i > 0) sb.Append(", ");
+				sb.Append(this[i]);
+			}
+			sb.Append(']');
+			return sb.ToString();
+		}
+	}
+
+	[Serializable]
+	public struct FixedArray16<T> : IFixedArray<T> where T : struct
+	{
+		private FixedArray4<T> _value0;
+		private FixedArray4<T> _value1;
+		private FixedArray4<T> _value2;
+		private FixedArray4<T> _value3;
+		public const int kLength = 16;
+
+		public int Length => kLength;
+
+		public unsafe ref T this[int index]
+		{
+			get
+			{
+				if ((uint)index >= kLength)
+				{
+					throw new IndexOutOfRangeException();
+				}
+				return ref UnsafeUtility.ArrayElementAsRef<T>(UnsafeUtility.AddressOf(ref _value0), index);
+			}
+		}
+
+		public FixedArray16(T val)
+		{
+			_value0 = new FixedArray4<T>(val);
+			_value1 = new FixedArray4<T>(val);
+			_value2 = new FixedArray4<T>(val);
+			_value3 = new FixedArray4<T>(val);
+		}
+
+		public static explicit operator FixedArray16<T>(T[] array)
+		{
+			FixedArray16<T> result = default;
+			if (array != null)
+			{
+				int count = Math.Min(array.Length, kLength);
+				for (int i = 0; i < count; i++)
+				{
+					result[i] = array[i];
+				}
+			}
+			return result;
+		}
+
+		public T Get(int idx) => this[idx];
+
+		public void Set(int idx, ref T value)
+		{
+			this[idx] = value;
+		}
+
+		public override string ToString()
+		{
+			StringBuilder sb = new StringBuilder();
+			sb.Append('[');
+			for (int i = 0; i < kLength; i++)
+			{
+				if (i > 0) sb.Append(", ");
+				sb.Append(this[i]);
+			}
+			sb.Append(']');
+			return sb.ToString();
+		}
+	}
+
+	[Serializable]
+	public struct FixedArray32<T> : IFixedArray<T> where T : struct
+	{
+		private FixedArray16<T> _value0;
+		private FixedArray16<T> _value1;
+		public const int kLength = 32;
+
+		public int Length => kLength;
+
+		public unsafe ref T this[int index]
+		{
+			get
+			{
+				if ((uint)index >= kLength)
+				{
+					throw new IndexOutOfRangeException();
+				}
+				return ref UnsafeUtility.ArrayElementAsRef<T>(UnsafeUtility.AddressOf(ref _value0), index);
+			}
+		}
+
+		public FixedArray32(T val)
+		{
+			_value0 = new FixedArray16<T>(val);
+			_value1 = new FixedArray16<T>(val);
+		}
+
+		public static explicit operator FixedArray32<T>(T[] array)
+		{
+			FixedArray32<T> result = default;
+			if (array != null)
+			{
+				int count = Math.Min(array.Length, kLength);
+				for (int i = 0; i < count; i++)
+				{
+					result[i] = array[i];
+				}
+			}
+			return result;
+		}
+
+		public T Get(int idx) => this[idx];
+
+		public void Set(int idx, ref T value)
+		{
+			this[idx] = value;
+		}
+
+		public override string ToString()
+		{
+			StringBuilder sb = new StringBuilder();
+			sb.Append('[');
+			for (int i = 0; i < kLength; i++)
+			{
+				if (i > 0) sb.Append(", ");
+				sb.Append(this[i]);
+			}
+			sb.Append(']');
+			return sb.ToString();
+		}
+	}
+
+	[Serializable]
+	public struct FixedArray64<T> : IFixedArray<T> where T : struct
+	{
+		private FixedArray32<T> _value0;
+		private FixedArray32<T> _value1;
+		public const int kLength = 64;
+
+		public int Length => kLength;
+
+		public unsafe ref T this[int index]
+		{
+			get
+			{
+				if ((uint)index >= kLength)
+				{
+					throw new IndexOutOfRangeException();
+				}
+				return ref UnsafeUtility.ArrayElementAsRef<T>(UnsafeUtility.AddressOf(ref _value0), index);
+			}
+		}
+
+		public FixedArray64(T val)
+		{
+			_value0 = new FixedArray32<T>(val);
+			_value1 = new FixedArray32<T>(val);
+		}
+
+		public static explicit operator FixedArray64<T>(T[] array)
+		{
+			FixedArray64<T> result = default;
+			if (array != null)
+			{
+				int count = Math.Min(array.Length, kLength);
+				for (int i = 0; i < count; i++)
+				{
+					result[i] = array[i];
+				}
+			}
+			return result;
+		}
+
+		public T Get(int idx) => this[idx];
+
+		public void Set(int idx, ref T value)
+		{
+			this[idx] = value;
+		}
+
+		public override string ToString()
+		{
+			StringBuilder sb = new StringBuilder();
+			sb.Append('[');
+			for (int i = 0; i < kLength; i++)
+			{
+				if (i > 0) sb.Append(", ");
+				sb.Append(this[i]);
+			}
+			sb.Append(']');
+			return sb.ToString();
+		}
+	}
+
+	[Serializable]
+	public struct FixedArray128<T> : IFixedArray<T> where T : struct
+	{
+		private FixedArray64<T> _value0;
+		private FixedArray64<T> _value1;
+		public const int kLength = 128;
+
+		public int Length => kLength;
+
+		public unsafe ref T this[int index]
+		{
+			get
+			{
+				if ((uint)index >= kLength)
+				{
+					throw new IndexOutOfRangeException();
+				}
+				return ref UnsafeUtility.ArrayElementAsRef<T>(UnsafeUtility.AddressOf(ref _value0), index);
+			}
+		}
+
+		public FixedArray128(T val)
+		{
+			_value0 = new FixedArray64<T>(val);
+			_value1 = new FixedArray64<T>(val);
+		}
+
+		public static explicit operator FixedArray128<T>(T[] array)
+		{
+			FixedArray128<T> result = default;
+			if (array != null)
+			{
+				int count = Math.Min(array.Length, kLength);
+				for (int i = 0; i < count; i++)
+				{
+					result[i] = array[i];
+				}
+			}
+			return result;
+		}
+
+		public T Get(int idx) => this[idx];
+
+		public void Set(int idx, ref T value)
+		{
+			this[idx] = value;
+		}
+
+		public override string ToString()
+		{
+			StringBuilder sb = new StringBuilder();
+			sb.Append('[');
+			for (int i = 0; i < kLength; i++)
+			{
+				if (i > 0) sb.Append(", ");
+				sb.Append(this[i]);
+			}
+			sb.Append(']');
+			return sb.ToString();
+		}
+	}
 }

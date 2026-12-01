@@ -16,6 +16,7 @@ using Core.Networking;
 using Core.Services;
 using Unity.Mathematics;
 using Unity.Profiling;
+using ProfilerMarker = Unity.Profiling.ProfilerMarker;
 using UnityEngine;
 
 namespace Atlas.Gameplay.Kart
@@ -81,6 +82,9 @@ namespace Atlas.Gameplay.Kart
 		public KartVisualComposite KartVisualComposite => _kartVisualComposite;
 		public KartVisualAnimation KartVisualAnimation => _kartVisualAnimation;
 		public KartUsableManager KartUsableManager => _kartUsableManager;
+		public KartUsableManager UsableManager => _kartUsableManager;
+		public GameContextPlayer Player => _gameContextPlayer;
+		public float BlendShapeDistanceScale => _kartToCameraDistance;
 		public Replicator Replicator => _replicator;
 		public NetworkPlayer NetworkPlayer => _networkPlayer;
 		public NetworkVisualState NetworkVisualState => GetNetworkVisuals();
@@ -154,9 +158,9 @@ namespace Atlas.Gameplay.Kart
 		public void PostInit(int kartManagerIndex, PostProcessingEffectBehaviour postProcessingEffectBehaviour)
 		{
 			_kartManagerIndex = kartManagerIndex;
-			_kartPhysics?.PostInit(kartManagerIndex);
+			_kartPhysics?.PostInit();
 			_kartVisualComposite?.PostInit(this, postProcessingEffectBehaviour);
-			_kartVisualAnimation?.PostInit();
+			_kartVisualAnimation?.PostInit(postProcessingEffectBehaviour);
 			_KartAI?.PostInit();
 			if (_kartPhysics != null && _kartPhysics.HandlingModifiersManager != null)
 			{
@@ -515,7 +519,7 @@ namespace Atlas.Gameplay.Kart
 			if (_gameContext.ArcadeEvent != null)
 			{
 				int timeMs = _gameContext.ArcadeEvent.TimeMsInProgress();
-				MedalType medal = _gameContext.ArcadeEvent.MetagameData.GetMedal(timeMs);
+				ArcadeEventDefinition.Medal medal = _gameContext.ArcadeEvent.MetagameData.GetMedal(timeMs);
 				finishPos = ArcadeEvent.GetFakeFinishPositionForMedal(medal);
 			}
 			else
@@ -548,7 +552,12 @@ namespace Atlas.Gameplay.Kart
 		{
 			if (_replicator != null)
 			{
-				_replicator.NetworkVisualState = visuals;
+				ulong packed = (ulong)visuals.Flags
+					| ((ulong)visuals.HopCounter << _networkHopBitOffset)
+					| ((ulong)visuals.HopBoostCounter << _networkHopBoostBitOffset)
+					| ((ulong)visuals.RespawnCounter << _networkRespawnBitOffset)
+					| ((ulong)(byte)visuals.SteeringWheel << _networkSteeringWheelBitOffset);
+				_replicator.SyncCookie = packed;
 			}
 		}
 
@@ -576,7 +585,12 @@ namespace Atlas.Gameplay.Kart
 			NetworkVisualState state = default;
 			if (_replicator != null)
 			{
-				state = _replicator.NetworkVisualState;
+				ulong raw = _replicator.LatestCookie;
+				state.Flags = (ushort)(raw & 0xFFFF);
+				state.HopCounter = (byte)((raw >> _networkHopBitOffset) & 0xFF);
+				state.HopBoostCounter = (byte)((raw >> _networkHopBoostBitOffset) & 0xFF);
+				state.RespawnCounter = (byte)((raw >> _networkRespawnBitOffset) & 0xFF);
+				state.SteeringWheel = unchecked((sbyte)((raw >> _networkSteeringWheelBitOffset) & 0xFF));
 			}
 			return state;
 		}
@@ -587,7 +601,7 @@ namespace Atlas.Gameplay.Kart
 			{
 				if (_gameContext.TransitionManager != null && _gameContext.TransitionManager.IsTransitionHidden)
 				{
-					_gameContext.TransitionManager.StartTransitionSequence(TransitionType.Respawn);
+					_gameContext.TransitionManager.StartTransitionSequence(1, null, null, false);
 				}
 			}
 
@@ -599,7 +613,7 @@ namespace Atlas.Gameplay.Kart
 		{
 			if (_gameContext.TransitionManager != null)
 			{
-				_gameContext.TransitionManager.EndTransitionSequence(TransitionType.Respawn);
+				_gameContext.TransitionManager.EndTransitionSequence(1, null, false);
 			}
 			_kartPhysics.HandlingModifiersManager.OnTransitionEnd -= EndTransition;
 		}

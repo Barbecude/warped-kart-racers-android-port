@@ -11,7 +11,11 @@ namespace Atlas.Gameplay.Usables
 		[SerializeField] private Replicator _replicator;
 		[SerializeField] private UnityEvent _eventOnDrawGizmos = new UnityEvent();
 		[SerializeField] private Usable _usable;
+		public int GroupId;
+		public int SequenceId;
 		private LightWorld _lightWorld;
+
+		public int UsableGroupId => GroupId;
 
 		public Transform VisualRoot => _visualRoot;
 		public UnityEvent EventOnDrawGizmos => _eventOnDrawGizmos;

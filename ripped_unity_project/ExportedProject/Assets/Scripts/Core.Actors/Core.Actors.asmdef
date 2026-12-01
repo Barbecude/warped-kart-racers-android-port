@@ -1,7 +1,8 @@
 {
   "name": "Core.Actors",
   "references": [
-    "Core.Application"
+    "Core.Application",
+    "Core.Containers"
   ],
   "allowUnsafeCode": true
 }

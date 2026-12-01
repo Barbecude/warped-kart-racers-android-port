@@ -1,7 +1,16 @@
+using Core.Actors;
+
 namespace Atlas
 {
-	public static class AtlasActorGroupCreator
+	internal static class AtlasActorGroupCreator
 	{
-		public static object CreateGroups() { return null; }
+		internal static void CreateGroups(ActorManager actorManager)
+		{
+		}
+
+		internal static object CreateGroups()
+		{
+			return null;
+		}
 	}
 }

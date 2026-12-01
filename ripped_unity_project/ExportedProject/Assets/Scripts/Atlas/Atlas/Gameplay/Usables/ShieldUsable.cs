@@ -27,9 +27,11 @@ namespace Atlas.Gameplay.Usables
 			}
 		}
 
-		public abstract void TriggerDestroy();
-		public abstract void ConsumeHit(bool synchronise);
-		public abstract KartTriggerEffectParameters GetKartTriggerEffectParameters();
+		public virtual void TriggerDestroy() { }
+		public virtual void ConsumeHit(bool synchronise) { }
+		public void Consume(bool synchronise) => ConsumeHit(synchronise);
+		public bool IsValid() => IsAlive;
+		public virtual KartTriggerEffectParameters GetKartTriggerEffectParameters() => default;
 		public virtual void TriggerScale(bool scaledown) { }
 
 		protected ShieldUsable()

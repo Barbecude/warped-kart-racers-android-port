@@ -89,9 +89,38 @@ namespace Atlas.Gameplay.Kart
 			_kartAudio = kartAudio;
 		}
 
+		public void PostInit()
+		{
+		}
+
 		public void PostInit(PostProcessingEffectBehaviour postProcessingEffectBehaviour)
 		{
 			_postProcessingEffectBehaviour = postProcessingEffectBehaviour;
+		}
+
+		public void TriggerHitOtherKartAnim(Transform hitTransform)
+		{
+			OnHitOtherKartWithUsable(hitTransform, null);
+		}
+
+		public void TriggerSpinOutAnim()
+		{
+			_kartAudio?.PlayVoiceLine("SpinOut");
+		}
+
+		public void TriggerOvertakingAnim(BaseVisualBehaviour.Side side)
+		{
+			PlayOvertaking();
+		}
+
+		public void TriggerOvertakenAnim(BaseVisualBehaviour.Side side)
+		{
+			PlayOvertaken();
+		}
+
+		public void TriggerSneerAnim(BaseVisualBehaviour.Side side)
+		{
+			PlaySideSneer(side);
 		}
 
 		public void DeInit()
@@ -147,7 +176,7 @@ namespace Atlas.Gameplay.Kart
 			if (netRespawnChanged)
 			{
 				Rigidbody rb = _kartComposite.KartRootBehaviour.Rigidbody;
-				_kartComposite.InvokeRespawn(rb.position, rb.rotation, -1f, RespawnReason.Network);
+				_kartComposite.InvokeRespawn(rb.position, rb.rotation, KartComposite.InvokeRespawnReason.Replicator, -1f);
 			}
 
 			DriftBoostType netDriftLevel;
@@ -174,15 +203,15 @@ namespace Atlas.Gameplay.Kart
 
 			bool isHitSpin = _kartPhysics.HandlingModifiersManager.IsHitSpin;
 			bool isInvuln = _kartPhysics.HandlingModifiersManager.IsInvuln || _networkHitInvuln;
-			SpinoutType spinoutType = _kartPhysics.HandlingModifiersManager.SpinoutType;
+			KartTriggerSpinoutType spinoutType = _kartPhysics.HandlingModifiersManager.SpinoutType;
 
 			KartPhysicsBodyState body = _kartPhysics.Body;
-			KartPhysicsEvents events = _kartPhysics.Events;
+			KartPhysicsEventsState events = _kartPhysics.Events;
 
 			bool isHit = netHitSpin || isHitSpin;
 			DriftBoostType boostType = body.BoostType != DriftBoostType.None ? body.BoostType : netDriftLevel;
 			bool triggerHit = isHit && !_wasHitLastFrame;
-			bool isFlipSpinout = spinoutType == SpinoutType.Flip;
+			bool isFlipSpinout = spinoutType == KartTriggerSpinoutType.Flip;
 			bool triggerHitFlip = netHitFlip || (isFlipSpinout && !netHitSpin);
 
 			bool isBoosting = netBoosting || _kartPhysics.IsBoosting() || _forceBoostersOn;
@@ -196,7 +225,7 @@ namespace Atlas.Gameplay.Kart
 			bool landed = _wasFlying && !isFlying;
 			if (landed)
 			{
-				float rawForce = body.LandingVelocity / -_kartVisualSettingsDefinition.MaxLandingVelocity;
+				float rawForce = body.LandingVelocity.y / -_kartVisualSettingsDefinition.MaxLandingVelocity;
 				float clamped = float.IsNaN(rawForce) || rawForce > 1f ? 1f : rawForce;
 				_landForce = float.IsNaN(clamped) || clamped < 0f ? 0f : clamped;
 			}
@@ -206,8 +235,8 @@ namespace Atlas.Gameplay.Kart
 			float steerClamped = Mathf.Clamp(steerInput, -maxSteer, maxSteer);
 			float steerIntensity = Mathf.Abs(steerClamped);
 
-			KartPhysicsWheelState rearLeftWheel = _kartPhysics.Wheels.WheelStates[(int)KartPhysicsSetup.EWheel.RearLeft];
-			KartPhysicsWheelState rearRightWheel = _kartPhysics.Wheels.WheelStates[(int)KartPhysicsSetup.EWheel.RearRight];
+			KartSuspensionState rearLeftWheel = _kartPhysics.Wheels[(int)KartPhysicsSetup.EWheel.RearLeft];
+			KartSuspensionState rearRightWheel = _kartPhysics.Wheels[(int)KartPhysicsSetup.EWheel.RearRight];
 			float speed = body.Speed;
 
 			if (_characterVisualBehaviour != null)
@@ -276,7 +305,7 @@ namespace Atlas.Gameplay.Kart
 					_kartVisualBehaviour.TriggerGetHit(triggerHitFlip);
 				}
 
-				DriftBoostType activeDriftLevel = noNetDriftLevel ? body.DriftBoostLevel : netDriftLevel;
+				DriftBoostType activeDriftLevel = noNetDriftLevel ? body.DriftBoostType : netDriftLevel;
 				bool driftLeft = netDriftLeft || _kartPhysics.IsDriftStartLeftSide();
 				DriftBoostType displayDrift = _driftEnabled ? activeDriftLevel : DriftBoostType.None;
 				if (displayDrift != _currentDriftState)
@@ -433,7 +462,7 @@ namespace Atlas.Gameplay.Kart
 				float rootDeltaY = targetRootY - _kartVisualRootLocalPos.y;
 				for (int i = 0; i < 4; i++)
 				{
-					float wheelHeight = _kartComposite.KartPhysics.Wheels.WheelStates[i].SuspensionHeight;
+					float wheelHeight = _kartComposite.KartPhysics.Wheels[i].SuspensionHeight;
 					float wheelYOffset = Mathf.Clamp(wheelHeight + 0.0f - rootDeltaY, 0f, _kartVisualSettingsDefinition.MaxWheelVerticalOffset);
 					_kartVisualBehaviour.SetWheelVerticalOffset((KartPhysicsSetup.EWheel)i, wheelYOffset);
 				}

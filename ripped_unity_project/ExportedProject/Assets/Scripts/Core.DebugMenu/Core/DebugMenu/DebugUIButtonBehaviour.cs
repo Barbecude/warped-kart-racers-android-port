@@ -1,8 +1,6 @@
-using UnityEngine.UI;
 using System;
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace Core.DebugMenu
 {
@@ -10,12 +8,37 @@ namespace Core.DebugMenu
 	{
 		[SerializeField] private Button _button;
 		[SerializeField] private Text _text;
-		private int _pushPanelId;
-		private int _showPanelId;
-		public Button Button { get => default; }
-		public string Text { set { } }
-		public bool Interactable { set { } }
-		public int ShowPanelId { get => default; set { } }
-		public int PushPanelId { get => default; set { } }
+		private int _pushPanelId = DebugMenu.InvalidId;
+		private int _showPanelId = DebugMenu.InvalidId;
+
+		public Button Button => _button;
+
+		public string Text
+		{
+			set
+			{
+				if (_text != null)
+				{
+					_text.text = value;
+				}
+			}
+		}
+
+		public bool Interactable
+		{
+			set => _button.interactable = value;
+		}
+
+		public int ShowPanelId
+		{
+			get => _showPanelId;
+			set => _showPanelId = value;
+		}
+
+		public int PushPanelId
+		{
+			get => _pushPanelId;
+			set => _pushPanelId = value;
+		}
 	}
 }

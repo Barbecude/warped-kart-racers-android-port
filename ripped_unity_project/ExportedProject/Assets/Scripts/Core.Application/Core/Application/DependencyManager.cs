@@ -5,44 +5,90 @@ namespace Core.Application
 {
 	public class DependencyManager
 	{
-		protected readonly Dictionary<Type, object> _dependencyContainer = new Dictionary<Type, object>();
+		private Dictionary<Type, object> _dependencyContainer;
 
-		public T CreateAndAddDependency<T>() where T : new()
+		public void Init(int initialCapacity = 4)
 		{
-			T dep = new T();
-			return AddDependency(dep);
+			_dependencyContainer = new Dictionary<Type, object>(initialCapacity);
 		}
 
-		public T AddDependency<T>(T dep)
+		public void DeInit()
 		{
-			_dependencyContainer[typeof(T)] = dep;
-			return dep;
-		}
-
-		public object AddDependency(object dep)
-		{
-			if (dep != null)
+			if (_dependencyContainer != null)
 			{
-				_dependencyContainer[dep.GetType()] = dep;
+				_dependencyContainer.Clear();
+				_dependencyContainer = null;
 			}
-			return dep;
 		}
 
-		public object GetDependency(Type type)
+		public void AddDependency<T>(T dep)
 		{
-			object value;
-			_dependencyContainer.TryGetValue(type, out value);
-			return value;
+			if (dep == null)
+			{
+				return;
+			}
+
+			if (_dependencyContainer == null)
+			{
+				Init();
+			}
+
+			_dependencyContainer[typeof(T)] = dep;
+		}
+
+		public void AddDependency(object dep)
+		{
+			if (dep == null)
+			{
+				return;
+			}
+
+			if (_dependencyContainer == null)
+			{
+				Init();
+			}
+
+			_dependencyContainer[dep.GetType()] = dep;
+		}
+
+		public void RemoveDependency<T>()
+		{
+			if (_dependencyContainer != null)
+			{
+				_dependencyContainer.Remove(typeof(T));
+			}
 		}
 
 		public T GetDependency<T>()
 		{
-			object value;
-			if (_dependencyContainer.TryGetValue(typeof(T), out value))
+			if (_dependencyContainer != null && _dependencyContainer.TryGetValue(typeof(T), out object value) && value is T typed)
 			{
-				return (T)value;
+				return typed;
 			}
-			return default(T);
+
+			return default;
+		}
+
+		public bool TryGetDependency<T>(out T dep)
+		{
+			if (_dependencyContainer != null && _dependencyContainer.TryGetValue(typeof(T), out object value) && value is T typed)
+			{
+				dep = typed;
+				return true;
+			}
+
+			dep = default;
+			return false;
+		}
+
+		public bool HasDependency<T>()
+		{
+			return _dependencyContainer != null && _dependencyContainer.ContainsKey(typeof(T));
+		}
+
+		public bool HasDependency(Type type)
+		{
+			return _dependencyContainer != null && _dependencyContainer.ContainsKey(type);
 		}
 	}
 }

@@ -9,6 +9,11 @@ namespace Atlas.Gameplay.Usables
 		Boost = 4,
 		GoldenTurd = 5,
 		SuperShield = 6,
-		Satellite = 7
+		Satellite = 7,
+		PlacementHoming = 2,
+		ProximityHoming = 1,
+		Ricochet = 0,
+		Shield = 3,
+		Turd = 5
 	}
 }

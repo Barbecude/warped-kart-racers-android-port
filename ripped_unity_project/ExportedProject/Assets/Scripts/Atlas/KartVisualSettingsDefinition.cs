@@ -20,6 +20,14 @@ public class KartVisualSettingsDefinition : Definition
 		[Range(0f, 1f)]
 		public float MinBlend;
 		public float BurnAmount;
+
+		public float BlendTime => FlashLengthInSecs;
+		public LightVolumeParams.CelShadingParams ShadingParams => new LightVolumeParams.CelShadingParams
+		{
+			HighTone = new Unity.Mathematics.float4(HighTone.r, HighTone.g, HighTone.b, HighTone.a),
+			MidTone = new Unity.Mathematics.float4(MidTone.r, MidTone.g, MidTone.b, MidTone.a),
+			LowTone = new Unity.Mathematics.float4(LowTone.r, LowTone.g, LowTone.b, LowTone.a)
+		};
 	}
 
 	[Serializable]
@@ -142,6 +150,18 @@ public class KartVisualSettingsDefinition : Definition
 	public float SuperShieldShadingRampUpTime => superShieldShadingRampUpTime;
 	public float NormalShieldShadingRampUpTime => _normalShieldShadingRampUpTime;
 	public KartSteeringVisualParams KartSteeringVisualParameters => _kartSteeringVisualParams;
+
+	public float MaxWheelVerticalOffset => _wheelVerticalMaxOffset;
+	public float ChassisSuspensionLerpRate => _kartVisualOffsetSpeedLerpRatio;
+	public float MaxChassisSuspensionHeight => _kartVisualMaxYOffset;
+	public float MaxLandingVelocity => _maxLandingForceVerticalVelocity;
+	public float SideSneerCooldown => _kartVisualAnimationSideSneerCooldown;
+	public float OvertakingCooldown => _kartVisualAnimationOvertakingCooldown;
+	public float OvertakenCooldown => _kartVisualAnimationOvertakenCooldown;
+	public float MaxSteeringWheelDisplay => _kartSteeringVisualParams.AnimationSteeringParamHardCap;
+	public KartShadingParams DefaultShadingParams => default;
+	public KartShadingParams InvulnShadingParams => _hitInvulnShading;
+	public KartShadingParams SpinOutShadingParams => _superShieldShading;
 
 	public Color GetWheelSmokeTrailColor(in AestheticSurfaceType surfaceType)
 	{

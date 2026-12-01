@@ -305,6 +305,30 @@ namespace Atlas.Gameplay.Kart
 		public float DriftInBoostAccumulationFactor => _driftInBoostAccumulationFactor;
 		public float DriftOutBoostAccumulationFactor => _driftOutBoostAccumulationFactor;
 
+		public AnimationCurve AccelCurve => _forwardAccelCurve;
+		public AnimationCurve SteerSpeedCurve => _rotSpeedFromKartSpeedCurve;
+		public AnimationCurve DriftBoostDecayCurve => null;
+		public DriftBoostLevel[] DriftBoostLevels => _driftBoostLevelsTable;
+		public float DriftMaxAngle => _driftSteerMaxDefault;
+		public float DriftNeutralAngle => _driftSteerNeutralDefault;
+		public float DriftMinAngle => _driftSteerMinDefault;
+		public float DriftMinSteer => _driftSteerMinDefault;
+		public float DriftMaxSteer => _driftSteerMaxDefault;
+		public float DriftNeutralSteer => _driftSteerNeutralDefault;
+		public float DriftMinSteerInput => _steerMinToDrift;
+		public float DriftMinSpeed => _driftSpeedMin;
+		public float FrontWallBounceFactor => _kartToStaticBounce;
+		public float FrontWallBounceSpinDuration => _lostControlTimerOnCrash;
+		public float FrontWallBounceSpinThreshold => _crashSpeedThreshold;
+		public float InitialSteerTime => _steeringlockReleaseTime;
+		public float InitialSteerValue => _initialSteeringlock;
+		public KartPhysicsInputConfig InputConfig => _kartPhysicsInputConfig;
+		public float LimitedSteerValue => _hitStateSteerCap;
+		public float MaxSpeed => _topSpeed;
+		public float PadBoostDuration => _boostDuration;
+		public float PadBoostRatio => _boost;
+		public float PadBoostSpeedOffset => _boostSpeedOffset;
+
 		public void Init()
 		{
 			CalculateCacheValues();

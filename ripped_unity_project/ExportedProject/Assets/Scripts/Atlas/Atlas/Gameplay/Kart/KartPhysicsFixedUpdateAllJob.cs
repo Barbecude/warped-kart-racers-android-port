@@ -86,6 +86,29 @@ namespace Atlas.Gameplay.Kart
 		public int NumKarts;
 		public int RunJobBit;
 
+		public void Init(int maxKarts)
+		{
+			NumWheelsPerKart = 4;
+			NumKarts = 0;
+			RunJobBit = 0;
+			FixedUpdateInArray = new NativeArray<KartPhysicsFixedUpdateJobBurstAllInput>(maxKarts, Allocator.Persistent);
+			KartPhysicsStateIn = new NativeArray<KartPhysicsState>(maxKarts, Allocator.Persistent);
+			Results = new NativeArray<KartPhysicsFixedUpdateJobBurstOutput>(maxKarts, Allocator.Persistent);
+			Wheels = new NativeArray<KartSuspensionState>(maxKarts * 4, Allocator.Persistent);
+			WheelConfigs = new NativeArray<KartSuspensionConfig>(maxKarts * 5, Allocator.Persistent);
+			SuspensionRaycastResults = new NativeArray<KartPhysicsRaycastResult>(maxKarts * 5, Allocator.Persistent);
+		}
+
+		public void Dispose()
+		{
+			if (FixedUpdateInArray.IsCreated) FixedUpdateInArray.Dispose();
+			if (KartPhysicsStateIn.IsCreated) KartPhysicsStateIn.Dispose();
+			if (Results.IsCreated) Results.Dispose();
+			if (Wheels.IsCreated) Wheels.Dispose();
+			if (WheelConfigs.IsCreated) WheelConfigs.Dispose();
+			if (SuspensionRaycastResults.IsCreated) SuspensionRaycastResults.Dispose();
+		}
+
 		public static float4 GetLinearVelocityAtPoint(in float4 com, in float4 angularVelocity, in float4x4 localToWorld, in float4 velocity, in float4 localPoint)
 		{
 			float4 worldPoint = math.mul(localToWorld, localPoint);

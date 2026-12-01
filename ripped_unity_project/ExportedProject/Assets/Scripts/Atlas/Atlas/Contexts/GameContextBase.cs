@@ -2,47 +2,87 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.Diagnostics;
+using System.Text;
+using Atlas.Analytics;
+using Atlas.Arcade;
 using Atlas.Audio;
 using Atlas.Contexts;
+using Atlas.Debugging;
 using Atlas.Definitions;
+using Atlas.FrontEnd;
 using Atlas.Gameplay;
+using Atlas.Gameplay.FTUE;
 using Atlas.Gameplay.Kart;
 using Atlas.Gameplay.Pickups;
 using Atlas.Gameplay.Player;
 using Atlas.Gameplay.Usables;
+using Atlas.Geometry;
+using Atlas.Helpers;
 using Atlas.Input;
 using Atlas.League;
 using Atlas.Lighting;
+using Atlas.Maps;
+using Atlas.Maths;
 using Atlas.Networking;
 using Atlas.Rendering;
 using Atlas.Save;
 using Atlas.Settings;
 using Atlas.Stats;
 using Atlas.UI;
+using Atlas.UI.League;
+using Atlas.UI.Screens;
+using Cinemachine;
+using Code.Atlas.Geometry;
 using Core.Actors;
+using Core.Analytics;
 using Core.Application;
 using Core.Assets;
 using Core.Audio;
 using Core.Cameras;
 using Core.Containers;
 using Core.Contexts;
+using Core.DebugMenu;
 using Core.Definitions;
+using Core.Environment;
 using Core.Input;
 using Core.Localisation;
 using Core.Networking;
 using Core.Scenes;
 using Core.Services;
 using Core.Settings;
+using Core.StateManagement;
+using Core.UI2;
+using DG.Tweening;
+using FMOD;
+using FMOD.Studio;
+using TMPro;
 using Unity.Collections;
 using Unity.Jobs;
 using Unity.Mathematics;
+using Unity.Profiling;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
+using UnityEngine.EventSystems;
 using UnityEngine.Events;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.Controls;
+using UnityEngine.InputSystem.OnScreen;
+using UnityEngine.Playables;
+using UnityEngine.Rendering;
+using UnityEngine.ResourceManagement.AsyncOperations;
+using UnityEngine.ResourceManagement.ResourceProviders;
+using UnityEngine.Timeline;
 using UnityEngine.UI;
+using Debug = UnityEngine.Debug;
 using Object = UnityEngine.Object;
 using Network = Atlas.Networking.Network;
 using NetworkPlayer = Core.Networking.NetworkPlayer;
+using ProfilerMarker = Unity.Profiling.ProfilerMarker;
+using NetworkEventStanding = Core.Networking.NetworkEventStanding;
+using EventInstance = FMOD.Studio.EventInstance;
+using Random = Unity.Mathematics.Random;
+using Usable = Atlas.Gameplay.Usables.Usable;
 
 namespace Atlas.Contexts
 {
@@ -107,6 +147,7 @@ namespace Atlas.Contexts
 		private GameContextDefinition _currentContextDefinition;
 		private MapBehaviour _mapBehaviour;
 		private ToonShaderBehaviour _toonShaderBehaviour;
+		private List<MapSceneBehaviour> _mapSceneBehaviours;
 		private PickupManager _pickupManager;
 		private InteractableManager _interactableManager;
 		private LightWorld _lightWorld;
@@ -132,8 +173,12 @@ namespace Atlas.Contexts
 		public KartFollowCamera KartFollowCamera { get => default; }
 		public MapSequenceController SequenceController { get => default; }
 		public GameContextPlayerManager GameContextPlayerManager { get => default; }
+		public GameContextPlayerManager PlayerManager => GameContextPlayerManager;
 		public GameInProgressScreen GameInProgressScreen { get => default; }
 		public GameContextInfoBase CurrentContextInfo { get => default; }
+		public GameContextInfoBase GameContextInfo => CurrentContextInfo;
+		public GameContextInfoBase GameContextInfoBase => CurrentContextInfo;
+		public MapBehaviour TrackSceneSetupBehaviour => MapBehaviour;
 		public GameContextDefinition CurrentGameContextDefinition { get => default; }
 		public PickupManager PickupManager { get => default; }
 		public ActorManager ActorManager { get => default; }
@@ -145,18 +190,18 @@ namespace Atlas.Contexts
 		public VfxHitVolumeManager VfxHitVolumeManager { get => default; }
 		public ArcadeEvent ArcadeEvent { get => default; }
 		public bool DisableEndConditions { get => default; set { } }
-		public int ScorePerHit { get => default; }
+		public virtual int ScorePerHit { get => default; }
 		public bool IsUserPauseAllowed { get => default; set { } }
-		public virtual string GetContextName() { return default; }
-		public virtual IEnumerator OnInit(IContextInfo contextInfo, DependencyManager dependencyManager) { return default; }
+		public override string GetContextName() { return default; }
+		public override IEnumerator OnInit(IContextInfo contextInfo, DependencyManager dependencyManager) { return default; }
 		public NetworkResultsUpdater GetResultUpdater() { return default; }
-		public virtual IEnumerator OnPostInit(IContextInfo contextInfo, DependencyManager dependencyManager) { return default; }
-		public virtual void OnUpdate(IUpdateParams updateParams) { }
-		public virtual void OnPreLateUpdate(IUpdateParams updateParams) { }
-		public virtual void OnLateUpdate(IUpdateParams updateParams) { }
-		public virtual void OnFixedUpdate(IUpdateParams updateParams) { }
-		public virtual IEnumerator OnDeInit() { return default; }
-		public virtual void DeInitEditor() { }
+		public override IEnumerator OnPostInit(IContextInfo contextInfo, DependencyManager dependencyManager) { return default; }
+		public override void OnUpdate(IUpdateParams updateParams) { }
+		public override void OnPreLateUpdate(IUpdateParams updateParams) { }
+		public override void OnLateUpdate(IUpdateParams updateParams) { }
+		public override void OnFixedUpdate(IUpdateParams updateParams) { }
+		public override IEnumerator OnDeInit() { return default; }
+		public override void DeInitEditor() { }
 		public void InitLightWorld() { }
 		public void DeInitLightWorld() { }
 		public void ExitContext() { }
@@ -177,6 +222,7 @@ namespace Atlas.Contexts
 		private void InitPostProcessing(GameObject prefab) { }
 		private void FindAndInitCoreBehaviours(MapDefinition mapDefinition) { }
 		private void DeInitBehaviours() { }
+		private IEnumerator InitFollowCam(List<KartComposite> loadedKarts) { return default; }
 		private void DeInitFollowCam() { }
 		private void InitStates(EventDefinition eventDefinition) { }
 		private void DeInitStates() { }
@@ -194,7 +240,30 @@ namespace Atlas.Contexts
 		private void DeInitArcade(out int position) { position = default; }
 		private void PostInitArcade() { }
 		private void OnUsableUsed(GameContextPlayer player, UsableDefinition usable, int usesRemaining) { }
+		public abstract float GetRankingForPlayer(GameContextPlayer player, out NetworkSessionTime timeStamp);
 		public virtual void SetupGameContextScreen(GameInProgressScreen screen, GameInProgressScreenBehaviour screenBehaviour) { }
 		public void PostSetupGameContextScreen(GameInProgressScreen screen, GameInProgressScreenBehaviour screenBehaviour) { }
+
+		public bool IsOutOfBounds(Vector3 pos)
+		{
+			return MapBehaviour != null && MapBehaviour.IsOutsideBounds(pos);
+		}
+
+		public void GetRespawnTransform(KartComposite kart, out Vector3 respawnPos, out Quaternion respawnRot)
+		{
+			Transform t = MapBehaviour != null ? MapBehaviour.GetSpawnLocation() : null;
+			respawnPos = t != null ? t.position : Vector3.zero;
+			respawnRot = t != null ? t.rotation : Quaternion.identity;
+		}
+
+		public bool IsActiveState<T>() where T : State
+		{
+			return false;
+		}
+
+		public T SpawnObject<T>(string poolName) where T : Component
+		{
+			return default;
+		}
 	}
 }

@@ -43,7 +43,11 @@ namespace Atlas.Gameplay.Kart
 		protected float _remoteKartMassScale = 0.5f;
 
 		public Vector3 Offset => _offset;
+		public Vector3 CenterOfMass => _offset;
 		public Vector3 AngularInertia => _angularInertia;
+		public Vector3 InertiaTensor => _angularInertia;
+		public Vector3 GlidingInertiaTensor => _angularInertia;
+		public float WheelRadius => AtlasKartPhysicsConsts.WheelRadius;
 		public float Width => _width;
 		public float Length => _length;
 		public float Height => _height;

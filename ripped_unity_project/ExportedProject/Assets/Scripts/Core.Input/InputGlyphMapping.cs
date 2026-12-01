@@ -1,8 +1,5 @@
 using Core.Assets;
 using System;
-using System.Collections.Generic;
-using Unity.Collections;
-using Unity.Jobs;
 using UnityEngine;
 
 namespace Core.Input
@@ -13,8 +10,9 @@ namespace Core.Input
 		[SerializeField] private string _inputMapping;
 		[SerializeField] private RemappableControllerButton _buttonForRemappingPurposes;
 		[SerializeField] private AssetManagerAtlasedSpriteRef _glyphSprite;
-		public string InputMapping { get => default; }
-		public RemappableControllerButton ButtonForRemappingPurposes { get => default; }
-		public AssetManagerAtlasedSpriteRef GlyphSprite { get => default; }
+
+		public string InputMapping => _inputMapping;
+		public RemappableControllerButton ButtonForRemappingPurposes => _buttonForRemappingPurposes;
+		public AssetManagerAtlasedSpriteRef GlyphSprite => _glyphSprite;
 	}
 }

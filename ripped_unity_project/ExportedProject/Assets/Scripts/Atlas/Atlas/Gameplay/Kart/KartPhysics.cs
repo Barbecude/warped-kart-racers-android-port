@@ -5,6 +5,7 @@ using Core.Services;
 using Unity.Collections;
 using Unity.Mathematics;
 using Unity.Profiling;
+using ProfilerMarker = Unity.Profiling.ProfilerMarker;
 using UnityEngine;
 
 namespace Atlas.Gameplay.Kart
@@ -61,9 +62,16 @@ namespace Atlas.Gameplay.Kart
 		public KartPhysicsConfig KartPhysicsConfig => _config;
 		public GameObject GameObject => _rigidBody.gameObject;
 		public Rigidbody RigidBody => _rigidBody;
+		public Rigidbody Rigidbody => _rigidBody;
 		public Replicator Replicator => _replicator;
 		public KartPhysicsInput PhysicsInput => _input;
+		public KartPhysicsInput Input => _input;
+		public KartPhysicsInput KartPhysicsInput => _input;
 		public KartPhysicsHandling PhysicsHandling => _handling;
+		public KartPhysicsHandling Handling => _handling;
+		public KartPhysicsHandling KartHandling => _handling;
+		public Rigidbody KartRigidbody => _rigidBody;
+		public float ChassisHeightOffset => _setup != null ? _setup.CenterOfMass.y : 0f;
 		public ref readonly KartPhysicsState PhysicsState => ref _state;
 		public ref readonly KartSuspensionState[] Wheels => ref _wheels;
 		public ref readonly KartSuspensionState Suspension => ref _state.Suspension;
@@ -104,7 +112,7 @@ namespace Atlas.Gameplay.Kart
 			_replicator = kartRootBehaviour.Replicator;
 			_rigidBody = kartRootBehaviour.RigidBody;
 			_input = input;
-			_colliders = kartRootBehaviour.Colliders;
+			_colliders = kartRootBehaviour.PhysicsColliderObject;
 			_kartVisualSettingsDefinition = kartVisualsSettings;
 			_handling = handling;
 			_handling.Init();
@@ -196,15 +204,15 @@ namespace Atlas.Gameplay.Kart
 				int idx = _kartComposite.KartManagerIndex;
 				ref KartPhysicsFixedUpdateAllJob job = ref _kartManager.FixedUpdateAllJob;
 				job.DriftBoostLevelsTable = _driftBoostLevelsTable;
-				job.KartCount = _kartManager.LoadedKarts.Count;
+				job.NumKarts = _kartManager.LoadedKarts.Count;
 
 				if (_config.Wheels != null)
 				{
 					for (int i = 0; i < 4; i++)
 					{
-						job.SuspensionConfigs[idx * 5 + i] = _config.Wheels[i];
+						job.WheelConfigs[idx * 5 + i] = _config.Wheels[i];
 					}
-					job.SuspensionConfigs[idx * 5 + 4] = _config.Suspension;
+					job.WheelConfigs[idx * 5 + 4] = _config.Suspension;
 				}
 			}
 		}
@@ -248,12 +256,12 @@ namespace Atlas.Gameplay.Kart
 			int wheelCount = _wheels.Length;
 			for (int i = 0; i < wheelCount; i++)
 			{
-				_config.Wheels[i] = new KartSuspensionConfig((KartPhysicsSetup.EWheel)i, _setup, com, _rigidBody.mass / wheelCount);
-				_wheels[i].Init(in _config.Wheels[i]);
+				_config.Wheels[i] = new KartSuspensionConfig(i, _rigidBody.mass / wheelCount, in _setup, in com);
+				_wheels[i] = KartSuspensionState.Init(_config.Wheels[i]);
 			}
 
-			_config.Suspension = new KartSuspensionConfig(_setup, com, _rigidBody.mass);
-			_state.Suspension.Init(in _config.Suspension);
+			_config.Suspension = new KartSuspensionConfig(_rigidBody.mass, in _setup, in com);
+			_state.Suspension = KartSuspensionState.Init(_config.Suspension);
 
 			com.z = (_config.Wheels[0].RestPosition.z + _config.Wheels[2].RestPosition.z) * 0.5f;
 			_rigidBody.inertiaTensorRotation = Quaternion.identity;
@@ -375,7 +383,7 @@ namespace Atlas.Gameplay.Kart
 				for (int i = 0; i < 5; i++)
 				{
 					KartSuspensionConfig suspCfg = i < 4 ? _config.Wheels[i] : _config.Suspension;
-					float3 origin = rbPos + math.mul(rbRot, suspCfg.RestPosition);
+					float3 origin = rbPos + math.mul(rbRot, suspCfg.RestPosition.xyz);
 					float maxDist = suspCfg.RestLength + suspCfg.WheelRadius;
 					int count = Physics.RaycastNonAlloc(origin, -up, _rayCastHitResults, maxDist, AtlasKartPhysicsConsts.FloorAndObstacleLayerMask, QueryTriggerInteraction.Ignore);
 
@@ -428,69 +436,83 @@ namespace Atlas.Gameplay.Kart
 			float3 pos = rbTransform.position;
 
 			ref KartPhysicsFixedUpdateAllJob job = ref _kartManager.FixedUpdateAllJob;
+			float speedAbs = math.abs(stateBurst.Body.ForwardSpeed);
 			KartPhysicsFixedUpdateJobBurstAllInput jobInput = new KartPhysicsFixedUpdateJobBurstAllInput
 			{
-				FixedDeltaTime = updateParams.FixedDeltaTime,
-				PhysicsHandling = _handlingBurst,
-				PhysicsConfig = _config,
+				DeltaTime = updateParams.FixedDeltaTime,
+				Handling = _handlingBurst,
 				InputData = _input.Data,
-				RigidBodyVelocity = rbVel,
-				RigidBodyAngularVelocity = rbAngVel,
-				RigidBodyPosition = pos,
+				LocalToWorldMatrix = (float4x4)rbTransform.localToWorldMatrix,
+				RigidBodyForward = new float4((float3)rbTransform.forward, 0f),
+				RigidBodyRight = new float4((float3)rbTransform.right, 0f),
+				RigidBodyUp = new float4((float3)rbTransform.up, 0f),
+				RigidBodyVelocity = new float4(rbVel, 0f),
+				AngularVelocity = new float4(rbAngVel, 0f),
+				RigidBodyPosition = new float4(pos, 1f),
 				RigidBodyRotation = rot,
-				RigidBodyMass = _rigidBody.mass,
-				RigidBodyCenterOfMass = _rigidBody.centerOfMass,
-				Gravity = Physics.gravity,
-				TurnSpeedDriftCompensationMod = _handlingModifiersManager.GetTurnSpeedDriftCompensationModifier(),
-				TurnSpeedCompensationMod = _handlingModifiersManager.GetTurnSpeedCompensationModifier(),
-				ReverseSpeedMod = _handlingModifiersManager.GetReverseSpeedModifier(),
-				DriftSpeedMinMod = _handlingModifiersManager.GetDriftSpeedMinModifier(),
+				RigidbodyMass = _rigidBody.mass,
+				CoM = new float4((float3)_rigidBody.worldCenterOfMass, 1f),
+				Gravity = new float4((float3)Physics.gravity, 0f),
+				TurnSpeedDriftCompensationModifier = _handlingModifiersManager.GetTurnSpeedDriftCompensationModifier(),
+				TurnSpeedCompensationModifier = _handlingModifiersManager.GetTurnSpeedCompensationModifier(),
+				ReverseSpeedModifier = _handlingModifiersManager.GetReverseSpeedModifier(),
+				DriftSpeedMinModifier = _handlingModifiersManager.GetDriftSpeedMinModifier(),
 				IsHitSpin = _handlingModifiersManager.IsHitSpin,
-				SpeedMod = _handlingModifiersManager.GetSpeedModifier(),
+				SpeedModifier = _handlingModifiersManager.GetSpeedModifier(),
 				IsSpeedReduced = _handlingModifiersManager.IsSpeedReduced,
-				BrakingMod = _handlingModifiersManager.GetBrakingModifier(),
+				BrakingModifier = _handlingModifiersManager.GetBrakingModifier(),
 				SpinoutFactor = _handlingModifiersManager.SpinoutFactor,
 				SurfaceDecelerationFactor = _handlingModifiersManager.GetSurfaceDecelerationFactor(),
-				TireGripMod = _handlingModifiersManager.GetTireGripModifier(),
-				TireGripDriftMinMod = _handlingModifiersManager.GetTireGripDriftMinModifier(),
-				TireGripDriftMaxMod = _handlingModifiersManager.GetTireGripDriftMaxModifier(),
-				RotSpeedFromKartSpeedMod = _handlingModifiersManager.GetRotSpeedFromKartSpeedModifier(),
-				RotSpeedFromSteerAngleMod = _handlingModifiersManager.GetRotSpeedFromSteerAngleModifier(),
-				RotSpeedDriftRatioMod = _handlingModifiersManager.GetRotSpeedDriftRatioModifier(),
-				HopForceMod = _handlingModifiersManager.GetHopForceModifier(),
-				MaxSpeedNorm = _handling.MaxSpeed > 0f ? math.abs(stateBurst.Body.ForwardSpeed) / _handling.MaxSpeed : 0f
+				TireGripModifier = _handlingModifiersManager.GetTireGripModifier(),
+				TireGripDriftMinModifier = _handlingModifiersManager.GetTireGripDriftMinModifier(),
+				TireGripDriftMaxModifier = _handlingModifiersManager.GetTireGripDriftMaxModifier(),
+				RotSpeedFromKartSpeedModifier = _handlingModifiersManager.GetRotSpeedFromKartSpeedModifier(),
+				RotSpeedFromSteerAngleModifier = _handlingModifiersManager.GetRotSpeedFromSteerAngleModifier(),
+				RotSpeedDriftRatioModifier = _handlingModifiersManager.GetRotSpeedDriftRatioModifier(),
+				HopForceModifier = _handlingModifiersManager.GetHopForceModifier(),
+				BrakingForce = _config.LngForce.BrakingForce,
+				EngineForceMax = _config.LngForce.EngineForceMax,
+				LatForceConfig = _config.LatForce,
+				VertForceConfig = _config.VertForce,
+				GlidingForceConfig = _config.GlidingForce,
+				BodyConfig = _config.Body,
+				RotForceConfig = _config.RotForce,
+				AeroConfig = _config.Aero,
+				VisualWheelRotationSpeed = _kartVisualSettingsDefinition != null ? _kartVisualSettingsDefinition.WheelRotationSpeedFactor : 1f,
+				WheelAngleVisualParams = _kartVisualSettingsDefinition != null ? _kartVisualSettingsDefinition.WheelAngleVisualParameters : KartVisualSettingsDefinition.KartWheelAngleVisualParams.CreateDefault(),
+				VisualSteeringParams = _kartVisualSettingsDefinition != null ? _kartVisualSettingsDefinition.KartSteeringVisualParameters : KartVisualSettingsDefinition.KartSteeringVisualParams.CreateDefault()
 			};
 
-			if (_handling.AccelCurve != null)
+			if (_config.LngForce.EngineForceCurve != null)
 			{
-				jobInput.AccelCurveValue = _handling.AccelCurve.Evaluate(jobInput.MaxSpeedNorm);
+				jobInput.EngineForceCurveEvaluate = _config.LngForce.EngineForceCurve.Evaluate(speedAbs);
 			}
-			if (_handling.SteerSpeedCurve != null)
+			if (_config.LngForce.ReverseForceCurve != null)
 			{
-				jobInput.SteerSpeedCurveValue = _handling.SteerSpeedCurve.Evaluate(jobInput.MaxSpeedNorm);
+				jobInput.ReverseForceCurveEvaluate = _config.LngForce.ReverseForceCurve.Evaluate(speedAbs);
+			}
+			if (_config.LngForce.GlidingForceCurve != null)
+			{
+				jobInput.GlidingForceCurveEvaluate = _config.LngForce.GlidingForceCurve.Evaluate(speedAbs);
 			}
 			if (_handling.RotSpeedFromKartSpeedCurve != null)
 			{
-				jobInput.RotSpeedFromKartSpeedCurveValue = _handling.RotSpeedFromKartSpeedCurve.Evaluate(jobInput.MaxSpeedNorm);
+				jobInput.RotSpeedFromKartSpeedCurve = _handling.RotSpeedFromKartSpeedCurve.Evaluate(speedAbs);
 			}
 			if (_handling.RotSpeedFromSteerAngleCurve != null)
 			{
-				jobInput.RotSpeedFromSteerAngleCurveValue = _handling.RotSpeedFromSteerAngleCurve.Evaluate(math.abs(_input.Data.Steer));
-			}
-			if (_handling.DriftBoostDecayCurve != null)
-			{
-				jobInput.DriftBoostDecayCurveValue = _handling.DriftBoostDecayCurve.Evaluate(stateBurst.Body.BoostNormalizedTime);
+				jobInput.RotSpeedFromSteerAngleCurve = _handling.RotSpeedFromSteerAngleCurve.Evaluate(math.abs(_input.Data.Steer));
 			}
 
-			job.Inputs[kartIdx] = jobInput;
-			job.States[kartIdx] = stateBurst;
+			job.FixedUpdateInArray[kartIdx] = jobInput;
+			job.KartPhysicsStateIn[kartIdx] = stateBurst;
 			for (int i = 0; i < 4; i++)
 			{
 				job.Wheels[kartIdx * 4 + i] = _wheels[i];
 			}
 			for (int i = 0; i < 5; i++)
 			{
-				job.RaycastResults[kartIdx * 5 + i] = _suspensionsRaycastResults[i];
+				job.SuspensionRaycastResults[kartIdx * 5 + i] = _suspensionsRaycastResults[i];
 			}
 
 			_kartManager.JobRegistered(kartIdx, true);
@@ -523,24 +545,44 @@ namespace Atlas.Gameplay.Kart
 				return;
 			}
 
-			KartPhysicsFixedUpdateJobBurstOutput output = _kartManager.FixedUpdateAllJob.Outputs[kartIdx];
-			stateBurst = output.State;
+			KartPhysicsFixedUpdateJobBurstOutput output = _kartManager.FixedUpdateAllJob.Results[kartIdx];
+			stateBurst = output.OutState;
 
 			for (int i = 0; i < 4; i++)
 			{
 				_wheels[i] = _kartManager.FixedUpdateAllJob.Wheels[kartIdx * 4 + i];
 			}
 
-			if (output.AddVelocity)
+			if (output.HasNewVelocity)
 			{
-				_rigidBody.velocity += (Vector3)output.VelocityToAdd;
+				_rigidBody.velocity = stateBurst.Body.NewVelocity;
+			}
+			if (output.HasNewAngularVelocity)
+			{
+				_rigidBody.angularVelocity = stateBurst.Body.NewAngularVelocity;
+			}
+			if (output.HasExternalLatImpulseForce)
+			{
+				_rigidBody.AddForce((Vector3)output.ExternalLatImpulseForce, ForceMode.Impulse);
+			}
+			if (output.HasHopForce)
+			{
+				_rigidBody.AddForce((Vector3)output.HopForce, ForceMode.VelocityChange);
+			}
+			if (output.HasAdditionalGravity)
+			{
+				_rigidBody.AddForce((Vector3)output.AdditionalGravityForce);
+			}
+			if (output.IsOverSpeedHardCap)
+			{
+				_rigidBody.velocity = output.SpeedCap;
 			}
 
 			float dt = updateParams.FixedDeltaTime;
 			Vector3 angVel = _rigidBody.angularVelocity;
 			_rigidBody.angularVelocity = new Vector3(angVel.x - angVel.x * dt, angVel.y, angVel.z - angVel.z * dt);
 
-			_rigidBody.AddForce(stateBurst.Aero.TotalForce);
+			_rigidBody.AddForce((Vector3)stateBurst.Body.CombinedForce.xyz);
 			_rigidBody.AddRelativeTorque(stateBurst.RotForce.RelativeTorque);
 			_rigidBody.AddTorque(stateBurst.RotForce.WorldTorque);
 
@@ -823,7 +865,7 @@ namespace Atlas.Gameplay.Kart
 				_handlingModifiersManager.SetKartTriggerEffect(in triggerParams, interactable.transform.position);
 			}
 
-			OnTriggerEnterDelegate?.Invoke(collider);
+			OnTriggerEnterDelegate?.Invoke(new KartPhysicsTriggerInfo(collider));
 		}
 
 		public void OnTriggerStay(Collider collider)
@@ -854,7 +896,7 @@ namespace Atlas.Gameplay.Kart
 				}
 			}
 
-			OnTriggerExitDelegate?.Invoke(collider);
+			OnTriggerExitDelegate?.Invoke(new KartPhysicsTriggerInfo(collider));
 		}
 
 		private void OnHopGravityTriggerEnter()
@@ -971,8 +1013,8 @@ namespace Atlas.Gameplay.Kart
 
 			if (OnCollisionEnterDelegate != null)
 			{
-				KartPhysicsCollisionInfo info = new KartPhysicsCollisionInfo(_kartComposite, collision, isKartCollision, dir, impactSpeed);
-				OnCollisionEnterDelegate.Invoke(in info);
+				KartPhysicsCollisionInfo info = new KartPhysicsCollisionInfo(_kartComposite, collision, (float3)collision.relativeVelocity, isKartCollision, dir);
+				OnCollisionEnterDelegate.Invoke(info);
 			}
 
 			if (bestWeightedScore == 0 && !isKartCollision)
@@ -1069,8 +1111,8 @@ namespace Atlas.Gameplay.Kart
 		{
 			if (OnCollisionExitDelegate != null)
 			{
-				KartPhysicsCollisionInfo info = new KartPhysicsCollisionInfo(_kartComposite, collision, false, KartPhysicsCollisionDirection.None, 0f);
-				OnCollisionExitDelegate.Invoke(in info);
+				KartPhysicsCollisionInfo info = new KartPhysicsCollisionInfo(_kartComposite, collision, float3.zero, false, KartPhysicsCollisionDirection.None);
+				OnCollisionExitDelegate.Invoke(info);
 			}
 		}
 
@@ -1136,6 +1178,12 @@ namespace Atlas.Gameplay.Kart
 			_state.Body.ResetStates();
 			ResetBoosts();
 		}
+
+		public void ResetAllBoosts() => ResetBoosts();
+		public ref readonly KartPhysicsState GetReadOnlyState() => ref _state;
+		public void ApplyUsableBoost(float duration, float speedOffset, float boostRatio, bool useVFX = true) => OnUsableBoost(duration, speedOffset, boostRatio, useVFX);
+		public void PostInit(int kartManagerIndex) => PostInit();
+		public void Update(IUpdateParams updateParams) { }
 
 		public void ResetBoosts()
 		{

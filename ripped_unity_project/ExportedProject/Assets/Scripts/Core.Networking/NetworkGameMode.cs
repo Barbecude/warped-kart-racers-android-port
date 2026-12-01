@@ -1,8 +1,6 @@
 using System;
-using System.Collections.Generic;
-using Unity.Collections;
-using Unity.Jobs;
-using UnityEngine;
+using FlatBuffers;
+using FlatBufferBuilder = FlatBuffers.FlatBufferBuilder;
 
 namespace Core.Networking
 {
@@ -19,9 +17,26 @@ namespace Core.Networking
 			ExitGamePlay = 5,
 			HostMigration = 6,
 		}
+
 		public uint SyncId;
-		public NetworkGameMode.NetworkGameModeState State;
+		public NetworkGameModeState State;
 		public NetworkSessionTime StateTime;
 		public byte ExtraData;
+
+		public static NetworkGameMode FlatBufferToNetworkGameMode(GameMode gameMode, NetworkSessionTime stateTime)
+		{
+			return new NetworkGameMode
+			{
+				SyncId = gameMode.SyncId,
+				State = (NetworkGameModeState)gameMode.State,
+				StateTime = stateTime,
+				ExtraData = gameMode.ExtraData
+			};
+		}
+
+		public Offset<GameMode> ToFlatBuffer(FlatBufferBuilder builder)
+		{
+			return GameMode.CreateGameMode(builder, (sbyte)State, StateTime.Value, SyncId, ExtraData);
+		}
 	}
 }

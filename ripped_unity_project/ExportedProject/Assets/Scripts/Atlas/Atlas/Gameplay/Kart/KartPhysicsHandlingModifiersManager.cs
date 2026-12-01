@@ -49,10 +49,22 @@ namespace Atlas.Gameplay.Kart
 		public event OnKartRespawnDelegate OnStartTransitionEnd;
 		public event OnKartRespawnDelegate OnKartPortalEntered;
 		public event OnKartRespawnDelegate OnTransitionEnd;
+		public event OnKartRespawnDelegate OnKartPortalExit
+		{
+			add => OnTransitionEnd += value;
+			remove => OnTransitionEnd -= value;
+		}
 		public event OnKartSpinOutDelegate OnSpinOutTriggered;
+		public event OnKartSpinOutDelegate OnKartSpinOut
+		{
+			add => OnSpinOutTriggered += value;
+			remove => OnSpinOutTriggered -= value;
+		}
 
 		public bool HasStartedRespawnThisFrame => _hasStartedRespawnThisFrame;
 		public bool IsHitSpin => _spinoutTimer > 0f;
+		public bool IsSpinningOut => IsHitSpin;
+		public float AISpeedModifier { get => _aiSpeedModifier; set => _aiSpeedModifier = value; }
 		public KartTriggerSpinoutType SpinoutType => _currentSpinoutTriggerEffects != null ? _currentSpinoutTriggerEffects.SpinoutType : KartTriggerSpinoutType.Spin;
 		public bool IsInvuln => _invulnTimer > 0f;
 		public bool IsPushCoolDown => _pushCooldownTimer > 0f;
@@ -429,6 +441,14 @@ namespace Atlas.Gameplay.Kart
 		{
 			_speedReductionTimer = -1f;
 			_currentSpeedLimitTriggerEffects = null;
+		}
+
+		public void ClearSpeedLimitEffects() => ClearSpeedLimitEffect();
+
+		public void StartRespawn(Vector3 pos, Quaternion rot, float portalDelay = -1f)
+		{
+			float delay = portalDelay >= 0f ? portalDelay : 0.25f;
+			SetRespawning(pos, rot, 0.5f, delay, 0.25f, 0.25f, 1.5f);
 		}
 
 		public void SetInvuln(float duration)

@@ -1,16 +1,23 @@
-using UnityEngine.UI;
-using System;
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace Core.DebugMenu
 {
 	public class DebugUIToggleBehaviour : MonoBehaviour
 	{
 		[SerializeField] private Toggle _toggle;
-		public Toggle Toggle { get => default; }
-		public bool Toggled { get => default; set { } }
-		public bool Interactable { set { } }
+
+		public Toggle Toggle => _toggle;
+
+		public bool Toggled
+		{
+			get => _toggle.isOn;
+			set => _toggle.isOn = value;
+		}
+
+		public bool Interactable
+		{
+			set => _toggle.interactable = value;
+		}
 	}
 }

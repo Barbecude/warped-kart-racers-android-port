@@ -8,7 +8,9 @@ namespace Atlas.Gameplay.Kart
 	{
 		public const int NumRayCastHits = 4;
 		public static readonly RaycastHit DefaultRayCastHit;
+		public static readonly RaycastHit EmptyRayCastHit;
 		public static readonly LayerMask RaycastMask;
+		public static readonly LayerMask FloorAndObstacleLayerMask;
 		public const float RaycastPosOffset = 0.5f;
 		public const float RayLength = 2.5f;
 		public const float WheelRadius = 0.125f;
@@ -21,7 +23,9 @@ namespace Atlas.Gameplay.Kart
 		static AtlasKartPhysicsConsts()
 		{
 			DefaultRayCastHit = default;
+			EmptyRayCastHit = default;
 			RaycastMask = LayerMask.GetMask("Default") | LayerMask.GetMask("Obstacle");
+			FloorAndObstacleLayerMask = RaycastMask;
 		}
 	}
 
@@ -36,6 +40,9 @@ namespace Atlas.Gameplay.Kart
 		public float BottomingDamperRate;
 		public float RideHeight;
 		public float SuspensionLength;
+		public float RestLength => SuspensionLength;
+		public float4 RestPosition => PosInCar;
+		public float WheelRadius => AtlasKartPhysicsConsts.WheelRadius;
 
 		public KartSuspensionConfig(int _index, float _massOnWheel, in KartPhysicsSetup _setup, in float3 centerOfMass)
 		{
@@ -229,6 +236,7 @@ namespace Atlas.Gameplay.Kart
 	public struct KartPhysicsConfig
 	{
 		public KartSuspensionConfig[] Suspensions;
+		public KartSuspensionConfig[] Wheels => Suspensions;
 		public KartSuspensionConfig Suspension;
 		public KartPhysicsLngForceConfig LngForce;
 		public KartPhysicsLatForceConfig LatForce;
@@ -335,6 +343,23 @@ namespace Atlas.Gameplay.Kart
 		public float SteeringlockReleaseTime;
 		public float DriftInBoostAccumulationFactor;
 		public float DriftOutBoostAccumulationFactor;
+
+		public float BoostMaxSpeedOffset => BoostSpeedOffset;
+		public float CollisionCooldown => CollisionEnterCooldown;
+		public float DriftMinSpeed => DriftSpeedMin;
+		public float DriftMinSteerInput => SteerMinToDrift;
+		public float KartBounceFasterMaxForce => FasterKartBounceMax;
+		public float KartBounceFasterMinForce => FasterKartBounceMin;
+		public float KartBounceSlowerMaxForce => SlowerKartBounceMax;
+		public float KartBounceSlowerMinForce => SlowerKartBounceMin;
+		public float KartCollisionSeparationThreshold => KartToKartSeparationThreshold;
+		public float MaxSpeed => TopSpeed;
+		public float WallCollisionSeparationThreshold => KartToStaticCollisionEnterSeparationThreshold;
+		public float WallFrictionFactor => KartToStaticSpeedPenaltyFactor;
+		public float WallFrictionMinSpeed => KartToStaticSpeedPenaltyMinThreshold;
+		public float WallSideBounceMaxForce => KartToStaticBounceMax;
+		public float WallSideBounceMinForce => KartToStaticBounceMin;
+		public float WallStaySeparationThreshold => KartToStaticCollisionStaySeparationThreshold;
 
 		public static BurstCompatiblePhysicsHandling FromKartPhysics(KartPhysicsHandling kartPhysicsHandling, float rigidbodyMass = 1f)
 		{

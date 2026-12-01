@@ -1,5 +1,8 @@
+using System;
+
 namespace Core.Networking
 {
+	[Serializable]
 	public struct NetworkVisualState
 	{
 		public enum VisualState
@@ -16,7 +19,26 @@ namespace Core.Networking
 			DriftBoostLevel2 = 512,
 			DriftBoostLevel3 = 1024,
 			Invuln = 2048,
-			HitInvuln = 4096
+			HitInvuln = 4096,
+		}
+
+		// Compat enum preserved for Atlas.Gameplay.Kart.KartVisualAnimation
+		public enum VisualStateFlags
+		{
+			None = 0,
+			HitSpin = 1,
+			HitFlip = 4,
+			Boosting = 8,
+			Drifting = 16,
+			Grounded = 32,
+			Flying = 64,
+			Gliding = 64,
+			DriftLeft = 128,
+			DriftLevel1 = 256,
+			DriftLevel2 = 512,
+			DriftLevel3 = 1024,
+			Invuln = 2048,
+			HitInvuln = 4096,
 		}
 
 		public ushort Flags;
@@ -30,7 +52,17 @@ namespace Core.Networking
 			return (Flags & (ushort)state) != 0;
 		}
 
+		public bool IsSet(VisualStateFlags state)
+		{
+			return (Flags & (ushort)state) != 0;
+		}
+
 		public void SetFlag(VisualState state)
+		{
+			Flags |= (ushort)state;
+		}
+
+		public void SetFlag(VisualStateFlags state)
 		{
 			Flags |= (ushort)state;
 		}

@@ -1,63 +1,194 @@
-using UnityEngine;
+using Newtonsoft.Json;
+using System;
+using System.Collections.Generic;
+using System.Net;
+using System.Text;
+using UnityEngine.Networking;
 
-public class InternalHTTP : MonoBehaviour
+namespace Core.Services
 {
-	/*
-	Dummy class. This could have happened for several reasons:
+	public partial class Internal : Client
+	{
+		public static class HTTP
+		{
+			public enum Method
+			{
+				GET = 0,
+				POST = 1,
+				PUT = 2,
+				DELETE = 3,
+			}
 
-	1. No dll files were provided to AssetRipper.
+			public class Request
+			{
+				public readonly Method Method;
+				public readonly string Uri;
+				public object Json;
+				public byte[] Stream;
+				public string UserName;
+				public string Password;
+				public bool ClearCookies;
+				public Dictionary<string, string> Headers;
 
-		Unity asset bundles and serialized files do not contain script information to decompile.
-			* For Mono games, that information is contained in .NET dll files.
-			* For Il2Cpp games, that information is contained in compiled C++ assemblies and the global metadata.
-			
-		AssetRipper usually expects games to conform to a normal file structure for Unity games of that platform.
-		A unexpected file structure could cause AssetRipper to not find the required files.
+				public Request(Method method, string uri)
+				{
+					Method = method;
+					Uri = uri;
+					Headers = new Dictionary<string, string>();
+				}
+			}
 
-	2. Incorrect dll files were provided to AssetRipper.
+			public class Response
+			{
+				public byte[] Data;
+				public TimeSpan Duration;
+				public HttpStatusCode Code;
+				public Dictionary<string, string> Headers;
 
-		Any of the following could cause this:
-			* Il2CppInterop assemblies
-			* Deobfuscated assemblies
-			* Older assemblies (compared to when the bundle was built)
-			* Newer assemblies (compared to when the bundle was built)
+				public string DataAsString()
+				{
+					if (Data == null || Data.Length == 0)
+					{
+						return string.Empty;
+					}
+					return Encoding.UTF8.GetString(Data);
+				}
 
-		Note: Although assembly publicizing is bad, it alone cannot cause empty scripts. See: https://github.com/AssetRipper/AssetRipper/issues/653
+				public T DataAsObject<T>()
+				{
+					string str = DataAsString();
+					if (string.IsNullOrEmpty(str))
+					{
+						return default(T);
+					}
+					return JsonConvert.DeserializeObject<T>(str);
+				}
+			}
 
-	3. Assembly Reconstruction has not been implemented.
+			public const string ContentTypeJson = "application/json";
+			public const string ContentTypeStream = "application/octet-stream";
 
-		Asset bundles contain a small amount of information about the script content.
-		This information can be used to recover the serializable fields of a script.
+			// Note: UniTask<HTTP.Response> is omitted because UniRx.Async only exposes non-generic UniTask.
+			// SendSync / SendWithCallback provide offline-safe UnityWebRequest execution without async UniTask<T>.
+			public static void Send(Request request, Action<Response, Exception> onComplete)
+			{
+				if (request == null)
+				{
+					onComplete?.Invoke(null, new ArgumentNullException(nameof(request)));
+					return;
+				}
 
-		See: https://github.com/AssetRipper/AssetRipper/issues/655
+				LogRequest(request);
+				DateTime start = DateTime.Now;
+				UnityWebRequest http = null;
+				try
+				{
+					if (request.ClearCookies)
+					{
+						UnityWebRequest.ClearCookieCache();
+					}
 
-	4. This script is unnecessary.
+					byte[] body = null;
+					string contentType = null;
+					if (request.Json != null)
+					{
+						body = Encoding.UTF8.GetBytes(JsonConvert.SerializeObject(request.Json));
+						contentType = ContentTypeJson;
+					}
+					else if (request.Stream != null)
+					{
+						body = request.Stream;
+						contentType = ContentTypeStream;
+					}
 
-		If this script has no asset or script references, it can be deleted.
-		Be sure to resolve any compile errors before deleting because they can hide references.
+					http = new UnityWebRequest(request.Uri, request.Method.ToString());
+					http.downloadHandler = new DownloadHandlerBuffer();
+					if (body != null)
+					{
+						http.uploadHandler = new UploadHandlerRaw(body) { contentType = contentType };
+					}
+					if (request.Headers != null)
+					{
+						foreach (KeyValuePair<string, string> kv in request.Headers)
+						{
+							http.SetRequestHeader(kv.Key, kv.Value);
+						}
+					}
+					if (HasBasicAuth(request))
+					{
+						http.SetRequestHeader("Authorization", "Basic " + GetBasicAuthBase64(request));
+					}
 
-	5. Script Content Level 0
+					UnityWebRequestAsyncOperation op = http.SendWebRequest();
+					op.completed += delegate
+					{
+						try
+						{
+							if (http.result == UnityWebRequest.Result.ConnectionError)
+							{
+								ServicesException ex = new ServicesException(ErrorCode.InvalidArgument);
+								LogResponse(ex);
+								onComplete?.Invoke(null, ex);
+							}
+							else
+							{
+								Response resp = new Response
+								{
+									Duration = DateTime.Now - start,
+									Code = (HttpStatusCode)http.responseCode,
+									Headers = http.GetResponseHeaders(),
+									Data = http.downloadHandler != null ? http.downloadHandler.data : Array.Empty<byte>()
+								};
+								LogResponse(resp);
+								onComplete?.Invoke(resp, null);
+							}
+						}
+						finally
+						{
+							http.Dispose();
+						}
+					};
+				}
+				catch (Exception ex)
+				{
+					http?.Dispose();
+					LogResponse(ex);
+					onComplete?.Invoke(null, ex);
+				}
+			}
 
-		AssetRipper was set to not load any script information.
+			private static void LogRequest(Request request)
+			{
+				if (request == null) return;
+				string payload = request.Json != null ? JsonConvert.SerializeObject(request.Json) : string.Empty;
+				LogManaged(LogLevel.Debug, string.Format("=> HTTP {0} {1} {2}", request.Method, request.Uri, payload));
+			}
 
-	6. Cpp2IL failed to decompile Il2Cpp data
+			private static void LogResponse(Response response)
+			{
+				if (response == null) return;
+				LogManaged(LogLevel.Error, string.Format("<= HTTP {0} {1}", response.Code, response.DataAsString()));
+			}
 
-		If this happened, there will be errors in the AssetRipper.log indicating that it happened.
-		This is an upstream problem, and the AssetRipper developer has very little control over it.
-		Please post a GitHub issue at: https://github.com/SamboyCoding/Cpp2IL/issues
+			private static void LogResponse(Exception ex)
+			{
+				if (ex == null) return;
+				LogManaged(LogLevel.Error, string.Format("<= HTTP {0}", ex));
+			}
 
-	7. An incorrect path was provided to AssetRipper.
+			public static bool HasBasicAuth(Request request)
+			{
+				return request != null
+					&& !string.IsNullOrEmpty(request.UserName)
+					&& !string.IsNullOrEmpty(request.Password);
+			}
 
-		This is characterized by "Mixed game structure has been found at" in the AssetRipper.log file.
-		AssetRipper expects games to conform to a normal file structure for Unity games of that platform.
-		An unexpected file structure could cause AssetRipper to not find the required files for script decompilation.
-		Generally, AssetRipper expects users to provide the root folder of the game. For example:
-			* Windows: the folder containing the game's .exe file
-			* Mac: the .app file/folder
-			* Linux: the folder containing the game's executable file
-			* Android: the apk file
-			* iOS: the ipa file
-			* Switch: the folder containing exefs and romfs
-
-	*/
+			public static string GetBasicAuthBase64(Request request)
+			{
+				if (request == null) return string.Empty;
+				byte[] raw = Encoding.UTF8.GetBytes(request.UserName + ":" + request.Password);
+				return Convert.ToBase64String(raw);
+			}
+		}
+	}
 }

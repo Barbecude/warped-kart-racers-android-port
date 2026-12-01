@@ -2,52 +2,98 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.Diagnostics;
+using System.Text;
+using Atlas.Analytics;
+using Atlas.Arcade;
 using Atlas.Audio;
 using Atlas.Contexts;
+using Atlas.Debugging;
 using Atlas.Definitions;
+using Atlas.FrontEnd;
 using Atlas.Gameplay;
+using Atlas.Gameplay.FTUE;
 using Atlas.Gameplay.Kart;
 using Atlas.Gameplay.Pickups;
 using Atlas.Gameplay.Player;
 using Atlas.Gameplay.Usables;
+using Atlas.Geometry;
+using Atlas.Helpers;
 using Atlas.Input;
 using Atlas.League;
 using Atlas.Lighting;
+using Atlas.Maps;
+using Atlas.Maths;
 using Atlas.Networking;
 using Atlas.Rendering;
 using Atlas.Save;
 using Atlas.Settings;
 using Atlas.Stats;
 using Atlas.UI;
+using Atlas.UI.League;
+using Atlas.UI.Screens;
+using Cinemachine;
+using Code.Atlas.Geometry;
 using Core.Actors;
+using Core.Analytics;
 using Core.Application;
 using Core.Assets;
 using Core.Audio;
 using Core.Cameras;
 using Core.Containers;
 using Core.Contexts;
+using Core.DebugMenu;
 using Core.Definitions;
+using Core.Environment;
 using Core.Input;
 using Core.Localisation;
 using Core.Networking;
 using Core.Scenes;
 using Core.Services;
 using Core.Settings;
+using Core.StateManagement;
+using Core.UI2;
+using DG.Tweening;
+using FMOD;
+using FMOD.Studio;
+using TMPro;
 using Unity.Collections;
 using Unity.Jobs;
 using Unity.Mathematics;
+using Unity.Profiling;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
+using UnityEngine.EventSystems;
 using UnityEngine.Events;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.Controls;
+using UnityEngine.InputSystem.OnScreen;
+using UnityEngine.Playables;
+using UnityEngine.Rendering;
+using UnityEngine.ResourceManagement.AsyncOperations;
+using UnityEngine.ResourceManagement.ResourceProviders;
+using UnityEngine.Timeline;
 using UnityEngine.UI;
+using Debug = UnityEngine.Debug;
 using Object = UnityEngine.Object;
 using Network = Atlas.Networking.Network;
 using NetworkPlayer = Core.Networking.NetworkPlayer;
+using ProfilerMarker = Unity.Profiling.ProfilerMarker;
+using NetworkEventStanding = Core.Networking.NetworkEventStanding;
+using EventInstance = FMOD.Studio.EventInstance;
+using Random = Unity.Mathematics.Random;
+using Usable = Atlas.Gameplay.Usables.Usable;
 
 namespace Atlas.UI.Screens
 {
 	public class GameInProgressScreenBehaviour : AtlasUIScreenBehaviour
 	{
+		[Serializable]
+		public struct UIUsableSpriteMapping
+		{
+			public UsableType UsableType;
+			public Sprite UsableSprite;
+		}
 		public enum UsableAnimation
 		{
 			AnimateOn = 0,
@@ -129,6 +175,7 @@ namespace Atlas.UI.Screens
 		[SerializeField] private FTUEScreenBehaviour _ftueScreenBehaviour;
 		[SerializeField] private UIArcadeInProgressBehaviour _arcadeInProgressBehaviour;
 		private DisplayStyle _displayStyle;
+		private List<Sprite> _availableUsableSprites;
 		private int _shuffleTimer;
 		private const int _shuffleIconCount = 3;
 		private int _usableIconIndex;
@@ -171,7 +218,7 @@ namespace Atlas.UI.Screens
 		public bool UpdateUsablesBasedOnCallbacks { set { } }
 		public DisplayStyle DisplayStyle { get => default; }
 		private int GetNextUsableIconIndex() { return default; }
-		protected virtual void OnBeforeDestroyed() { }
+		protected override void OnBeforeDestroyed() { }
 		public void PlayRandomSplat(string id) { }
 		public void PlaySplat(string id, bool loop) { }
 		public void StopSplat(string id) { }
@@ -184,8 +231,10 @@ namespace Atlas.UI.Screens
 		public void SetDisplayStyle(DisplayStyle style) { }
 		public void Init() { }
 		private void InitUsableIcons() { }
+		private void ResetUsableIconsTypes(in HashSet<UsableType> usableTypes) { }
 		private void ResetUsableIconPositions() { }
 		private void UpdateUsableIcon(Image usableIcon, float dt) { }
+		public void OnPlayerPickedUpUsable(int shuffleTimeMs, in HashSet<UsableType> usableTypes) { }
 		public void OnPlayerPickUpCancelledUsable() { }
 		public void OnPlayerAttachedUsable(UsableType usableType, int quantity, bool playTween) { }
 		public void OnPlayerUsedUsable(UsableType usableType, int quantity) { }
@@ -206,11 +255,13 @@ namespace Atlas.UI.Screens
 		private void UsablesAnimateOff() { }
 		private void UpdateDriftButtonSize(float dt) { }
 		public void SetWeaponIndicatorActive(bool active) { }
+		public void SetCulturePodWeaponIndicatorArrows(in List<PlacementHomingProjectile> culturePods) { }
+		public void SetSheldonWeaponIndicatorArrows(in List<ProximityHomingProjectile> sheldons) { }
 		public void UpdateWeaponIndicator(float dt) { }
 		public void SetWrongWayIndicator(bool active) { }
 		public void UpdateOnScreenStickBackground(bool isDrifting, bool isGliding) { }
 		public void SetInputEnabled(bool enabled) { }
 		public void OnDestroy() { }
-		protected virtual bool PlayTweensOnStart() { return default; }
+		protected override bool PlayTweensOnStart() { return default; }
 	}
 }

@@ -34,6 +34,15 @@ namespace Atlas.Save
 		}
 
 		[Serializable]
+		public struct DailyChallenge
+		{
+			public string ChallengeId;
+			public int Progress;
+			public bool Completed;
+			public bool Claimed;
+		}
+
+		[Serializable]
 		public struct KeyValueInt
 		{
 			public string Key;

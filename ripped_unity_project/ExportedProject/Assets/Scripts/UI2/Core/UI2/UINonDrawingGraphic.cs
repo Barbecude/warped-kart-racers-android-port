@@ -1,15 +1,21 @@
-using UnityEngine.UI;
-using System;
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace Core.UI2
 {
 	public class UINonDrawingGraphic : Graphic
 	{
-		public virtual void SetMaterialDirty() { }
-		public virtual void SetVerticesDirty() { }
-		protected virtual void OnPopulateMesh(VertexHelper vh) { }
+		public override void SetMaterialDirty()
+		{
+		}
+
+		public override void SetVerticesDirty()
+		{
+		}
+
+		protected override void OnPopulateMesh(VertexHelper vh)
+		{
+			vh.Clear();
+		}
 	}
 }

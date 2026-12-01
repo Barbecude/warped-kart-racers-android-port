@@ -1,8 +1,10 @@
 using Atlas.Contexts;
 using Atlas.Definitions;
 using Atlas.Gameplay.Kart;
+using Atlas.Stats;
 using Core.Actors;
 using Core.Application;
+using Core.Contexts;
 using Core.Services;
 using UnityEngine;
 
@@ -32,6 +34,7 @@ namespace Atlas.Gameplay.Usables
 		public UsableDefinition UsableDefinition => _usableDefinition;
 		public bool IsUsed => _isUsed;
 		public virtual bool IsAlive => _lifeTimer > 0f && !_markedForDestroy;
+		public bool IsActive => IsAlive;
 		public float TimeLeftAlive => _lifeTimer;
 		public float TimeAlive => _usableDefinition != null ? _usableDefinition.GeneralData.LifeTime - _lifeTimer : 0f;
 		public KartComposite OwnerKart => _ownerKart;
@@ -72,7 +75,7 @@ namespace Atlas.Gameplay.Usables
 			_latestHitKart = null;
 			if (_definitions != null && usableDefinition != null)
 			{
-				_inHandUsableDefinition = _definitions.GameDefinitions.GetDefinition<InHandUsableVisualsDefinition>((Core.Definitions.DefinitionID)usableDefinition.GeneralData.InHandVisualsID);
+				_inHandUsableDefinition = _definitions.GameDefinitions.GetDefinition<InHandUsableVisualsDefinition>(usableDefinition.GeneralData.InHandVisualsID);
 				SetInHandUsableTransformValues();
 			}
 		}
@@ -117,9 +120,9 @@ namespace Atlas.Gameplay.Usables
 			{
 				if (!_usableDefinition.GeneralData.KeepInHandTransformValuesOnUse && _usableBehaviour != null && _usableBehaviour.VisualRoot != null)
 				{
-					_usableBehaviour.VisualRoot.localPosition = _originalVisualValues.Position;
-					_usableBehaviour.VisualRoot.localRotation = _originalVisualValues.Rotation;
-					_usableBehaviour.VisualRoot.localScale = _originalVisualValues.Scale;
+					_usableBehaviour.VisualRoot.localPosition = _originalVisualValues.LocalPosition;
+					_usableBehaviour.VisualRoot.localRotation = _originalVisualValues.LocalRotation;
+					_usableBehaviour.VisualRoot.localScale = _originalVisualValues.LocalScale;
 				}
 				_isUsed = true;
 				_lifeTimer = _usableDefinition.GeneralData.LifeTime;
@@ -173,15 +176,15 @@ namespace Atlas.Gameplay.Usables
 			return usableHitPosition;
 		}
 
-		protected abstract void DeSpawn(bool destroyWithVFX);
+		protected virtual void DeSpawn(bool destroyWithVFX) { }
 
 		private void OnTearDownParamsInternal()
 		{
 			if (_usableBehaviour != null && _usableBehaviour.VisualRoot != null)
 			{
-				_usableBehaviour.VisualRoot.localPosition = _originalVisualValues.Position;
-				_usableBehaviour.VisualRoot.localRotation = _originalVisualValues.Rotation;
-				_usableBehaviour.VisualRoot.localScale = _originalVisualValues.Scale;
+				_usableBehaviour.VisualRoot.localPosition = _originalVisualValues.LocalPosition;
+				_usableBehaviour.VisualRoot.localRotation = _originalVisualValues.LocalRotation;
+				_usableBehaviour.VisualRoot.localScale = _originalVisualValues.LocalScale;
 			}
 			_areParamsSetUp = false;
 			_inHandUsableDefinition = null;
@@ -205,7 +208,7 @@ namespace Atlas.Gameplay.Usables
 			{
 				return;
 			}
-			_inHandUsableTransformValues = _inHandUsableDefinition.DefaultTransformData;
+			_inHandUsableTransformValues = _inHandUsableDefinition.LocalTransformData;
 		}
 
 		protected Usable()

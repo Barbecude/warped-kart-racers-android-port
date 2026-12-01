@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using Atlas.Contexts;
 using Atlas.Definitions;
 using Atlas.Gameplay.Usables;
+using Usable = Atlas.Gameplay.Usables.Usable;
 using Atlas.Networking;
 using Core.Application;
 using Core.Definitions;
@@ -238,7 +239,7 @@ namespace Atlas.Gameplay.Kart
 			if (_shuffleTimer > 0)
 			{
 				_shuffleTimer -= delta;
-				bool isEmpty = string.IsNullOrEmpty(_shuffledUsableDefinitionID);
+				bool isEmpty = !_shuffledUsableDefinitionID.IsValid;
 				if (!isEmpty && _shuffleTimer <= _shuffleDuration / 2)
 				{
 					int nextGroupId = CurrentGroupId + 1;
@@ -270,7 +271,7 @@ namespace Atlas.Gameplay.Kart
 			{
 				return;
 			}
-			if (!string.IsNullOrEmpty(definitionID))
+			if (definitionID.IsValid)
 			{
 				UsableDefinition def = _definitions.GameDefinitions.GetDefinition<UsableDefinition>(definitionID);
 				if (def == null || !_usableManager.AreAnyUsablesLeftInPool(def.UsableType))
@@ -461,12 +462,12 @@ namespace Atlas.Gameplay.Kart
 			{
 				pos = command.Position;
 			}
-			NetworkUsableUpdate update = new NetworkUsableUpdate
+			NetworkUsable update = new NetworkUsable
 			{
 				PlayerSyncId = _kartComposite.NetworkPlayer.SyncId,
 				UsableGroupID = (short)command.UsableGroupID,
 				UsesRemaining = (byte)command.UsesRemaining,
-				UsableDefinitionKey = key,
+				UsableDefinitionKey = (short)key,
 				UsableAction = (byte)command.UsableAction,
 				ExecutionTime = command.ExecutionTime,
 				Position = pos

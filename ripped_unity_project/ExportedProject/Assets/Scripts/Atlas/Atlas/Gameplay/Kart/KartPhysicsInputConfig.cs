@@ -54,6 +54,14 @@ namespace Atlas.Gameplay.Kart
 		public bool DisableReverse => _disableReverse;
 		public bool ExtraSteerEnabled => _extraSteerEnabled;
 
+		public float MaxVirtualSteeringAngleDeg => _maxAngleVirtualSteeringWheel;
+		public float GlideUpDeadzone => _glidingPitchUpDeadZone;
+		public float GlideUpAngleDeg => _glidingPitchUpDeadZoneAngle;
+		public float GlideDownDeadzone => _glidingPitchDownDeadZone;
+		public float GlideDownAngleDeg => _glidingPitchDownDeadZoneAngle;
+		public float BrakeDeadzone => _brakeDeadZone;
+		public float BrakeAngleDeg => _brakeDeadZoneAngle;
+
 		public KartPhysicsInputConfig()
 		{
 			_maxAngleVirtualSteeringWheel = 135f;

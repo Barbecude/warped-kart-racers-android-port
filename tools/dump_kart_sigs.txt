@@ -1,0 +1,2021 @@
+=
+=============== Replicator ================
+  // Namespace: Core.Services
+  public class Replicator : MonoBehaviour // TypeDefIndex: 7818
+  // Fields
+  private Internal client; // 0x18
+  private ReplicatorProviderEsq provider; // 0x20
+  private ulong cookie; // 0x28
+  private uint previousSyncId; // 0x30
+  public Collider Collider; // 0x38
+  public uint SyncId; // 0x40
+  public bool SyncOwner; // 0x44
+  public SyncCategory SyncCategory; // 0x45
+  public short SyncInstanceId; // 0x46
+  public ulong SyncCookie; // 0x48
+  public float SnapTime; // 0x50
+  public bool PredictionEnabled; // 0x54
+  public bool FloorClampEnabled; // 0x55
+  public bool SimulateFlyingEnabled; // 0x56
+  // Properties
+  public ulong LatestCookie { get; }
+  public bool IsReplicating { get; }
+  public ulong ViewID { get; }
+  public Vector3 LatestLocalPosition { get; }
+  public Quaternion LatestLocalRotation { get; }
+  public Vector3 LatestPosition { get; }
+  public Quaternion LatestRotation { get; }
+  public Vector3 LastKnownPosition { get; }
+  public Quaternion LastKnownRotation { get; }
+  public bool VelocityOnlyMode { get; }
+  public Vector3 RigidBodyVelocity { get; }
+  // Methods
+  public ulong get_LatestCookie() { }
+  public bool get_IsReplicating() { }
+  public ulong get_ViewID() { }
+  public Vector3 get_LatestLocalPosition() { }
+  public Quaternion get_LatestLocalRotation() { }
+  public Vector3 get_LatestPosition() { }
+  public Quaternion get_LatestRotation() { }
+  public Vector3 get_LastKnownPosition() { }
+  public Quaternion get_LastKnownRotation() { }
+  public bool get_VelocityOnlyMode() { }
+  public void EnableReducedMode() { }
+  public Vector3 get_RigidBodyVelocity() { }
+  public void UpdateTransform(ReplicatorUpdateParams updateParams) { }
+  public void Clear() { }
+  public override string ToString() { }
+  private void Start() { }
+  private void Initialise() { }
+  private void OnDestroy() { }
+  private void OnUpdateReplicatorData(ReplicatorOutput output) { }
+  private bool ShouldSend() { }
+  private bool ShouldReceive(ulong viewId) { }
+  private void OnReplicatorStream(ulong viewId, int time, ReplicatorStream data) { }
+  public void .ctor() { }
+  private void <Start>b__40_1() { }
+=============== NetworkSession ================
+  // Namespace: Core.Networking
+  public abstract class NetworkSession // TypeDefIndex: 8883
+  // Fields
+  public NetworkDelegates Delegates; // 0x10
+  public NetworkServicesOutput NetworkOutput; // 0x18
+  public NetworkServicesInput NetworkInput; // 0x20
+  private ServicesManager Services; // 0x28
+  protected FlatBufferBuilder Builder; // 0x30
+  protected List<NetworkCar> OutCarUpdates; // 0x38
+  protected List<NetworkCar> InCarUpdates; // 0x40
+  protected List<NetworkUsable> InUsableUpdates; // 0x48
+  protected List<NetworkUsable> OutUsableUpdates; // 0x50
+  protected List<NetworkPlayer> NetworkPlayers; // 0x58
+  protected List<NetworkVote> NetworkVotes; // 0x60
+  protected List<NetworkScore> EventScore; // 0x68
+  protected List<NetworkEventStanding> FinishedPlayers; // 0x70
+  protected List<NetworkSpawnPosition> SpawnPositions; // 0x78
+  protected NetworkState State; // 0x80
+  protected NetworkMigrationManager NetworkMigrationManager; // 0xA0
+  protected NetworkGameMode CurrentNetworkGameMode; // 0xA8
+  protected NetworkTournament Tournament; // 0xD0
+  protected bool IsVoteActive; // 0xF0
+  protected NetworkSessionTime EndOfVoteTimeStamp; // 0xF8
+  protected NetworkSessionTime LocalPlayerFinishedCallTime; // 0x110
+  protected NetworkSessionTime ForceEventEndTimeStamp; // 0x128
+  protected NetworkEventStanding LocalPlayerFinishStanding; // 0x140
+  protected bool HasLocalPlayerFinished; // 0x168
+  protected bool HasRequestedLocalPlayerFinished; // 0x169
+  protected bool HasRequestedResults; // 0x16A
+  protected bool HasRequestedLoadingDone; // 0x16B
+  protected NetworkEventResult NetworkEventResult; // 0x170
+  protected NetworkVoteUpdate NetworkVoteUpdate; // 0x178
+  protected bool EventComplete; // 0x180
+  protected bool IsSinglePlayer; // 0x181
+  private ReadOnlyCollection<NetworkPlayer> _readOnlyNetworkPlayers; // 0x188
+  private List<NetworkPlayer> _sortedNetworkPlayerList; // 0x190
+  private int _localPlayerIndexCache; // 0x198
+  private bool _isValid; // 0x19C
+  private int _epoch; // 0x1A0
+  private int _previousTick; // 0x1A4
+  private int _previousLocalTick; // 0x1A8
+  private NetworkSessionId _id; // 0x1B0
+  private bool <PauseTime>k__BackingField; // 0x1B8
+  private bool <PauseTimeOverride>k__BackingField; // 0x1B9
+  // Properties
+  public bool PauseTime { get; set; }
+  public bool PauseTimeOverride { get; set; }
+  public int LocalPlayerIndexCache { get; }
+  // Methods
+  public bool get_PauseTime() { }
+  public void set_PauseTime(bool value) { }
+  public bool get_PauseTimeOverride() { }
+  public void set_PauseTimeOverride(bool value) { }
+  public int get_LocalPlayerIndexCache() { }
+  public void Init(ServicesManager servicesManager) { }
+  public void Init(bool singlePlayer) { }
+  private void InitInternal(string description, string id, int epoch) { }
+  private void InitDisconnectHandlers() { }
+  private void DeInitDisconnectHandlers() { }
+  public void Init(NetworkSession session, ServicesManager services) { }
+  public override string ToString() { }
+  public void DeInit() { }
+  public virtual void Ping(bool reliable) { }
+  public virtual void Update(IUpdateParams updateParams) { }
+  public virtual void LateUpdate() { }
+  public NetworkSessionTime Now() { }
+  private NetworkSessionTime UpdateNow(int tick) { }
+  public NetworkSessionTime CreateTime(int tick) { }
+  public NetworkSessionTime CreateInvalidTime() { }
+  public bool IsValid() { }
+  public NetworkStateType GetNetworkStateType() { }
+  public bool IsEventCompleted() { }
+  public NetworkMigrationManager GetNetworkMigrationManager() { }
+  public void SetToHostConfigCompletedState() { }
+  public void SetToEventStartedState() { }
+  public NetworkTournament GetTournamentData() { }
+  public bool IsFirstRoundOfTournament() { }
+  public bool IsLastRoundOfTournament() { }
+  public List<NetworkSpawnPosition> GetSpawnPositions() { }
+  public List<NetworkEventStanding> GetFinishedPlayers() { }
+  public List<NetworkVoteHistory> GetTournamentVoteHistory() { }
+  public NetworkVoteHistory GetTournamentVoteHistory(int round) { }
+  public NetworkSessionTime GetEventForceEndTimeStamp() { }
+  public NetworkEventResult GetEventResults() { }
+  public void AddOutgoingCarUpdate(NetworkCar carUpdate) { }
+  public List<NetworkCar> GetIncomingCarUpdates() { }
+  public List<NetworkUsable> GetIncomingUsableUpdates() { }
+  public void AddOutgoingUsableUpdate(NetworkUsable networkUsable) { }
+  public virtual void SetPlayers(List<NetworkPlayer> players) { }
+  public ReadOnlyCollection<NetworkPlayer> GetPlayers() { }
+  public List<NetworkPlayer> GetSortedPlayers() { }
+  public bool IsHost() { }
+  public NetworkPlayer GetLocalPlayer() { }
+  public NetworkPlayer GetPlayer(uint syncId) { }
+  public int NumberOfRealPlayers() { }
+  public bool IsOnlyHumanPlayer() { }
+  public ReadOnlyCollection<NetworkVote> HostGetCurrentVotes() { }
+  public virtual void SendHostMigrationState() { }
+  public virtual void SetVoteOptions(short firstMapKey, short firstGameModeKey, short secondMapKey, short secondGameModeKey, int voteDurationInMs) { }
+  public virtual void CastVote(NetworkPlayer fromPlayer, short data) { }
+  public virtual void CastVotes(List<NetworkVote> votes) { }
+  public virtual void SetVoteResult(short mapKey, short gameModeKey) { }
+  public void AddEventScore(NetworkScore score) { }
+  public virtual void RequestUsableFromHost(short usableTableKey) { }
+  public virtual void RespondToUsableRequest(short usableDefinitionKey, NetworkPlayer toPlayer) { }
+  public virtual void RequestResultsFinished() { }
+  public virtual void RequestGameModeLoaded() { }
+  public abstract void RequestOwnedPlayerFinished(NetworkPlayer player, float splinePosition, uint finalScore = 0, bool dnf = False, NetworkSessionTime timeStamp);
+  public NetworkSessionTime GetVoteEndTime() { }
+  public void SetMigrationStartTime(NetworkSessionTime time) { }
+  public void DebugResetFinishedPlayers(int placement) { }
+  protected virtual void OnSessionPlayerDisconnected(Player player) { }
+  protected void OnMigrationSynced(NetworkSessionTime resumeTime, uint delta) { }
+  protected void AddScoreToTournament(NetworkScore score) { }
+  private void SortNetworkPlayers() { }
+  private void OnDisconnected(DisconnectCause disconnectCause) { }
+  public void Invalidate(string reason) { }
+  public void SetTimePaused(bool paused) { }
+  public void OnSinglePlayerApplicationUnpaused() { }
+  protected void OnClientUsable(ClientUpdateHolder clientUpdate, uint syncId) { }
+  protected void .ctor() { }
+=============== KartVisualSettingsDefinition ================
+  // Namespace:
+  public class KartVisualSettingsDefinition : Definition // TypeDefIndex: 9035
+  // Fields
+  private float _wheelRotationSpeedFactor; // 0x20
+  private float _wheelVerticalMaxOffset; // 0x24
+  private KartVisualSettingsDefinition.KartWheelAngleVisualParams _wheelAngleVisualParams; // 0x28
+  private Color _wheelSmokeTrailColorDefault; // 0x40
+  private KartVisualSettingsDefinition.SmokeTrailColor[] _wheelSmokeTrailColors; // 0x50
+  private float _kartVisualOffsetSpeedLerpRatio; // 0x58
+  private float _kartVisualMaxYOffset; // 0x5C
+  private float _kartVisualAnimationSideSneerCooldown; // 0x60
+  private float _kartVisualAnimationOvertakingCooldown; // 0x64
+  private float _kartVisualAnimationOvertakenCooldown; // 0x68
+  private float _maxLandingForceVerticalVelocity; // 0x6C
+  private KartVisualSettingsDefinition.KartShadingParams _hitInvulnShading; // 0x70
+  private KartVisualSettingsDefinition.KartShadingParams _superShieldShading; // 0xB0
+  private float superShieldShadingRampUpTime; // 0xF0
+  private KartVisualSettingsDefinition.KartShadingParams _normalShieldShading; // 0xF4
+  private float _normalShieldShadingRampUpTime; // 0x134
+  private KartVisualSettingsDefinition.KartSteeringVisualParams _kartSteeringVisualParams; // 0x138
+  // Properties
+  public float WheelRotationSpeedFactor { get; }
+  public float WheelVerticalMaxOffset { get; }
+  public KartVisualSettingsDefinition.KartWheelAngleVisualParams WheelAngleVisualParameters { get; }
+  public float KartVisualOffsetSpeedLerpRatio { get; }
+  public float KartVisualMaxYOffset { get; }
+  public float KartVisualAnimationSideSneerCooldown { get; }
+  public float KartVisualAnimationOvertakingCooldown { get; }
+  public float KartVisualAnimationOvertakenCooldown { get; }
+  public float MaxLandingForceVerticalVelocity { get; }
+  public KartVisualSettingsDefinition.KartShadingParams HitInvulnShading { get; }
+  public KartVisualSettingsDefinition.KartShadingParams SuperShieldShading { get; }
+  public KartVisualSettingsDefinition.KartShadingParams NormalShieldShading { get; }
+  public float SuperShieldShadingRampUpTime { get; }
+  public float NormalShieldShadingRampUpTime { get; }
+  public KartVisualSettingsDefinition.KartSteeringVisualParams KartSteeringVisualParameters { get; }
+  // Methods
+  public float get_WheelRotationSpeedFactor() { }
+  public float get_WheelVerticalMaxOffset() { }
+  public KartVisualSettingsDefinition.KartWheelAngleVisualParams get_WheelAngleVisualParameters() { }
+  public float get_KartVisualOffsetSpeedLerpRatio() { }
+  public float get_KartVisualMaxYOffset() { }
+  public float get_KartVisualAnimationSideSneerCooldown() { }
+  public float get_KartVisualAnimationOvertakingCooldown() { }
+  public float get_KartVisualAnimationOvertakenCooldown() { }
+  public float get_MaxLandingForceVerticalVelocity() { }
+  public KartVisualSettingsDefinition.KartShadingParams get_HitInvulnShading() { }
+  public KartVisualSettingsDefinition.KartShadingParams get_SuperShieldShading() { }
+  public KartVisualSettingsDefinition.KartShadingParams get_NormalShieldShading() { }
+  public float get_SuperShieldShadingRampUpTime() { }
+  public float get_NormalShieldShadingRampUpTime() { }
+  public KartVisualSettingsDefinition.KartSteeringVisualParams get_KartSteeringVisualParameters() { }
+  public Color GetWheelSmokeTrailColor(in AestheticSurfaceType surfaceType) { }
+  public void .ctor() { }
+=============== KartFollowCamera ================
+  // Namespace: Atlas.Gameplay.Kart
+  public class KartFollowCamera // TypeDefIndex: 9929
+  // Fields
+  private KartFollowCameraConfig _config; // 0x10
+  private VirtualCamera _virtualFollowCamera; // 0x18
+  private Transform _virtualFollowCameraTransform; // 0x20
+  private KartPhysics _kartPhysics; // 0x28
+  private Transform _kartTransform; // 0x30
+  private bool _isTracking; // 0x38
+  private FollowCameraParams _currentParams; // 0x3C
+  private float _currentYaw; // 0xA4
+  private Vector3 _currentGroundNormal; // 0xA8
+  private Vector3 _camPosition; // 0xB4
+  private Quaternion _camRotation; // 0xC0
+  private float _collisionCooldownTimer; // 0xD0
+  private bool _reverseAtCollision; // 0xD4
+  private float _followTargetYawOffset; // 0xD8
+  private float _kartSpeedRatio; // 0xDC
+  private Transform <FollowTarget>k__BackingField; // 0xE0
+  private static readonly ProfilerMarker FixedUpdateProfilerMarker; // 0x0
+  // Properties
+  public Transform FollowTarget { get; set; }
+  public VirtualCamera VirtualFollowCamera { get; }
+  private bool IsReversing { get; }
+  // Methods
+  public Transform get_FollowTarget() { }
+  public void set_FollowTarget(Transform value) { }
+  public VirtualCamera get_VirtualFollowCamera() { }
+  private bool get_IsReversing() { }
+  public void Init(KartFollowCameraConfig config, Camera camera, VirtualCamera virtualFollowCamera) { }
+  public void DeInit() { }
+  public void StartTracking() { }
+  public void StopTracking() { }
+  public void SetTarget(KartPhysics kartPhysics) { }
+  public void LateUpdate(IUpdateParams updateParams) { }
+  private float CalculateDelayedAngle(float currentAngle, float newAngle, float delay) { }
+  private void UpdateCamera() { }
+  private void UpdateFollowTargetYawOffset() { }
+  private float GetSpeedInterpolatedValue(in Vector2 value) { }
+  public void .ctor() { }
+  private static void .cctor() { }
+=============== BattleKartAI ================
+  // Namespace: Atlas.Gameplay.Kart
+  public class BattleKartAI : KartAI // TypeDefIndex: 9936
+  // Fields
+  public const int MaxNumPathCorners = 50;
+  public const int NumTriesToGetTargetPoint = 5;
+  public const int IndexValueListCapacity = 3;
+  private BattleKartAIDefinition _battleKartAIDefinition; // 0x60
+  private BattleAIMapBoundsBehaviour _battleAiMapBoundsBehaviour; // 0x68
+  private NavMeshPath _path; // 0x70
+  private int _cornersNum; // 0x78
+  private float3 _targetPoint; // 0x7C
+  private float3 _lookAheadPoint; // 0x88
+  private Transform _trackingTarget; // 0x98
+  private PickupBox _trackingBox; // 0xA0
+  private float _refreshPathTimer; // 0xA8
+  private int _invalidPathCount; // 0xAC
+  private int _pathIndex; // 0xB0
+  private float _wasInAirTimer; // 0xB4
+  private BattleKartNavState _currentNavState; // 0xB8
+  private const float _maxSamplePositionDistance = 50;
+  private const float _pickupReachedDistTolerance = 5;
+  private float _targetReachedDistToleranceSq; // 0xBC
+  private float _pickupReachedDistToleranceSq; // 0xC0
+  private float _steerThresholdMin; // 0xC4
+  private float _steerThresholdMax; // 0xC8
+  private float _driftThreshold; // 0xCC
+  private float _driftMaxSteerThreshold; // 0xD0
+  private float _steerDelta; // 0xD4
+  private float _minDistToNextTargetSq; // 0xD8
+  private int _prevPosAreaIndex; // 0xDC
+  private int _currentPosAreaIndex; // 0xE0
+  private int _prevTargetAreaIndex; // 0xE4
+  private int _currentTargetAreaIndex; // 0xE8
+  private bool _jobInited; // 0xEC
+  private BattleAIComputeJob _battleAIComputeJob; // 0xF0
+  private NativeArray<float4> _computeJobResult; // 0x148
+  private NativeArray<float4> _processedPathCorners; // 0x158
+  private NativeArray<float4> _initialPathCorners; // 0x168
+  private NativeArray<int> _processedPathLength; // 0x178
+  private BattleAIProcessPathJob _battleAiProcessPathJob; // 0x188
+  private List<int> _tempTargetAreasIndex; // 0x1D0
+  private float _stuckAITimer; // 0x1D8
+  private float3 _prevRigidBodyPos; // 0x1DC
+  private List<BattleKartAI.IndexValuePair> _indexValueList; // 0x1E8
+  // Properties
+  public NativeArray<float4> ProcessedPathCorners { get; }
+  public int CornersNum { get; }
+  public float3 LookAheadPoint { get; }
+  public int PathIndex { get; }
+  public int CurrentPosAreaIndex { get; }
+  public float MinDistToNextTargetSq { get; set; }
+  // Methods
+  public NativeArray<float4> get_ProcessedPathCorners() { }
+  public int get_CornersNum() { }
+  public float3 get_LookAheadPoint() { }
+  public int get_PathIndex() { }
+  public int get_CurrentPosAreaIndex() { }
+  public override Definition GetKartAIDefinition() { }
+  public void Init(KartComposite kartComposite, GameContextBase gameContext, BattleKartAIDefinition battleKartAiDefinition, bool performHopRaycastThisFrame) { }
+  public override void PostInit() { }
+  public override void OnFinishGame() { }
+  public void InitJob() { }
+  public void DeInitJob() { }
+  public override void DeInit() { }
+  public override void Update(IUpdateParams updateParams) { }
+  public override void LateUpdate(IUpdateParams updateParams) { }
+  protected override void UpdateTimers(IUpdateParams updateParams) { }
+  protected void UpdateStuckAI(IUpdateParams updateParams) { }
+  protected void UpdateAreaIndex() { }
+  public override void OnResetPosition() { }
+  protected void ApplyNavigationSteering(IUpdateParams updateParams) { }
+  protected void ComputeLookAhead() { }
+  protected void NextNavStateAndRefreshTarget() { }
+  protected void UpdateCurrentNavState() { }
+  protected void NextNavState() { }
+  protected void SetTargetPoint() { }
+  protected void ResetTrackingTargets() { }
+  protected void RandomizeTargetPoint() { }
+  protected void SetTargetToPickup() { }
+  private void PopulatePickupBoxIndexValueList(in List<PickupBox> pickupBoxList, in List<int> filterAreaIndexList) { }
+  protected void SetTargetToOtherKart() { }
+  private void PopulateOtherKartIndexValueList(in List<KartComposite> kartCompList, in List<int> filterAreaIndexList) { }
+  protected void TryGetPath() { }
+  protected float EvaluateWeight(Vector3 ownPos, Vector3 ownForward, Vector3 targetPos, float value, BattleKartAIDefinition.HeuristicWeights weights) { }
+  public float get_MinDistToNextTargetSq() { }
+  public void set_MinDistToNextTargetSq(float value) { }
+  public void .ctor() { }
+=============== KartAI ================
+  // Namespace: Atlas.Gameplay.Kart
+  public abstract class KartAI // TypeDefIndex: 9940
+  // Fields
+  public const int ChanceMultiplier = 100;
+  public const int MaxRoll = 10000;
+  protected KartAIInputData _inputData; // 0x10
+  protected KartAIInputData _prevInputData; // 0x20
+  protected GameContextBase _gameContext; // 0x30
+  protected KartComposite _kartComposite; // 0x38
+  protected float _useUsableInternalTimer; // 0x40
+  protected bool _performHopRaycast; // 0x44
+  protected float _enableBoostUsableTimer; // 0x48
+  protected bool _wasInHopBoostTrigger; // 0x4C
+  protected float3 _normalizedDirToNavTarget; // 0x50
+  protected static readonly ProfilerMarker UpdateProfilerMarker; // 0x0
+  protected static readonly ProfilerMarker UpdateSpeedMod; // 0x8
+  private static readonly ProfilerMarker UpdateUseUsableProfilerMarker; // 0x10
+  private static readonly ProfilerMarker ApplyHoppingProfilerMaker; // 0x18
+  private static readonly ProfilerMarker ApplyHoppingUsablesProfilerMaker; // 0x20
+  // Properties
+  public KartAIInputData InputData { get; }
+  // Methods
+  public KartAIInputData get_InputData() { }
+  public abstract Definition GetKartAIDefinition();
+  public virtual void Init(KartComposite kartComposite, GameContextBase gameContext, bool performHopRaycastThisFrame) { }
+  public virtual void PostInit() { }
+  public virtual void DeInit() { }
+  public abstract void Update(IUpdateParams updateParams);
+  public abstract void LateUpdate(IUpdateParams updateParams);
+  public virtual void OnFinishGame() { }
+  public virtual void OnResetPosition() { }
+  protected virtual void UpdateTimers(IUpdateParams updateParams) { }
+  protected void UpdateUseUsable(IUpdateParams updateParams, KartAIUsablesParameters usableParams) { }
+  protected void TryFireUsable(KartAIUsablesParameters usableParams) { }
+  protected void ApplyHopping() { }
+  protected void TryHopBoost(float hopBoostProbability) { }
+  protected void ApplyHoppingUsables(KartAIUsablesParameters usableParams) { }
+  protected void TryHopOverRicochet(KartAIUsablesParameters usableParams, ActorManager actorManager) { }
+  protected void TryHopOverTurd(KartAIUsablesParameters usableParams, ActorManager actorManager) { }
+  protected bool PassRoll(float chance) { }
+  protected int GetRoll() { }
+  protected void .ctor() { }
+  private static void .cctor() { }
+=============== RaceKartAI ================
+  // Namespace: Atlas.Gameplay.Kart
+  public class RaceKartAI : KartAI // TypeDefIndex: 9943
+  // Fields
+  private Action OnLapCompleted; // 0x60
+  private RaceSplineRootBehaviour _raceSplineRootBehaviour; // 0x68
+  private float _crossSectionChangeSign; // 0x70
+  private float _steerThresholdMin; // 0x74
+  private float _steerThresholdMax; // 0x78
+  private float _driftThreshold; // 0x7C
+  private float _driftMaxSteerThreshold; // 0x80
+  private float _currentSpeedMod; // 0x84
+  private bool _isFacingWrongWay; // 0x88
+  private float _wrongWayTimer; // 0x8C
+  private float _stuckAITimer; // 0x90
+  private float _logicFreezeOffTimer; // 0x94
+  private RaceAIUtilityManager _raceAiUtilityManager; // 0x98
+  private RaceKartAIUpdateJobBurstParams _raceKartAIParams; // 0xA0
+  private RaceKartAIUpdateJob _raceKartAIUpdateJob; // 0x158
+  private RaceKartAIDefinition _raceKartAIDefinition; // 0x448
+  private RaceAIGroupCache _staticRaceAIGroup; // 0x450
+  private const float _speedFactorUpdateTime = 0.06666667;
+  private float _speedFactorUpdateTimer; // 0x458
+  private bool _postInited; // 0x45C
+  // Properties
+  public int LapsCompleted { get; }
+  public float2 TrackCoords { get; }
+  public bool HasPassedHalfwayMark { get; }
+  public int PolylineIndex { get; }
+  public bool IsFacingWrongWay { get; }
+  public bool ShowWrongWayIndicator { get; }
+  // Methods
+  public void add_OnLapCompleted(Action value) { }
+  public void remove_OnLapCompleted(Action value) { }
+  public int get_LapsCompleted() { }
+  public float2 get_TrackCoords() { }
+  public bool get_HasPassedHalfwayMark() { }
+  public int get_PolylineIndex() { }
+  public bool get_IsFacingWrongWay() { }
+  public bool get_ShowWrongWayIndicator() { }
+  public override Definition GetKartAIDefinition() { }
+  public void Init(KartComposite kartComposite, GameContextBase gameContext, RaceKartAIDefinition raceKartAiDefinition, RaceAIUtilityManager raceAiUtilityManager, bool performHopRaycastThisFrame, RaceAIGroupCache staticRaceGroup) { }
+  public override void DeInit() { }
+  public override void PostInit() { }
+  public void OverrideLapPositionState(float2 trackCoords, int lapsCompleted, bool hasPassedHalfwayMark) { }
+  public override void OnFinishGame() { }
+  public override void OnResetPosition() { }
+  public void OnTriggerEnterCheckReroute(KartPhysicsTriggerInfo info) { }
+  public void OnTriggerExitCheckReroute(KartPhysicsTriggerInfo info) { }
+  public void SetKartProgressToBeginningOfLap(int lap, bool afterHalfWayMark) { }
+  protected void InitBurstContainers() { }
+  protected void DeInitBurstContainers() { }
+  protected void DebugFixedUpdate() { }
+  public override void Update(IUpdateParams updateParams) { }
+  public override void LateUpdate(IUpdateParams updateParams) { }
+  private void UpdateSpeedFactor(float deltaTime) { }
+  private void UpdateWrongWay(float dt, int lowerIndexPoly, int upperIndexPoly) { }
+  private void PrepareJobUpdate(IUpdateParams updateParams) { }
+  private void RunUpdateJob() { }
+  private void PostUpdateJob() { }
+  protected void CheckStuckAI() { }
+  public void .ctor() { }
+=============== KartComposite ================
+  // Namespace: Atlas.Gameplay.Kart
+  public class KartComposite : IActor, ICollidableOwner, ILightWorldSample // TypeDefIndex: 9947
+  // Fields
+  protected KartPhysics _kartPhysics; // 0x10
+  protected KartRootBehaviour _kartRootBehaviour; // 0x18
+  protected KartPhysicsInput _kartPhysicsInput; // 0x20
+  protected KartVisualComposite _kartVisualComposite; // 0x28
+  protected KartVisualAnimation _kartVisualAnimation; // 0x30
+  protected KartUsableManager _kartUsableManager; // 0x38
+  private KartVisualSettingsDefinition _kartVisualSettingsDefinition; // 0x40
+  protected NetworkPlayer _networkPlayer; // 0x48
+  protected KartAI _KartAI; // 0x68
+  protected KartAudio _kartAudio; // 0x70
+  protected GameContextBase _gameContext; // 0x78
+  protected Replicator _replicator; // 0x80
+  protected NetworkResultsUpdater _networkResultsUpdater; // 0x88
+  protected GameContextPlayer _gameContextPlayer; // 0x90
+  protected float _lapProgress; // 0x98
+  protected int _kartManagerIndex; // 0x9C
+  private int _cachedFinishPosition; // 0xA0
+  private int _spawnIndex; // 0xA4
+  private bool _lastDriftButtonState; // 0xA8
+  private KartVisualSettingsDefinition.KartShadingParams _currentKartShadingParams; // 0xAC
+  private float _currentShadingBlend; // 0xEC
+  private const float SinPeriod = 6.2831855;
+  private const int _networkHopBitOffset = 16;
+  private const int _networkHopBoostBitOffset = 24;
+  private const int _networkRespawnBitOffset = 32;
+  private const int _networkSteeringWheelBitOffset = 40;
+  private bool _enableRespawns; // 0xF0
+  private float _kartToCameraDistance; // 0xF4
+  private PortalVFXBehaviour _activePortal; // 0xF8
+  private float _activePortalTime; // 0x100
+  private static readonly ProfilerMarker EarlyUpdateProfilerMarker; // 0x0
+  private static readonly ProfilerMarker FixedUpdateProfilerMarker; // 0x8
+  private static readonly ProfilerMarker PreFixedUpdateProfilerMarker; // 0x10
+  private static readonly ProfilerMarker PostFixedUpdateProfilerMarker; // 0x18
+  private static readonly ProfilerMarker LateUpdateProfilerMarker; // 0x20
+  private static readonly ProfilerMarker UpdateProfilerMarker; // 0x28
+  // Properties
+  public GameObject KartPhysicsRootObject { get; }
+  public KartPhysics KartPhysics { get; }
+  public KartRootBehaviour KartRootBehaviour { get; }
+  public KartPhysicsInput KartPhysicsInput { get; }
+  public KartVisualComposite KartVisualComposite { get; }
+  public KartVisualAnimation KartVisualAnimation { get; }
+  public KartUsableManager KartUsableManager { get; }
+  public Replicator Replicator { get; }
+  public NetworkPlayer NetworkPlayer { get; }
+  public NetworkVisualState NetworkVisualState { get; }
+  public bool IsLocalPlayerInput { get; }
+  public KartAI KartAi { get; }
+  public KartAudio KartAudio { get; }
+  public GameContextBase GameContext { get; }
+  public bool IsRespawning { get; }
+  public int KartManagerIndex { get; }
+  public float CurrentShadingBlend { get; }
+  public float KartToCameraDistance { get; }
+  public LightVolumeParams.CelShadingParams CurrentShadingParams { get; }
+  public bool IsAI { get; }
+  public int SpawnIndex { get; set; }
+  public GameContextPlayer GameContextPlayer { get; set; }
+  public bool IsFrontEndKart { get; }
+  // Methods
+  public GameObject get_KartPhysicsRootObject() { }
+  public KartPhysics get_KartPhysics() { }
+  public KartRootBehaviour get_KartRootBehaviour() { }
+  public KartPhysicsInput get_KartPhysicsInput() { }
+  public KartVisualComposite get_KartVisualComposite() { }
+  public KartVisualAnimation get_KartVisualAnimation() { }
+  public KartUsableManager get_KartUsableManager() { }
+  public Replicator get_Replicator() { }
+  public NetworkPlayer get_NetworkPlayer() { }
+  public NetworkVisualState get_NetworkVisualState() { }
+  public bool get_IsLocalPlayerInput() { }
+  public KartAI get_KartAi() { }
+  public KartAudio get_KartAudio() { }
+  public GameContextBase get_GameContext() { }
+  public bool get_IsRespawning() { }
+  public int get_KartManagerIndex() { }
+  public float get_CurrentShadingBlend() { }
+  public float get_KartToCameraDistance() { }
+  public LightVolumeParams.CelShadingParams get_CurrentShadingParams() { }
+  public bool get_IsAI() { }
+  public int get_SpawnIndex() { }
+  public void set_SpawnIndex(int value) { }
+  public GameContextPlayer get_GameContextPlayer() { }
+  public void set_GameContextPlayer(GameContextPlayer value) { }
+  public void Init(KartRootBehaviour kartPhysicsRootBehaviour, KartPhysicsInput kartPhysicsInput, KartPhysics kartPhysics, KartVisualComposite kartVisualComposite, KartVisualAnimation kartVisualAnimation, KartUsableManager kartUsableManager, Nullable<NetworkPlayer> networkPlayer, KartAI kartAi, GameContextBase gameContext, KartAudio kartAudio, KartInputType inputType, KartVisualSettingsDefinition kartVisualSettingsDefinition) { }
+  public void PostInit(int kartManagerIndex, PostProcessingEffectBehaviour postProcessingEffectBehaviour) { }
+  public void DeInit() { }
+  public void StartKartAudio(KartAudio.EngineType type) { }
+  public void PreFixedUpdate(IUpdateParams updateParams) { }
+  public void FixedUpdate(IUpdateParams updateParams) { }
+  public void PostFixedUpdate(IUpdateParams updateParams) { }
+  public void EarlyUpdate(IUpdateParams updateParams) { }
+  public void Update(IUpdateParams updateParams) { }
+  public float4 GetLightWorldPosition() { }
+  private void UpdateShading(float time) { }
+  private void SetCurrentBlendAmount(float time, float currentShadingBlendTime) { }
+  private void PerformMapBoundsCheckUpdate() { }
+  public void LateUpdate(IUpdateParams updateParams) { }
+  public void EnableRespawns(bool b) { }
+  public void InvokeRespawn(Vector3 position, Quaternion rotation, KartComposite.InvokeRespawnReason reason, float portalDelay = -1) { }
+  public NetworkCar GetAsNetworkCar() { }
+  public void SetToAiIfLocalAi(NetworkPlayer player) { }
+  public void SetKartInFrontEnd() { }
+  public bool get_IsFrontEndKart() { }
+  private void RemoveActiveUsables() { }
+  public bool OnUsableHit(KartTriggerEffectParameters triggerEffectParameters, UsableDefinition usable, KartComposite fromKart, Vector3 triggerPosition) { }
+  public void OnHitOtherKartWithUsable(Transform hitTransform, UsableDefinition usableDefinition) { }
+  public void OnUsableHoppedOver(UsableType usableType) { }
+  public void OnCollisionEnter(Collision collision) { }
+  public void OnCollisionStay(Collision collision) { }
+  public void OnCollisionExit(Collision collision) { }
+  public void OnTriggerEnter(Collider collider) { }
+  public void OnTriggerStay(Collider collider) { }
+  public void OnTriggerExit(Collider collider) { }
+  public void OnUseShield(ShieldUsable shieldUseable) { }
+  public void OnFinishGameResultUpdated(NetworkResultsStanding s) { }
+  public void OnUseBoost(float duration, float speedOffset, float boostRatio, bool useVfx = True) { }
+  public void OnSpinOut() { }
+  public void ClearSpeedLimitEffects() { }
+  public void SetNetworkVisuals(NetworkVisualState visuals) { }
+  public void SetKartToCameraDistance(float distance) { }
+  private PortalVFXBehaviour GetPortal() { }
+  private NetworkVisualState GetNetworkVisuals() { }
+  private void StartTransition() { }
+  private void EndTransition() { }
+  private void StartPortalExit() { }
+  private void EndPortalExit() { }
+  public void .ctor() { }
+  private static void .cctor() { }
+=============== KartCompositeFactory ================
+  // Namespace: Atlas.Gameplay.Kart
+  public class KartCompositeFactory // TypeDefIndex: 9954
+  // Fields
+  public const string DefaultKartHandlingDefinitionID = "KartPhysicsHandlingDefault";
+  public const string BattleKartHandlingDefinitionID = "KartPhysicsHandlingBattle";
+  public const string KartHandlingRaceAIDefaultDefinitionID = "KartPhysicsHandlingRaceAI";
+  public const string KartVisualSettingsDefinitionID = "KartVisualSettingsDefault";
+  public const string FollowCameraAssetPath = "Common/Prefabs/P_KartFollowCamera.prefab";
+  public const string KartRootPath = "Common/Prefabs/P_KART_ROOT.prefab";
+  private AssetManager _assetManager; // 0x10
+  private AtlasDefinitions _atlasDefinitions; // 0x18
+  private KartInputManager _kartInputManager; // 0x20
+  private CameraManager _cameraManager; // 0x28
+  private PauseManager _pauseManager; // 0x30
+  private SaveManager _saveManager; // 0x38
+  private UsableManager _usableManager; // 0x40
+  private AtlasShaders _atlasShaders; // 0x48
+  private Network _network; // 0x50
+  private NetworkIdentifiers _networkIdentifiers; // 0x58
+  private KartCompositeFactory.SpawnLocation[] _spawnLocations; // 0x60
+  private List<KartCompositeFactory.PlayerLoadoutSet> _playerLoadoutSets; // 0x68
+  private List<AssetManagerHandle> _assetManagerHandles; // 0x70
+  private RaceAIUtilityManager _raceAiUtilityManager; // 0x78
+  private KartDefinition _kart; // 0x80
+  private GameObject _kartRootPrefab; // 0x88
+  private int _kartsInited; // 0x90
+  private Queue<DefinitionID> _leagueCharacterIDs; // 0x98
+  private DefinitionID _playerIDCharacterID; // 0xA0
+  // Methods
+  public IEnumerator Init(DependencyManager dependencyManager) { }
+  public void DeInit() { }
+  public void RequestLoadKarts(Transform[] spawnLocations, GameContextInfoBase gameContextInfoBase) { }
+  public IEnumerator WaitOnLoad() { }
+  public void CreateRequestedKartComposites(List<KartComposite> outputList, DefinitionID kartAIHandlingID, DefinitionID kartAIDefinitionID, GameContextBase gameContext) { }
+  public void OnDeInitContext() { }
+  public void ReleaseHandles() { }
+  public KartComposite CreateFrontEndKartComposite() { }
+  private List<KartCompositeFactory.NetworkKartLoadout> CreateNetworkKartLoadouts(GameContextInfoBase gameContextInfoBase, List<NetworkPlayer> networkPlayers) { }
+  private KartComposite CreateInGameKartComposite(KartCompositeFactory.PlayerLoadoutSet set, KartPhysicsHandling kartHandling, GameContextBase gameContext, KartVisualSettingsDefinition kartVisualSettings, DefinitionID KartAiDefinitionID) { }
+  private KartComposite InitialiseKartCompositeCommon(KartComposite kartComposite, KartRootBehaviour kartRootBehaviour, KartVisualComposite kartVisual, KartPhysicsHandling kartHandling, KartInputType kartInputType = 0, Nullable<NetworkPlayer> netPlayer, KartUsableManager kartUsableManager, GameContextBase gameContext, KartAI kartAI, KartVisualSettingsDefinition kartVisualSettingsDefinition) { }
+  private KartPhysicsHandling CreateKartPhysicsHandling(DefinitionID kartAIHandlingID, GameContextBase context, bool isAI = False) { }
+  private KartAI CreateAIForGameContextName(GameContextBase gameContext, KartComposite kartComposite, DefinitionID KartAIDefinitionID, DefinitionID characterID, bool isBaseCharacter) { }
+  private bool GetLoadedAssetOrLogError(AssetManagerHandle handle, DefinitionID defId, out GameObject prefab) { }
+  private bool GetLoadedAssetOptional(AssetManagerHandle handle, DefinitionID defId, out GameObject prefab) { }
+  private int GetSpawnIndexBySyncId(NetworkPlayer currentPlayer, List<NetworkPlayer> sortedPlayers, bool isMultiplayer, int singlePlayerStartPosIndex = -1) { }
+  private int OverwriteSpawnIndexFromNetwork(int spawnIndexGiven, NetworkPlayer player, List<NetworkSpawnPosition> positions) { }
+  private DefinitionID GetNextLeagueCharacterID() { }
+  private void SetupLeagueCharacterQueue() { }
+  private DefinitionID GetAlternateCharacterID(DefinitionID characterID) { }
+  public void .ctor() { }
+=============== KartManager ================
+  // Namespace: Atlas.Gameplay.Kart
+  public class KartManager // TypeDefIndex: 9960
+  // Fields
+  private List<KartComposite> _loadedKarts; // 0x10
+  private KartCompositeFactory _kartCompositeFactory; // 0x18
+  private GameContextBase _gameContextBase; // 0x20
+  private ActorManager _actorManager; // 0x28
+  private AtlasQualitySettings _atlasQualitySettings; // 0x30
+  private LightWorld _lightWorld; // 0x38
+  private CameraManager _cameraManager; // 0x40
+  private KartComposite _localPlayerKartComposite; // 0x48
+  private NetworkResultsUpdater _networkResultsUpdater; // 0x50
+  private AtlasAudioManager _audioManager; // 0x58
+  private readonly float _sideFrontCosFoV; // 0x60
+  private readonly float _sideBackCosFoV; // 0x64
+  private readonly float _halfFrontCosFoV; // 0x68
+  private readonly float _velocitySimThreshold; // 0x6C
+  private KartManager.SideOnKartData[][] _kartSideOnTimeRelationships; // 0x70
+  private const float _sideSneerTriggerTime = 2;
+  private const float _animSpeedThreshold = 24;
+  private const float _overtakingSpeedThreshold = 10;
+  private const float _animDistanceThreshold = 5;
+  private const int _kartNumAnimLimit = 2;
+  private NativeArray<float4> _kartPositions; // 0x78
+  private NativeArray<float> _kartDistanceValues; // 0x88
+  private NativeArray<float> _kartToCameraDistanceValues; // 0x98
+  private KartPhysicsFixedUpdateAllJob _kartsFixedUpdateJob; // 0xA8
+  private int _kartsFixedUpdatePrepared; // 0x128
+  // Properties
+  public List<KartComposite> LoadedKarts { get; }
+  public KartComposite LocalPlayerKartComposite { get; }
+  public KartPhysicsFixedUpdateAllJob FixedUpdateAllJob { get; }
+  // Methods
+  public List<KartComposite> get_LoadedKarts() { }
+  public KartComposite get_LocalPlayerKartComposite() { }
+  public ref KartPhysicsFixedUpdateAllJob get_FixedUpdateAllJob() { }
+  public void Init(KartCompositeFactory kartCompositeFactory, GameContextBase gameContextBase, LightWorld lightWorld, DependencyManager dependencyManager) { }
+  public void JobRegistered(int kartIndex, bool run) { }
+  public void FixedUpdateKartJobRun() { }
+  public void DeInit() { }
+  public void RequestLoadKarts(Transform[] spawnLocations) { }
+  public void Update(IUpdateParams updateParams) { }
+  public void PreLateUpdate(IUpdateParams updateParams) { }
+  public IEnumerator WaitOnLoad() { }
+  public void InitKarts(DefinitionID kartAIHandlingID, DefinitionID kartAIDefinitionID, bool enableKartObjectOnSpawn = True) { }
+  public void PostInitKarts(NetworkResultsUpdater networkResultsUpdater, PostProcessingEffectBehaviour postProcessingEffectBehaviour) { }
+  public float GetKartToKartDistance(KartComposite kart1, KartComposite kart2) { }
+  public float GetKartToKartDistance(int kartManagerIndex1, int kartManagerIndex2) { }
+  public void UnloadKarts() { }
+  public void FreezeAllKarts(bool freeze) { }
+  public void FreezeKartByNetworkPlayer(bool freeze, NetworkPlayer networkPlayer) { }
+  public void SetActiveKartVisuals(bool active) { }
+  public void SetInputTypeByNetworkPlayer(KartInputType inputType, NetworkPlayer networkPlayer) { }
+  public static int GetLocalPlayerIndex(List<KartComposite> playerList) { }
+  private void InitKartSideOnTimeRelationships() { }
+  private void DeInitKartSideOnTimeRelationships() { }
+  private void UpdateDistanceMatrix() { }
+  private void UpdateKartCameraDistance() { }
+  private void UpdateContextualEvents(float deltaTime) { }
+  private bool CanPlayOvertakeAnimations(KartComposite kart, KartComposite compareTo, float timeSpentBySide) { }
+  private void ResetAllKartSideOnTimePairings(ref KartManager.SideOnKartData[] kartSideOnTimeRelationship) { }
+  private void ApplyVFXSettings(string settingName) { }
+  private void ApplyOutlineSettings(string settingName) { }
+  private void ApplyDebugSettings(string settingName) { }
+  public void .ctor() { }
+=============== KartUsableManager ================
+  // Namespace: Atlas.Gameplay.Kart
+  public class KartUsableManager // TypeDefIndex: 9968
+  // Fields
+  private NetworkSessionTime _prevNetworkTime; // 0x10
+  private int <CurrentGroupId>k__BackingField; // 0x28
+  private AtlasDefinitions _definitions; // 0x30
+  private UsableManager _usableManager; // 0x38
+  private PauseManager _pauseManager; // 0x40
+  private Network _network; // 0x48
+  private NetworkIdentifiers _networkIdentifiers; // 0x50
+  private KartComposite _kartComposite; // 0x58
+  private bool _useFlag; // 0x60
+  private GameContextBase _context; // 0x68
+  private KartUsableManager.UsableStatus _currentlyHeldStatus; // 0x70
+  private DefinitionID _shuffledUsableDefinitionID; // 0xA0
+  private int _shuffleTimer; // 0xA8
+  private int _shuffleGroupId; // 0xAC
+  private int _shuffleDuration; // 0xB0
+  private int _equippingTimer; // 0xB4
+  private int _activatingTimer; // 0xB8
+  private int _reequipTimer; // 0xBC
+  private Dictionary<int, KartUsableManager.CommandsReceived> _usableGroupHistory; // 0xC0
+  private bool _ignoreUseCount; // 0xC8
+  // Properties
+  public int CurrentGroupId { get; set; }
+  public int UsesRemaining { get; }
+  public Usable CurHeldUsable { get; }
+  public bool HasUsableEquipped { get; }
+  public bool CanStartUseLocal { get; }
+  public bool IsEquipping { get; }
+  public bool IsActivating { get; }
+  public bool IsShuffling { get; }
+  public bool HasUsableEquippedOrShuffling { get; }
+  public bool IsReEquipping { get; }
+  public bool IgnoreUseCount { get; set; }
+  // Methods
+  public int get_CurrentGroupId() { }
+  private void set_CurrentGroupId(int value) { }
+  public int get_UsesRemaining() { }
+  public Usable get_CurHeldUsable() { }
+  public bool get_HasUsableEquipped() { }
+  public bool get_CanStartUseLocal() { }
+  public bool get_IsEquipping() { }
+  public bool get_IsActivating() { }
+  public bool get_IsShuffling() { }
+  public bool get_HasUsableEquippedOrShuffling() { }
+  public bool get_IsReEquipping() { }
+  public bool get_IgnoreUseCount() { }
+  public void set_IgnoreUseCount(bool value) { }
+  private int IncrementGroupID() { }
+  public void Init(AtlasDefinitions definitions, UsableManager usableManager, PauseManager pauseManager, KartComposite kartComposite, GameContextBase context, Network network, NetworkIdentifiers networkIdentifiers) { }
+  public void DeInit() { }
+  public void Update(IUpdateParams updateParams) { }
+  private void UpdateTimers() { }
+  public void StartShuffleLocal(DefinitionID definitionID) { }
+  public void UpdateShuffleData(DefinitionID definitionID) { }
+  private bool HasUsesRemaining(DefinitionID definitionID) { }
+  private bool CanEquipLocal() { }
+  private KartUsableManager.KartUsableCommand CreateEquipCommand(int groupId, UsableDefinition usableDef) { }
+  public void ForceEquipLocal(DefinitionID definitionID) { }
+  private void StartEquipLocal(DefinitionID definitionID) { }
+  public void ConsumeLocal() { }
+  public void StartUseLocal() { }
+  public void UnEquipLocal(bool unEquipImmediately = False) { }
+  private void AddNetworkUsableCommand(KartUsableManager.KartUsableCommand command, UsableType type = 0, bool execute = True) { }
+  public void MigrationForceEquip(DefinitionID definition, int usesLeft, NetworkSessionTime time) { }
+  public void ExecuteCommand(KartUsableManager.KartUsableCommand command) { }
+  private void ReEquip() { }
+  private void EquipUsable(KartUsableManager.KartUsableCommand command, bool equipImmediate = False) { }
+  private Usable SpawnUsable(KartUsableManager.UsableStatus status) { }
+  private void StartUse(KartUsableManager.KartUsableCommand command) { }
+  private void Consume(KartUsableManager.KartUsableCommand command) { }
+  private void SpawnAndUseImmediate(KartUsableManager.KartUsableCommand command) { }
+  private void FinishUse() { }
+  private void CancelShuffle() { }
+  private void UnEquip(KartUsableManager.KartUsableCommand command, bool immediate = False) { }
+  private void AttachToHandVisuals(Usable toHold) { }
+  private void RegisterStartUseReceived(KartUsableManager.KartUsableCommand command) { }
+  private int GetUsesLeft(int usableGroupID, int numberOfUses) { }
+  private void OnHostMigrationStarted(bool isHost) { }
+  private string CommandToString(KartUsableManager.KartUsableCommand command) { }
+  public void .ctor() { }
+=============== KartVisualAnimation ================
+  // Namespace: Atlas.Gameplay.Kart
+  public class KartVisualAnimation // TypeDefIndex: 9969
+  // Fields
+  public const string BoostSplatID = "BoostSplash";
+  private const float ImpactTimeBetweenAnimations = 0.75;
+  private const float ImpactMinimumVisualForce = 0.3;
+  private const float ImpactMinimumForceToPlayAnimation = 15;
+  private const float ImpactMaximumForceToPlayAnimation = 25;
+  private const float IncomingCooldownTime = 4;
+  private const float SatelliteVFXTime = 2.5;
+  private KartComposite _kartComposite; // 0x10
+  private CameraManager _cameraManager; // 0x18
+  private KartAudio _kartAudio; // 0x20
+  private KartVisualComposite _kartVisualComposite; // 0x28
+  private KartVisualBehaviour _kartVisualBehaviour; // 0x30
+  private CharacterVisualBehaviour _characterVisualBehaviour; // 0x38
+  private KartPhysics _kartPhysics; // 0x40
+  private KartVisualSettingsDefinition _kartVisualSettingsDefinition; // 0x48
+  private PostProcessingEffectBehaviour _postProcessingEffectBehaviour; // 0x50
+  private bool _driftEnabled; // 0x58
+  private bool _kickupEnabled; // 0x59
+  private bool _tyreSmokeEnabled; // 0x5A
+  private bool _forceGliderOn; // 0x5B
+  private bool _forceBoostersOn; // 0x5C
+  private DriftBoostType _currentDriftState; // 0x60
+  private bool _wasHitLastFrame; // 0x64
+  private bool _wasInvulnLastFrame; // 0x65
+  private Vector3 _kartVisualRootLocalPos; // 0x68
+  private float _timeSinceLastImpact; // 0x74
+  private float _incomingCooldownTimer; // 0x78
+  private float _sideSneerCooldownTimer; // 0x7C
+  private float _overtakenCooldownTimer; // 0x80
+  private float _overtakingCooldownTimer; // 0x84
+  private float _triggerStartLineAnimationTimer; // 0x88
+  private float _satelliteHitVFXTimer; // 0x8C
+  private float _laserWheelVFXTimer; // 0x90
+  private float _hopBoostSuccessVFXTimer; // 0x94
+  private bool _wasFlying; // 0x98
+  private float _landForce; // 0x9C
+  private bool _wasBoosting; // 0xA0
+  private byte _networkHopCounter; // 0xA1
+  private byte _networkHopBoostCounter; // 0xA2
+  private byte _networkRespawnCounter; // 0xA3
+  private float _networkSteeringWheel; // 0xA4
+  private bool _networkHitInvuln; // 0xA8
+  // Properties
+  public CharacterVisualBehaviour CharacterVisualBehaviour { get; }
+  public bool DriftEnabled { set; }
+  public bool KickupEnabled { set; }
+  public bool TyreSmokeEnabled { set; }
+  public bool HitInvuln { get; }
+  // Methods
+  public CharacterVisualBehaviour get_CharacterVisualBehaviour() { }
+  public void set_DriftEnabled(bool value) { }
+  public void set_KickupEnabled(bool value) { }
+  public void set_TyreSmokeEnabled(bool value) { }
+  public bool get_HitInvuln() { }
+  public void Init(KartComposite kartComposite, CameraManager cameraManager, KartVisualSettingsDefinition kartVisualSettingsDefinition, KartAudio kartAudio) { }
+  public void PostInit(PostProcessingEffectBehaviour postProcessingEffectBehaviour) { }
+  public void DeInit() { }
+  public void Update(IUpdateParams updateParams) { }
+  public void SetCharacterVisualBehaviour(CharacterVisualBehaviour characterVisualBehaviour) { }
+  public void SetKartVisualBehaviour(KartVisualBehaviour kartVisualBehaviour) { }
+  public void TriggerSatelliteHitVFX(bool isShield) { }
+  public void TriggerLaserWheelSpark(bool on, float duration) { }
+  public void LateUpdate(IUpdateParams updateParams) { }
+  public void OnHitOtherKartWithUsable(Transform hitTransform, UsableDefinition usableDefinition) { }
+  public void OnHomingProjectileIncoming() { }
+  public void FinishResultsUpdated(int finishingPosition) { }
+  public void SetFinishLineIndexParam(int finishingPosition) { }
+  public void TriggerRandomStartLineAnimation(float delay = 0) { }
+  public void TriggerAutoDriveReaction() { }
+  private static int GetFinishLineIndexParamIdFromFinishingPosition(int finishingPosition) { }
+  public void PlaySideSneer(BaseVisualBehaviour.Side side) { }
+  public void PlayOvertaken() { }
+  public void PlayOvertaking() { }
+  public void UnEquipItem() { }
+  public void PlayItemPickup(bool ignoreItemPickupParam) { }
+  public void PlayItemUse(UsableDefinition.UseType useAnimationType, float timeIntoAnim) { }
+  private void PlayItemTimeCheater() { }
+  private void PlayItemPropane() { }
+  private void PlayItemActivate(float timeIntoAnim) { }
+  public void PlayItemThrowForward(float timeIntoAnim) { }
+  public void PlayItemThrowBackward(float timeIntoAnim) { }
+  public bool TryPlayAnimatorStateOverride(int stateHash, bool needsKartToSucceed = True, bool needsCharacterToSucceed = True) { }
+  public void SetBoostIntensityParameter(float boostIntensity) { }
+  private void OnCollisionEnter(KartPhysicsCollisionInfo other) { }
+  private void OnCollisionExit(KartPhysicsCollisionInfo other) { }
+  public void SetGlidingOverride(bool forceGliding) { }
+  public void SetBoosterOverride(bool boosterOverride) { }
+  public void .ctor() { }
+=============== KartVisualComposite ================
+  // Namespace: Atlas.Gameplay.Kart
+  public class KartVisualComposite // TypeDefIndex: 9970
+  // Fields
+  public const int AnyMaterialId = -1;
+  public const int CharacterMaterialId = 0;
+  public const int KartMaterialId = 1;
+  public const int GliderMaterialId = 2;
+  public const int WheelsMaterialId = 3;
+  public const int AntennaMaterialId = 4;
+  public const int BoostMaterialId = 5;
+  private const string UntaggedTag = "Untagged";
+  private const string DontOverrideTag = "DontOverrideCellShading";
+  private const int InitialMeshRendererMaterialCapacity = 10;
+  private const int InitialMeshRendererCapacity = 10;
+  private const int InitialMaterialCapacity = 2;
+  private const string GreyScaleToonShaderKeyword = "GREYSCALE";
+  private const float GliderRegionId = 8;
+  private const float AntennaRegionId = 10;
+  private const float KartRegionId = 12;
+  private const float CharacterRegionId = 14;
+  private const float WheelsRegionId = 16;
+  private const float BoostRegionId = 16;
+  protected GameObject _kartRootObject; // 0x10
+  protected GameObject _visualCompositeParent; // 0x18
+  private MaterialDuplicator _overridableToonMaterialDuplicator; // 0x20
+  private MaterialDuplicator _toonMaterialDuplicator; // 0x28
+  private RuntimeAnimatorController _originalKartController; // 0x30
+  private List<GameObject> _boostsGameObjects; // 0x38
+  protected GameObject _kartVisual; // 0x40
+  protected GameObject _characterVisual; // 0x48
+  protected GameObject _gliderVisual; // 0x50
+  protected GameObject _antennaVisual; // 0x58
+  protected GameObject _boostDriftVisualLeft; // 0x60
+  protected GameObject _boostDriftVisualRight; // 0x68
+  protected GameObject _boostAccelerationVisualLeft1; // 0x70
+  protected GameObject _boostAccelerationVisualRight1; // 0x78
+  protected GameObject _boostAccelerationVisualLeft2; // 0x80
+  protected GameObject _boostAccelerationVisualRight2; // 0x88
+  protected GameObject _boostAccelerationVisualLeft3; // 0x90
+  protected GameObject _boostAccelerationVisualRight3; // 0x98
+  protected GameObject _wheelFLVisual; // 0xA0
+  protected GameObject _wheelFRVisual; // 0xA8
+  protected GameObject _wheelRLVisual; // 0xB0
+  protected GameObject _wheelRRVisual; // 0xB8
+  protected KartLoadout _currentLoadout; // 0xC0
+  protected AtlasShaders _atlasShaders; // 0x100
+  protected KartVisualBehaviour _kartVisualsBehaviour; // 0x108
+  protected CharacterVisualBehaviour _characterVisualBehaviour; // 0x110
+  protected GliderVisualBehaviour _gliderVisualBehaviour; // 0x118
+  protected AntennaVisualBehaviour _antennaVisualBehaviour; // 0x120
+  protected BoostVisualBehaviour _boostVisualBehaviourLeft; // 0x128
+  protected BoostVisualBehaviour _boostVisualBehaviourRight; // 0x130
+  protected BoostAccelerationVisualBehaviour _boostAccelerationBehaviourLeft1; // 0x138
+  protected BoostAccelerationVisualBehaviour _boostAccelerationBehaviourRight1; // 0x140
+  protected BoostAccelerationVisualBehaviour _boostAccelerationBehaviourLeft2; // 0x148
+  protected BoostAccelerationVisualBehaviour _boostAccelerationBehaviourRight2; // 0x150
+  protected BoostAccelerationVisualBehaviour _boostAccelerationBehaviourLeft3; // 0x158
+  protected BoostAccelerationVisualBehaviour _boostAccelerationBehaviourRight3; // 0x160
+  protected GameObject _boostAccelerationSparks; // 0x168
+  protected WheelVisualBehaviour _wheelFLVisualBehaviour; // 0x170
+  protected WheelVisualBehaviour _wheelFRVisualBehaviour; // 0x178
+  protected WheelVisualBehaviour _wheelRLVisualBehaviour; // 0x180
+  protected WheelVisualBehaviour _wheelRRVisualBehaviour; // 0x188
+  private bool _isFrontEndKart; // 0x190
+  private List<LODGroup> _lodChildren; // 0x198
+  private List<LODGroup> _pendingForcedLODs; // 0x1A0
+  private Vector3 _characterPrefabPosition; // 0x1A8
+  private Quaternion _characterPrefabRotation; // 0x1B4
+  private Vector3 _characterPrefabScale; // 0x1C4
+  // Properties
+  public GameObject CharacterVisual { get; }
+  public GameObject KartVisual { get; }
+  public GameObject GliderVisual { get; }
+  public GameObject AntennaVisual { get; }
+  public GameObject WheelFLVisual { get; }
+  public GameObject WheelFRVisual { get; }
+  public GameObject WheelRLVisual { get; }
+  public GameObject WheelRRVisual { get; }
+  public KartLoadout CurrentKartLoadout { get; }
+  public KartVisualBehaviour KartVisualsBehaviour { get; }
+  public CharacterVisualBehaviour CharacterVisualBehaviour { get; }
+  public GliderVisualBehaviour GliderVisualBehaviour { get; }
+  public AntennaVisualBehaviour AntennaVisualBehaviour { get; }
+  public WheelVisualBehaviour WheelFLVisualBehaviour { get; }
+  public WheelVisualBehaviour WheelFRVisualBehaviour { get; }
+  public WheelVisualBehaviour WheelRLVisualBehaviour { get; }
+  public WheelVisualBehaviour WheelRRVisualBehaviour { get; }
+  public bool IsFrontEndKart { get; }
+  public GameObject KartVisualsRoot { get; }
+  public MaterialDuplicator OverridableToonMaterialDuplicator { get; }
+  public MaterialDuplicator ToonMaterialDuplicator { get; }
+  public float LargestVisualAxisMagnitude { get; }
+  public MaterialDuplicator MaterialDuplicator { get; }
+  // Methods
+  public GameObject get_CharacterVisual() { }
+  public GameObject get_KartVisual() { }
+  public GameObject get_GliderVisual() { }
+  public GameObject get_AntennaVisual() { }
+  public GameObject get_WheelFLVisual() { }
+  public GameObject get_WheelFRVisual() { }
+  public GameObject get_WheelRLVisual() { }
+  public GameObject get_WheelRRVisual() { }
+  public KartLoadout get_CurrentKartLoadout() { }
+  public KartVisualBehaviour get_KartVisualsBehaviour() { }
+  public CharacterVisualBehaviour get_CharacterVisualBehaviour() { }
+  public GliderVisualBehaviour get_GliderVisualBehaviour() { }
+  public AntennaVisualBehaviour get_AntennaVisualBehaviour() { }
+  public WheelVisualBehaviour get_WheelFLVisualBehaviour() { }
+  public WheelVisualBehaviour get_WheelFRVisualBehaviour() { }
+  public WheelVisualBehaviour get_WheelRLVisualBehaviour() { }
+  public WheelVisualBehaviour get_WheelRRVisualBehaviour() { }
+  public bool get_IsFrontEndKart() { }
+  public GameObject get_KartVisualsRoot() { }
+  public MaterialDuplicator get_OverridableToonMaterialDuplicator() { }
+  public MaterialDuplicator get_ToonMaterialDuplicator() { }
+  public float get_LargestVisualAxisMagnitude() { }
+  public MaterialDuplicator get_MaterialDuplicator() { }
+  public void Init(GameObject kartRootObj, GameObject visualCompositeParent, GameObject kartVisualPrefab, GameObject characterPrefab, GameObject gliderPrefab, GameObject antennaPrefab, GameObject frontWheelsPrefab, GameObject rearWheelsPrefab, GameObject boostPrefab, KartLoadout loadout, AtlasShaders atlasShaders) { }
+  public void Init(GameObject kartRootObj, GameObject visualCompositeParent, AtlasShaders atlasShaders) { }
+  public void DeInit() { }
+  public void SetKartInFrontEnd() { }
+  public void SetKart(GameObject kartPrefab) { }
+  public void SetCharacter(GameObject characterPrefab) { }
+  public void SetGlider(GameObject gliderPrefab) { }
+  public void SetFrontWheels(GameObject frontWheelPrefab) { }
+  public void SetRearWheels(GameObject rearWheelPrefab) { }
+  public void SetAntenna(GameObject antennaPrefab) { }
+  public void SetBoost(GameObject boostPrefab) { }
+  public bool HasAntenna() { }
+  private void PostSetKartOrCharacter() { }
+  private void AttachCharacterToKart() { }
+  private void AdjustForSeatingPosition() { }
+  private void ApplyCharacterSpecificKartAnimatorOverride() { }
+  public void SetVisualRootActive(bool active) { }
+  public void SetGreyScale(bool greyScaleEnabled, int materialDuplicatorId) { }
+  public void SetOutlineTextureBias(float mipBias) { }
+  public void SetOutlineTextureBias(int materialDuplicatorId, float mipBias) { }
+  private void SetTextureBias(int textureMaterialParamId, int materialDuplicatorId, float mipBias) { }
+  private void SetRegionId(int materialDuplicatorId, float regionId) { }
+  private void InstantiatePartAndParentTo<TVisualBehaviour>(GameObject prefab, GameObject attachmentPoint, int materialDuplicatorId, float regionId, ref GameObject visualRef, out TVisualBehaviour visualBehaviour) { }
+  private void UnParentPart(GameObject visualRef) { }
+  private void DestroyPart(GameObject visualRef, int materialDuplicatorId) { }
+  private void ParentPartTo(GameObject attachmentPoint, GameObject visualRef) { }
+  public void Update() { }
+  private void SetWheelRotation(Transform wheelVisualTransform, bool isRightHandSide) { }
+  private void DestroyAndNullOut<TVisualBehaviour>(ref GameObject visualObject, ref TVisualBehaviour behaviour) { }
+  private void ToggleKartNonDefaultBoosterVFX(bool toggle) { }
+  public void .ctor() { }
+=============== KartPhysics ================
+  // Namespace: Atlas.Gameplay.Kart
+  public class KartPhysics // TypeDefIndex: 9978
+  // Fields
+  private OnTriggerDelegate OnTriggerEnterDelegate; // 0x10
+  private OnTriggerDelegate OnTriggerExitDelegate; // 0x18
+  private OnCollisionDelegate OnCollisionEnterDelegate; // 0x20
+  private OnCollisionDelegate OnCollisionExitDelegate; // 0x28
+  protected KartRootBehaviour _physicsRootBehaviour; // 0x30
+  protected KartPhysicsSetup _setup; // 0x38
+  protected KartPhysicsHandling _handling; // 0x40
+  protected KartPhysicsInput _input; // 0x48
+  protected GameObject _colliders; // 0x50
+  protected Replicator _replicator; // 0x58
+  private KartPhysicsHandlingModifiersManager _handlingModifiersManager; // 0x60
+  private KartComposite _kartComposite; // 0x68
+  private Rigidbody _rigidBody; // 0x70
+  private KartPhysicsState _state; // 0x78
+  private KartPhysicsConfig _config; // 0x358
+  private Vector3 _resetPosition; // 0x400
+  private Quaternion _resetRotation; // 0x40C
+  private Vector3 _resetVelocity; // 0x41C
+  private bool _reset; // 0x428
+  private bool _intialized; // 0x429
+  private KartVisualSettingsDefinition _kartVisualSettingsDefinition; // 0x430
+  private BurstCompatiblePhysicsHandling _handlingBurst; // 0x438
+  private KartManager _kartManager; // 0x580
+  private NativeArray<DriftBoostLevel> _driftBoostLevelsTable; // 0x588
+  private KartSuspensionState[] _wheels; // 0x598
+  private KartPhysicsRaycastResult[] _suspensionsRaycastResults; // 0x5A0
+  private RaycastHit[] _rayCastHitResults; // 0x5A8
+  private bool _burstContainersInited; // 0x5B0
+  private float _colCoolDown; // 0x5B4
+  private float _colTriggerCoolDown; // 0x5B8
+  private bool _performRaycast; // 0x5BC
+  private bool _performedRaycastThisFrame; // 0x5BD
+  private bool _preparedJobThisFixedUpdate; // 0x5BE
+  private int _kartPhysicsLayer; // 0x5C0
+  private int _kartPhysicsGhostLayer; // 0x5C4
+  private float _initialMass; // 0x5C8
+  private byte _hopCounter; // 0x5CC
+  private byte _hopBoostCounter; // 0x5CD
+  private byte _respawnCounter; // 0x5CE
+  private static readonly ProfilerMarker EarlyUpdateProfilerMarker; // 0x0
+  private static readonly ProfilerMarker FixedUpdateProfilerMarker; // 0x8
+  private static readonly ProfilerMarker PreFixedUpdateProfilerMarker; // 0x10
+  private static readonly ProfilerMarker PostFixedUpdateProfilerMarker; // 0x18
+  // Properties
+  public KartPhysicsHandlingModifiersManager HandlingModifiersManager { get; }
+  public KartPhysicsConfig KartPhysicsConfig { get; }
+  public GameObject GameObject { get; }
+  public Rigidbody RigidBody { get; }
+  public Replicator Replicator { get; }
+  public KartPhysicsInput PhysicsInput { get; }
+  public KartPhysicsHandling PhysicsHandling { get; }
+  public KartPhysicsState PhysicsState { get; }
+  public KartSuspensionState[] Wheels { get; }
+  public KartSuspensionState Suspension { get; }
+  public KartPhysicsLngForceState LngForce { get; }
+  public KartPhysicsForceState LatForce { get; }
+  public KartPhysicsForceState VertForce { get; }
+  public KartPhysicsForceState GlidingForce { get; }
+  public KartPhysicsRotForceState RotForce { get; }
+  public KartPhysicsAeroState Aero { get; }
+  public KartPhysicsBodyState Body { get; }
+  public KartPhysicsEventsState Events { get; }
+  public KartPhysicsVisualState VisualState { get; }
+  public bool HitInvuln { get; }
+  public bool HopInvuln { get; }
+  public bool IsInvuln { get; }
+  public float WheelRotation { get; }
+  public float SteerAngle { get; }
+  public float SteerWheelDisplay { get; }
+  public float DriftDisplay { get; }
+  public KartPhysicsSetup KartSetup { get; }
+  // Methods
+  public void add_OnTriggerEnterDelegate(OnTriggerDelegate value) { }
+  public void remove_OnTriggerEnterDelegate(OnTriggerDelegate value) { }
+  public void add_OnTriggerExitDelegate(OnTriggerDelegate value) { }
+  public void remove_OnTriggerExitDelegate(OnTriggerDelegate value) { }
+  public void add_OnCollisionEnterDelegate(OnCollisionDelegate value) { }
+  public void remove_OnCollisionEnterDelegate(OnCollisionDelegate value) { }
+  public void add_OnCollisionExitDelegate(OnCollisionDelegate value) { }
+  public void remove_OnCollisionExitDelegate(OnCollisionDelegate value) { }
+  public KartPhysicsHandlingModifiersManager get_HandlingModifiersManager() { }
+  public KartPhysicsConfig get_KartPhysicsConfig() { }
+  public GameObject get_GameObject() { }
+  public Rigidbody get_RigidBody() { }
+  public Replicator get_Replicator() { }
+  public KartPhysicsInput get_PhysicsInput() { }
+  public KartPhysicsHandling get_PhysicsHandling() { }
+  public ref KartPhysicsState get_PhysicsState() { }
+  public ref KartSuspensionState[] get_Wheels() { }
+  public ref KartSuspensionState get_Suspension() { }
+  public ref KartPhysicsLngForceState get_LngForce() { }
+  public ref KartPhysicsForceState get_LatForce() { }
+  public ref KartPhysicsForceState get_VertForce() { }
+  public ref KartPhysicsForceState get_GlidingForce() { }
+  public ref KartPhysicsRotForceState get_RotForce() { }
+  public ref KartPhysicsAeroState get_Aero() { }
+  public ref KartPhysicsBodyState get_Body() { }
+  public ref KartPhysicsEventsState get_Events() { }
+  public ref KartPhysicsVisualState get_VisualState() { }
+  public bool get_HitInvuln() { }
+  public bool get_HopInvuln() { }
+  public bool get_IsInvuln() { }
+  public float get_WheelRotation() { }
+  public float get_SteerAngle() { }
+  public float get_SteerWheelDisplay() { }
+  public float get_DriftDisplay() { }
+  public KartPhysicsSetup get_KartSetup() { }
+  public void Init(KartComposite kartComposite, KartRootBehaviour kartRootBehaviour, KartPhysicsInput input, KartPhysicsHandling handling, KartVisualSettingsDefinition kartVisualsSettings, bool performRaycastFirst) { }
+  public void RayCastRBToGround() { }
+  public void DeInit() { }
+  private void KartPhysicsJobDispose() { }
+  private void KartPhysicsJobInit() { }
+  private void InitCollidersAndRigidbody() { }
+  private void PostInitCollidersAndRigidbody() { }
+  private void DisablePhysics() { }
+  private void InitPhysics() { }
+  public void PostInit() { }
+  public void EarlyUpdate(IUpdateParams updateParams) { }
+  public void PrintState() { }
+  public void PreFixedUpdate(IUpdateParams updateParams) { }
+  public void FixedUpdate(IUpdateParams updateParams) { }
+  public void PostFixedUpdate(IUpdateParams updateParams) { }
+  private bool PreFixedUpdate(IUpdateParams updateParams, ref KartPhysicsState stateBurst) { }
+  private void FixedUpdate() { }
+  private void PostFixedUpdate(IUpdateParams updateParams, ref KartPhysicsState stateBurst) { }
+  private void CacheRigidBodyValues() { }
+  private void UpdateReplication(IUpdateParams tick) { }
+  public void LateUpdate(IUpdateParams updateParams) { }
+  public bool IsBoosting() { }
+  public bool IsDrifting() { }
+  public bool IsGliding() { }
+  public bool IsDriftStartLeftSide() { }
+  public bool IsWheelTouchingGround() { }
+  public bool IsFlying() { }
+  private void OnBoostEnter() { }
+  private void OnGlideEnter() { }
+  public void OnUsableBoost(float duration, float speedOffset, float boostRatio, bool useVFX = True) { }
+  public void OnTriggerEnter(Collider collider) { }
+  public void OnTriggerStay(Collider collider) { }
+  public void OnTriggerExit(Collider collider) { }
+  private void OnHopGravityTriggerEnter() { }
+  private void OnHopGravityTriggerExit() { }
+  private void OnHopBoostTriggerEnter() { }
+  private void OnHopBoostTriggerExit() { }
+  public void OnCollisionEnter(Collision collision) { }
+  public void OnCollisionStay(Collision collision) { }
+  public void OnCollisionExit(Collision collision) { }
+  private void CollisionStopGliding(float contactVelocity, float3 normal) { }
+  public void StopGliding() { }
+  public void Reset(Vector3 pos, Quaternion rot, Vector3 velocity) { }
+  public void SetPhysicsLayerNormal() { }
+  public void SetPhysicsLayerGhost() { }
+  public void DisableCollisions() { }
+  public void ResetStates() { }
+  public void ResetBoosts() { }
+  public void OnUsableHit(KartTriggerEffectParameters kartTriggerEffectParams, Vector3 triggerPosition) { }
+  public static bool IsDriftingStateRequirementsMet(KartPhysicsHandling handling, float steer, in KartPhysicsBodyState bodyState, float driftspeedMinModifer) { }
+  public static bool IsDriftingStateRequirementsMet(BurstCompatiblePhysicsHandling handling, float steer, KartPhysicsBodyState bodyState, float driftspeedMinModifer) { }
+  public void .ctor() { }
+  private static void .cctor() { }
+=============== KartPhysicsHandling ================
+  // Namespace: Atlas.Gameplay.Kart
+  public class KartPhysicsHandling : Definition // TypeDefIndex: 9990
+  // Fields
+  protected AnimationCurve _forwardAccelCurve; // 0x20
+  protected AnimationCurve _reverseAccelCurve; // 0x28
+  protected float _speedHardCap; // 0x30
+  protected float _verticalSpeedCap; // 0x34
+  protected float _braking; // 0x38
+  protected float _driftSpeedMin; // 0x3C
+  protected float _slopeCompensationUp; // 0x40
+  protected float _slopeCompensationDown; // 0x44
+  protected float _slopeCompensationAngleStart; // 0x48
+  protected float _slopeCompensationAngleMax; // 0x4C
+  protected AnimationCurve _rotSpeedFromKartSpeedCurve; // 0x50
+  protected AnimationCurve _rotSpeedFromSteerAngleCurve; // 0x58
+  protected float _rotateToSurfaceSpeed; // 0x60
+  protected float _rotateToSurfaceMaxAngle; // 0x64
+  protected float _tireGrip; // 0x68
+  protected float _turnSpeedCompensation; // 0x6C
+  protected float _steerMinToDrift; // 0x70
+  protected float _rotSpeedDriftRatio; // 0x74
+  protected float _tireGripDrift; // 0x78
+  protected float _tireGripDriftMaxSteer; // 0x7C
+  protected float _driftSteerMinDefault; // 0x80
+  protected float _driftSteerMaxDefault; // 0x84
+  protected float _driftSteerNeutralDefault; // 0x88
+  protected float _turnSpeedDriftCompensation; // 0x8C
+  protected float _turnSpeedDriftSideForceRatio; // 0x90
+  protected float _driftVisualYawVelMax; // 0x94
+  protected float _driftVisualAngleOffset; // 0x98
+  protected float _driftVisualAngleSpeedIn; // 0x9C
+  protected float _driftVisualAngleSpeedOut; // 0xA0
+  protected float _boostSpeedOffset; // 0xA4
+  protected float _boost; // 0xA8
+  protected float _boostDuration; // 0xAC
+  protected float _smallBoostSpeedOffset; // 0xB0
+  protected float _hopBoostRatio; // 0xB4
+  protected float _hopBoostDuration; // 0xB8
+  protected float _hopBoostSpeedThreshold; // 0xBC
+  protected float _hopBoostGravityScale; // 0xC0
+  protected float _midAirBoostAccelFactor; // 0xC4
+  protected float _glidingBoostAccelFactor; // 0xC8
+  protected DriftBoostLevel[] _driftBoostLevelsTable; // 0xD0
+  protected float _driftInBoostAccumulationFactor; // 0xD8
+  protected float _driftOutBoostAccumulationFactor; // 0xDC
+  private readonly DriftBoostLevel _driftBoostLevelInvalid; // 0xE0
+  protected float _smallLandingSpeedVertical; // 0xFC
+  protected float _slowerKartBounceMin; // 0x100
+  protected float _slowerKartBounceMax; // 0x104
+  protected float _fasterKartBounceMin; // 0x108
+  protected float _fasterKartBounceMax; // 0x10C
+  protected float _kartToKartSeparationThreshold; // 0x110
+  protected float _kartToStaticBounce; // 0x114
+  protected float _kartToStaticCollisionEnterSeparationThreshold; // 0x118
+  protected float _kartToStaticCollisionStaySeparationThreshold; // 0x11C
+  protected float _kartToStaticBounceMin; // 0x120
+  protected float _kartToStaticBounceMax; // 0x124
+  protected float _kartToStaticSpeedPenaltyFactor; // 0x128
+  protected float _kartToStaticSpeedPenaltyMinThreshold; // 0x12C
+  protected float _crashSpeedThreshold; // 0x130
+  protected float _impactSpeedThreshold; // 0x134
+  protected float _lostControlTimerOnCrash; // 0x138
+  protected float _collisionEnterCooldown; // 0x13C
+  protected float _airRotSpeedRatio; // 0x140
+  protected float _rotateToVerticalInAirSpeed; // 0x144
+  protected AnimationCurve _glidingAccelCurve; // 0x148
+  protected float _glidingSpeedPitchUp; // 0x150
+  protected float _glidingYawSpeed; // 0x154
+  protected float _glidingRollSpeed; // 0x158
+  protected float _glidingPitchSpeed; // 0x15C
+  protected float _glidingYawFromRoll; // 0x160
+  protected float _glidingPitchUpMax; // 0x164
+  protected float _glidingPitchDownMax; // 0x168
+  protected float _glidingRollMax; // 0x16C
+  protected float _glidingPitchStabilisation; // 0x170
+  protected float _glidingRollStabilisation; // 0x174
+  protected float _glidingRatio; // 0x178
+  protected float _glidingRatioPitchUp; // 0x17C
+  protected float _lateralAirGrip; // 0x180
+  protected float _verticalAirGrip; // 0x184
+  protected float _glidingTorque; // 0x188
+  protected float _glidingUpdraftForce; // 0x18C
+  protected float _hopForce; // 0x190
+  protected float _hopTimer; // 0x194
+  protected float _hopGravityScale; // 0x198
+  protected float _initialSteeringlock; // 0x19C
+  protected float _hitStateSteerCap; // 0x1A0
+  protected float _steeringlockReleaseTime; // 0x1A4
+  protected KartHandlingSurfaceType[] KartHandlingSurfaceTypes; // 0x1A8
+  protected KartPhysicsInputConfig _kartPhysicsInputConfig; // 0x1B0
+  private KartHandlingSurfaceModifiers _default; // 0x1B8
+  private float _topSpeed; // 0x1C0
+  private float _topAcceleration; // 0x1C4
+  private float _steerSpeed; // 0x1C8
+  private float _glidingSpeed; // 0x1CC
+  private Dictionary<FloorSurfaceType, KartHandlingSurfaceType> _cachedSurfaceTypes; // 0x1D0
+  // Properties
+  public float SpeedHardCap { get; }
+  public float VerticalSpeedCap { get; }
+  public float TopSpeed { get; }
+  public float TopSpeedBoost { get; }
+  public float TopAcceleration { get; }
+  public float DriftSpeedMin { get; }
+  public float Braking { get; }
+  public float BoostSpeedOffset { get; }
+  public float Boost { get; }
+  public float BoostDuration { get; }
+  public float SmallBoostSpeedOffset { get; }
+  public float HopBoostRatio { get; }
+  public float HopBoostDuration { get; }
+  public float HopBoostSpeedThreshold { get; }
+  public float HopBoostGravityScale { get; }
+  public float MidAirBoostAccelFactor { get; }
+  public float GlidingBoostAccelFactor { get; }
+  public AnimationCurve ForwardAccelCurve { get; }
+  public AnimationCurve ReverseAccelCurve { get; }
+  public float SlopeCompensationUp { get; }
+  public float SlopeCompensationDown { get; }
+  public float SlopeCompensationAngleStart { get; }
+  public float SlopeCompensationAngleMax { get; }
+  public float RotateToSurfaceMaxAngle { get; }
+  public float SmallLandingSpeedVertical { get; }
+  public float SlowerKartBounceMin { get; }
+  public float SlowerKartBounceMax { get; }
+  public float FasterKartBounceMin { get; }
+  public float FasterKartBounceMax { get; }
+  public float KartToStaticBounce { get; }
+  public float KartToKartSeparationThreshold { get; }
+  public float KartToStaticCollisionEnterSeparationThreshold { get; }
+  public float KartToStaticCollisionStaySeparationThreshold { get; }
+  public float KartToStaticBounceMin { get; }
+  public float KartToStaticBounceMax { get; }
+  public float KartToStaticSpeedPenaltyFactor { get; }
+  public float KartToStaticSpeedPenaltyMinThreshold { get; }
+  public float CrashSpeedThreshold { get; }
+  public float ImpactSpeedThreshold { get; }
+  public float LostControlTimerOnCrash { get; }
+  public float CollisionEnterCooldown { get; }
+  public AnimationCurve RotSpeedFromKartSpeedCurve { get; }
+  public AnimationCurve RotSpeedFromSteerAngleCurve { get; }
+  public float SteerSpeed { get; }
+  public float RotateToSurfaceSpeed { get; }
+  public float TireGrip { get; }
+  public float TurnSpeedCompensation { get; }
+  public float SteerMinToDrift { get; }
+  public float RotSpeedDriftRatio { get; }
+  public float TireGripDrift { get; }
+  public float TireGripDriftMaxSteer { get; }
+  public float TurnSpeedDriftCompensation { get; }
+  public float TurnSpeedDriftSideForceRatio { get; }
+  public float DriftSteerMin { get; }
+  public float DriftSteerMax { get; }
+  public float DriftSteerNeutral { get; }
+  public float DriftVisualYawVelMax { get; }
+  public float DriftVisualAngleOffset { get; }
+  public float DriftVisualAngleSpeedIn { get; }
+  public float DriftVisualAngleSpeedOut { get; }
+  public float AirRotSpeedRatio { get; }
+  public float RotateToVerticalInAirSpeed { get; }
+  public AnimationCurve GlidingAccelCurve { get; }
+  public float GlidingSpeed { get; }
+  public float GlidingSpeedPitchUp { get; }
+  public float GlidingYawSpeed { get; }
+  public float GlidingRollSpeed { get; }
+  public float GlidingPitchSpeed { get; }
+  public float GlidingYawFromRoll { get; }
+  public float GlidingRatio { get; }
+  public float GlidingRatioPitchUp { get; }
+  public float LateralAirGrip { get; }
+  public float VerticalAirGrip { get; }
+  public float GlidingTorque { get; }
+  public float GlidingUpdraftForce { get; }
+  public float GlidingPitchUpMax { get; }
+  public float GlidingPitchDownMax { get; }
+  public float GlidingRollMax { get; }
+  public float GlidingPitchStabilisation { get; }
+  public float GlidingRollStabilisation { get; }
+  public float HopForce { get; }
+  public float HopTimer { get; }
+  public float HopGravityScale { get; }
+  public float InitialSteeringlock { get; }
+  public float HitStateSteerCap { get; }
+  public float SteeringlockReleaseTime { get; }
+  public KartPhysicsInputConfig KartPhysicsInputConfig { get; }
+  public DriftBoostLevel[] DriftBoostLevelsTable { get; }
+  public float DriftInBoostAccumulationFactor { get; }
+  public float DriftOutBoostAccumulationFactor { get; }
+  // Methods
+  public float get_SpeedHardCap() { }
+  public float get_VerticalSpeedCap() { }
+  public float get_TopSpeed() { }
+  public float get_TopSpeedBoost() { }
+  public float get_TopAcceleration() { }
+  public float get_DriftSpeedMin() { }
+  public float get_Braking() { }
+  public float get_BoostSpeedOffset() { }
+  public float get_Boost() { }
+  public float get_BoostDuration() { }
+  public float get_SmallBoostSpeedOffset() { }
+  public float get_HopBoostRatio() { }
+  public float get_HopBoostDuration() { }
+  public float get_HopBoostSpeedThreshold() { }
+  public float get_HopBoostGravityScale() { }
+  public float get_MidAirBoostAccelFactor() { }
+  public float get_GlidingBoostAccelFactor() { }
+  public AnimationCurve get_ForwardAccelCurve() { }
+  public AnimationCurve get_ReverseAccelCurve() { }
+  public float get_SlopeCompensationUp() { }
+  public float get_SlopeCompensationDown() { }
+  public float get_SlopeCompensationAngleStart() { }
+  public float get_SlopeCompensationAngleMax() { }
+  public float get_RotateToSurfaceMaxAngle() { }
+  public float get_SmallLandingSpeedVertical() { }
+  public float get_SlowerKartBounceMin() { }
+  public float get_SlowerKartBounceMax() { }
+  public float get_FasterKartBounceMin() { }
+  public float get_FasterKartBounceMax() { }
+  public float get_KartToStaticBounce() { }
+  public float get_KartToKartSeparationThreshold() { }
+  public float get_KartToStaticCollisionEnterSeparationThreshold() { }
+  public float get_KartToStaticCollisionStaySeparationThreshold() { }
+  public float get_KartToStaticBounceMin() { }
+  public float get_KartToStaticBounceMax() { }
+  public float get_KartToStaticSpeedPenaltyFactor() { }
+  public float get_KartToStaticSpeedPenaltyMinThreshold() { }
+  public float get_CrashSpeedThreshold() { }
+  public float get_ImpactSpeedThreshold() { }
+  public float get_LostControlTimerOnCrash() { }
+  public float get_CollisionEnterCooldown() { }
+  public AnimationCurve get_RotSpeedFromKartSpeedCurve() { }
+  public AnimationCurve get_RotSpeedFromSteerAngleCurve() { }
+  public float get_SteerSpeed() { }
+  public float get_RotateToSurfaceSpeed() { }
+  public float get_TireGrip() { }
+  public float get_TurnSpeedCompensation() { }
+  public float get_SteerMinToDrift() { }
+  public float get_RotSpeedDriftRatio() { }
+  public float get_TireGripDrift() { }
+  public float get_TireGripDriftMaxSteer() { }
+  public float get_TurnSpeedDriftCompensation() { }
+  public float get_TurnSpeedDriftSideForceRatio() { }
+  public float get_DriftSteerMin() { }
+  public float get_DriftSteerMax() { }
+  public float get_DriftSteerNeutral() { }
+  public float get_DriftVisualYawVelMax() { }
+  public float get_DriftVisualAngleOffset() { }
+  public float get_DriftVisualAngleSpeedIn() { }
+  public float get_DriftVisualAngleSpeedOut() { }
+  public float get_AirRotSpeedRatio() { }
+  public float get_RotateToVerticalInAirSpeed() { }
+  public AnimationCurve get_GlidingAccelCurve() { }
+  public float get_GlidingSpeed() { }
+  public float get_GlidingSpeedPitchUp() { }
+  public float get_GlidingYawSpeed() { }
+  public float get_GlidingRollSpeed() { }
+  public float get_GlidingPitchSpeed() { }
+  public float get_GlidingYawFromRoll() { }
+  public float get_GlidingRatio() { }
+  public float get_GlidingRatioPitchUp() { }
+  public float get_LateralAirGrip() { }
+  public float get_VerticalAirGrip() { }
+  public float get_GlidingTorque() { }
+  public float get_GlidingUpdraftForce() { }
+  public float get_GlidingPitchUpMax() { }
+  public float get_GlidingPitchDownMax() { }
+  public float get_GlidingRollMax() { }
+  public float get_GlidingPitchStabilisation() { }
+  public float get_GlidingRollStabilisation() { }
+  public float get_HopForce() { }
+  public float get_HopTimer() { }
+  public float get_HopGravityScale() { }
+  public float get_InitialSteeringlock() { }
+  public float get_HitStateSteerCap() { }
+  public float get_SteeringlockReleaseTime() { }
+  public KartPhysicsInputConfig get_KartPhysicsInputConfig() { }
+  public DriftBoostLevel[] get_DriftBoostLevelsTable() { }
+  public float get_DriftInBoostAccumulationFactor() { }
+  public float get_DriftOutBoostAccumulationFactor() { }
+  public void Init() { }
+  public void DeInit() { }
+  public KartHandlingSurfaceModifiers GetHandlingModifierFromSurfaceType(FloorSurfaceType type) { }
+  public DriftBoostLevel FindBoostLevel(DriftBoostType driftBoostType) { }
+  public DriftBoostLevel GetBoostLevelFromDriftTime(float driftTime) { }
+  private void ValidateDriftBoostLevels() { }
+  private void CalculateCacheValues() { }
+  public void .ctor() { }
+=============== KartPhysicsHandlingModifiersManager ================
+  // Namespace: Atlas.Gameplay.Kart
+  public class KartPhysicsHandlingModifiersManager // TypeDefIndex: 9995
+  // Fields
+  public const float FlipOutDisableItemUseDuration = 2;
+  protected KartPhysics _kartPhysics; // 0x10
+  protected float _aiSpeedMod; // 0x18
+  protected KartHandlingSurfaceModifiers _currentSurfaceMod; // 0x20
+  protected KartTriggerEffectParameters _currentSpinoutTriggerEffects; // 0x28
+  protected KartTriggerEffectParameters _currentPushTriggerEffects; // 0x30
+  protected KartTriggerEffectParameters _currentSpeedLimitTriggerEffects; // 0x38
+  protected KartTriggerEffectParameters _currentMagneticTriggerEffects; // 0x40
+  protected KartHandlingTurningModifiers _currentKartHandlingTurningModifiers; // 0x48
+  protected float _spinoutTimer; // 0x58
+  protected float _invulnTimer; // 0x5C
+  protected float _pushCooldownTimer; // 0x60
+  protected float _spinoutDuration; // 0x64
+  protected float _speedReductionTimer; // 0x68
+  protected float _speedReductionCooldownTimer; // 0x6C
+  protected bool _pushEffectPending; // 0x70
+  protected float3 _pushVelPending; // 0x74
+  protected float _handlingTurningModifierTimer; // 0x80
+  protected float _disableItemUseTimer; // 0x84
+  protected float _transitionInTime; // 0x88
+  protected float _transitionInTimer; // 0x8C
+  protected float _portalExitDelayTime; // 0x90
+  protected float _portalExitDelayTimer; // 0x94
+  protected float _exitingPortalTime; // 0x98
+  protected float _exitPortalInvulnTime; // 0x9C
+  protected float _exitingPortalTimer; // 0xA0
+  protected float _enteringPortalTime; // 0xA4
+  protected float _enteringPortalTimer; // 0xA8
+  protected float3 _respawnPosition; // 0xAC
+  protected Quaternion _respawnRotation; // 0xB8
+  protected ShieldUsable _currentShieldUsable; // 0xC8
+  protected float _aiSpeedModifier; // 0xD0
+  private bool _hasStartedRespawnThisFrame; // 0xD4
+  private bool _hasUpdatedRespawnThisFrame; // 0xD5
+  private OnKartRespawnDelegate OnKartRespawnEnd; // 0xD8
+  private OnKartRespawnDelegate OnStartTransitionEnd; // 0xE0
+  private OnKartRespawnDelegate OnKartPortalEntered; // 0xE8
+  private OnKartRespawnDelegate OnTransitionEnd; // 0xF0
+  private OnKartSpinOutDelegate OnSpinOutTriggered; // 0xF8
+  private static readonly ProfilerMarker UpdateProfilerMarker; // 0x0
+  private float _currentDeltaTime; // 0x100
+  // Properties
+  public bool HasStartedRespawnThisFrame { get; }
+  public bool IsHitSpin { get; }
+  public KartTriggerSpinoutType SpinoutType { get; }
+  public bool IsInvuln { get; }
+  public bool IsPushCoolDown { get; }
+  public bool IsSpeedReduced { get; }
+  public bool IsSpeedReductionCooldown { get; }
+  public float SpinoutFactor { get; }
+  public float SpinoutDuration { get; }
+  public KartTriggerEffectParameters CurrentSpinoutTriggerEffects { get; }
+  public KartTriggerEffectParameters CurrentPushTriggerEffects { get; }
+  public KartTriggerEffectParameters CurrentSpeedLimitTriggerEffects { get; }
+  public KartTriggerEffectParameters CurrentMagneticTriggerEffects { get; }
+  public bool PushEffectPending { get; }
+  public bool IsRespawning { get; }
+  public bool HasValidShield { get; }
+  public ShieldUsable CurrentShieldUsable { get; }
+  // Methods
+  public bool get_HasStartedRespawnThisFrame() { }
+  public bool get_IsHitSpin() { }
+  public KartTriggerSpinoutType get_SpinoutType() { }
+  public bool get_IsInvuln() { }
+  public bool get_IsPushCoolDown() { }
+  public bool get_IsSpeedReduced() { }
+  public bool get_IsSpeedReductionCooldown() { }
+  public float get_SpinoutFactor() { }
+  public float get_SpinoutDuration() { }
+  public KartTriggerEffectParameters get_CurrentSpinoutTriggerEffects() { }
+  public KartTriggerEffectParameters get_CurrentPushTriggerEffects() { }
+  public KartTriggerEffectParameters get_CurrentSpeedLimitTriggerEffects() { }
+  public KartTriggerEffectParameters get_CurrentMagneticTriggerEffects() { }
+  public bool get_PushEffectPending() { }
+  public bool get_IsRespawning() { }
+  public bool get_HasValidShield() { }
+  public ShieldUsable get_CurrentShieldUsable() { }
+  public void add_OnKartRespawnEnd(OnKartRespawnDelegate value) { }
+  public void remove_OnKartRespawnEnd(OnKartRespawnDelegate value) { }
+  public void add_OnStartTransitionEnd(OnKartRespawnDelegate value) { }
+  public void remove_OnStartTransitionEnd(OnKartRespawnDelegate value) { }
+  public void add_OnKartPortalEntered(OnKartRespawnDelegate value) { }
+  public void remove_OnKartPortalEntered(OnKartRespawnDelegate value) { }
+  public void add_OnTransitionEnd(OnKartRespawnDelegate value) { }
+  public void remove_OnTransitionEnd(OnKartRespawnDelegate value) { }
+  public void add_OnSpinOutTriggered(OnKartSpinOutDelegate value) { }
+  public void remove_OnSpinOutTriggered(OnKartSpinOutDelegate value) { }
+  public void Init(KartPhysics kartPhysics) { }
+  public void DeInit() { }
+  public void OnUseShield(ShieldUsable shieldUsable) { }
+  public void ConsumeShieldHit(float invulnPeriod = -1) { }
+  public void OnShieldExpired(ShieldUsable shieldUsable) { }
+  public void SetRespawning(Vector3 pos, Quaternion rot, float transitionInTime, float portalExitDelay, float enteringPortalTime, float exitingPortalTime, float exitPortalInvulnTime) { }
+  public void Update(float deltaTime) { }
+  public void LateUpdate() { }
+  public float3 ConsumePendingPushVel() { }
+  public void SetKartTurningModifiers(KartHandlingTurningModifiers turningModifiers, float duration) { }
+  public void SetKartTriggerEffect(in KartTriggerEffectParameters triggerParam, Vector3 triggerPosition) { }
+  public void SetSpinout(float time, float invulnTime) { }
+  public void SetAISpeedModifier(float speedMod) { }
+  public float GetSpeedModifier() { }
+  public float GetReverseSpeedModifier() { }
+  public float GetBrakingModifier() { }
+  public float GetDriftSpeedMinModifier() { }
+  public float GetSurfaceDecelerationFactor() { }
+  public float GetRotSpeedFromKartSpeedModifier() { }
+  public float GetRotSpeedFromSteerAngleModifier() { }
+  public float GetTireGripModifier() { }
+  public float GetTurnSpeedCompensationModifier() { }
+  public float GetTurnSpeedDriftCompensationModifier() { }
+  public float GetRotSpeedDriftRatioModifier() { }
+  public float GetTireGripDriftMinModifier() { }
+  public float GetTireGripDriftMaxModifier() { }
+  public float GetHopForceModifier() { }
+  public void SetKinematic(bool value, KartKinematicChangeReason reason) { }
+  public void ClearSpeedLimitEffect() { }
+  public void SetInvuln(float duration) { }
+  private void ResetEffects() { }
+  private void UpdateRespawning(float deltaTime) { }
+  public void .ctor() { }
+  private static void .cctor() { }
+=============== KartPhysicsInput ================
+  // Namespace: Atlas.Gameplay.Kart
+  public class KartPhysicsInput // TypeDefIndex: 9998
+  // Fields
+  protected KartInputType _inputType; // 0x10
+  protected KartPhysicsInputConfig _inputConfig; // 0x18
+  protected bool _disableBrakeOnDrift; // 0x20
+  protected bool _disableReverse; // 0x21
+  protected bool _extraSteerEnabled; // 0x22
+  protected bool _disableItemUse; // 0x23
+  protected bool _disableAutoThrottle; // 0x24
+  protected KartComposite _kartComposite; // 0x28
+  protected KartAI _kartAI; // 0x30
+  private float _maxVirtualSteeringAngle; // 0x38
+  private Vector2 _leftStick; // 0x3C
+  private float _leftStickAngle; // 0x44
+  private KartPhysicsInputData _data; // 0x48
+  private AtlasInput.KartPhysicsActions _kartActions; // 0x70
+  private bool _inited; // 0x78
+  private float _steerTimer; // 0x7C
+  private int _prevSteerSign; // 0x80
+  private bool <GameplayFreeze>k__BackingField; // 0x84
+  private bool <LogicFreeze>k__BackingField; // 0x85
+  private bool <ForceBrake>k__BackingField; // 0x86
+  // Properties
+  public KartInputType InputType { get; set; }
+  public KartPhysicsInputData Data { get; set; }
+  public bool IsFrozen { get; }
+  public bool GameplayFreeze { get; set; }
+  public bool LogicFreeze { get; set; }
+  public bool ForceBrake { get; set; }
+  public bool DisableReverse { get; set; }
+  public bool DisableAutoThrottle { get; set; }
+  public bool DisableBrakeOnDrift { get; set; }
+  // Methods
+  public KartInputType get_InputType() { }
+  public void set_InputType(KartInputType value) { }
+  public KartPhysicsInputData get_Data() { }
+  public void set_Data(KartPhysicsInputData value) { }
+  public bool get_IsFrozen() { }
+  public bool get_GameplayFreeze() { }
+  public void set_GameplayFreeze(bool value) { }
+  public bool get_LogicFreeze() { }
+  public void set_LogicFreeze(bool value) { }
+  public bool get_ForceBrake() { }
+  public void set_ForceBrake(bool value) { }
+  public bool get_DisableReverse() { }
+  public void set_DisableReverse(bool value) { }
+  public bool get_DisableAutoThrottle() { }
+  public void set_DisableAutoThrottle(bool value) { }
+  public bool get_DisableBrakeOnDrift() { }
+  public void set_DisableBrakeOnDrift(bool value) { }
+  public void SetDisableItemUse(bool disable) { }
+  public void Init(KartComposite kartComposite, KartInputManager kartInputManager, KartPhysicsInputConfig inputConfig, KartAI kartAI) { }
+  public void DeInit() { }
+  public void SetGamePlayFreezeAndBrake(bool b) { }
+  public void SetLogicFreeze(bool b) { }
+  public void ResetInput() { }
+  public AtlasRawInput GetInput() { }
+  private void GetPlayerInput(float deltaTime) { }
+  private void GetInputAI() { }
+  private void GetLimitedSteering() { }
+  public void Update(IUpdateParams updateParams) { }
+  private bool IsInputBlocked() { }
+  public void .ctor() { }
+=============== GameContextBase ================
+  // Namespace: Atlas.Contexts
+  public abstract class GameContextBase : AtlasContext // TypeDefIndex: 10225
+  // Fields
+  public const string ContextName = "GameContextBase";
+  protected AtlasStats _atlasStats; // 0x18
+  protected StateMachine _stateMachine; // 0x20
+  protected GameContextBaseIntroState _introState; // 0x28
+  protected GameContextBaseInProgressState _inProgressState; // 0x30
+  protected GameContextBaseOutroState _outroState; // 0x38
+  protected GameContextPlayerManager _gameContextPlayerManager; // 0x40
+  protected GameInProgressScreen _gameInProgressScreen; // 0x48
+  protected EventDefinition.EventDuration _durationType; // 0x50
+  private static readonly DefinitionID SkipPostEventFTUEStage; // 0x0
+  private DependencyManager _dependencyManager; // 0x58
+  private CameraManager _cameraManager; // 0x60
+  private AtlasUIManager _uiManager; // 0x68
+  private ContextManager _contextManager; // 0x70
+  private KartCompositeFactory _kartCompositeFactory; // 0x78
+  private GameContextDebugBinding _gameContextDebugBinding; // 0x80
+  private AssetManager _assetManager; // 0x88
+  private AtlasPoolCreator _poolCreator; // 0x90
+  private PoolManager _poolManager; // 0x98
+  private ActorManager _actorManager; // 0xA0
+  private PooledActorManager _pooledActorManager; // 0xA8
+  private UsableManager _usableManager; // 0xB0
+  private AtlasDefinitions _atlasDefinitions; // 0xB8
+  private Network _network; // 0xC0
+  private AtlasQualitySettings _atlasQualitySettings; // 0xC8
+  private TransitionManager _transitionManager; // 0xD0
+  private PostProcessingManager _postProcessingManager; // 0xD8
+  private AchievementManager _achievementManager; // 0xE0
+  private DailyChallengeManager _dailyChallengeManager; // 0xE8
+  private FTUEManager _FTUEManager; // 0xF0
+  private LocalisationManager _localisationManager; // 0xF8
+  private MessageBoxManager _messageBoxManager; // 0x100
+  private MPErrorManager _mpErrorManager; // 0x108
+  private SeasonsManager _seasonsManager; // 0x110
+  private MatchMakingManager _matchMakingManager; // 0x118
+  private ServicesManager _servicesManager; // 0x120
+  private ToastManager _toastManager; // 0x128
+  private KartManager _kartManager; // 0x130
+  private KartFollowCamera _kartFollowCamera; // 0x138
+  private MapSequenceController _sequenceController; // 0x140
+  private MusicManager _musicManager; // 0x148
+  private AtlasAudioManager _audioManager; // 0x150
+  private SaveManager _saveManager; // 0x158
+  private UnlockManager _unlockManager; // 0x160
+  private PauseManager _pauseManager; // 0x168
+  private InputManager _inputManager; // 0x170
+  private BaseLayerFTUEManager _baseLayerFtueManager; // 0x178
+  private AddressablesSceneLoader _sceneLoader; // 0x180
+  private NetworkTimelineManager _networkTimelineManager; // 0x188
+  private NetworkCarUpdater _networkCarUpdater; // 0x190
+  private NetworkResultsUpdater _networkResults; // 0x198
+  private NetworkMigrationUpdater _networkMigrationUpdater; // 0x1A0
+  private AtlasShaders _shaders; // 0x1A8
+  private AtlasAnalyticsManager _analyticsManager; // 0x1B0
+  private bool _isUserPauseAllowed; // 0x1B8
+  private GameContextInfoBase _currentContextInfo; // 0x1C0
+  private GameContextDefinition _currentContextDefinition; // 0x1C8
+  private MapBehaviour _mapBehaviour; // 0x1D0
+  private ToonShaderBehaviour _toonShaderBehaviour; // 0x1D8
+  private List<MapSceneBehaviour> _mapSceneBehaviours; // 0x1E0
+  private PickupManager _pickupManager; // 0x1E8
+  private InteractableManager _interactableManager; // 0x1F0
+  private LightWorld _lightWorld; // 0x1F8
+  private PostProcessingEffectBehaviour _postProcessingEffectBehaviour; // 0x200
+  private VfxHitVolumeManager _vfxHitVolumeManager; // 0x208
+  private PickupLimitsDefinition _pickupLimitsDefinition; // 0x210
+  private DateTime _startTime; // 0x218
+  private double _perfTrackingFrameTimeAcculator; // 0x220
+  private uint _perfTrackingFrameCount; // 0x228
+  private ArcadeEvent _arcadeEvent; // 0x230
+  private bool _disableEndConditions; // 0x238
+  private LeagueManager _leagueManager; // 0x240
+  private bool _trackChallenges; // 0x248
+  private bool _isNetworkSessionValid; // 0x249
+  private bool _earlyExit; // 0x24A
+  private bool _restarting; // 0x24B
+  private static readonly ProfilerMarker UpdateProfilerMarker; // 0x8
+  private static readonly ProfilerMarker FixedUpdateProfilerMarker; // 0x10
+  private static readonly ProfilerMarker LateUpdateProfilerMarker; // 0x18
+  // Properties
+  public MapBehaviour MapBehaviour { get; set; }
+  public AtlasUIManager UIManager { get; }
+  public KartManager KartManager { get; }
+  public KartFollowCamera KartFollowCamera { get; }
+  public MapSequenceController SequenceController { get; }
+  public GameContextPlayerManager GameContextPlayerManager { get; }
+  public GameInProgressScreen GameInProgressScreen { get; }
+  public GameContextInfoBase CurrentContextInfo { get; }
+  public GameContextDefinition CurrentGameContextDefinition { get; }
+  public PickupManager PickupManager { get; }
+  public ActorManager ActorManager { get; }
+  public DependencyManager DependencyManager { get; }
+  public TransitionManager TransitionManager { get; }
+  public AtlasAudioManager AudioManager { get; }
+  public PostProcessingEffectBehaviour PostProcessingEffectBehaviour { get; }
+  public Network Network { get; }
+  public VfxHitVolumeManager VfxHitVolumeManager { get; }
+  public ArcadeEvent ArcadeEvent { get; }
+  public bool DisableEndConditions { get; set; }
+  public virtual int ScorePerHit { get; }
+  public bool IsUserPauseAllowed { get; set; }
+  // Methods
+  public override string GetContextName() { }
+  public MapBehaviour get_MapBehaviour() { }
+  public void set_MapBehaviour(MapBehaviour value) { }
+  public AtlasUIManager get_UIManager() { }
+  public KartManager get_KartManager() { }
+  public KartFollowCamera get_KartFollowCamera() { }
+  public MapSequenceController get_SequenceController() { }
+  public GameContextPlayerManager get_GameContextPlayerManager() { }
+  public GameInProgressScreen get_GameInProgressScreen() { }
+  public GameContextInfoBase get_CurrentContextInfo() { }
+  public GameContextDefinition get_CurrentGameContextDefinition() { }
+  public PickupManager get_PickupManager() { }
+  public ActorManager get_ActorManager() { }
+  public DependencyManager get_DependencyManager() { }
+  public TransitionManager get_TransitionManager() { }
+  public AtlasAudioManager get_AudioManager() { }
+  public PostProcessingEffectBehaviour get_PostProcessingEffectBehaviour() { }
+  public Network get_Network() { }
+  public VfxHitVolumeManager get_VfxHitVolumeManager() { }
+  public ArcadeEvent get_ArcadeEvent() { }
+  public bool get_DisableEndConditions() { }
+  public void set_DisableEndConditions(bool value) { }
+  public virtual int get_ScorePerHit() { }
+  public bool get_IsUserPauseAllowed() { }
+  public void set_IsUserPauseAllowed(bool value) { }
+  public override IEnumerator OnInit(IContextInfo contextInfo, DependencyManager dependencyManager) { }
+  public NetworkResultsUpdater GetResultUpdater() { }
+  public override IEnumerator OnPostInit(IContextInfo contextInfo, DependencyManager dependencyManager) { }
+  public override void OnUpdate(IUpdateParams updateParams) { }
+  public override void OnPreLateUpdate(IUpdateParams updateParams) { }
+  public override void OnLateUpdate(IUpdateParams updateParams) { }
+  public override void OnFixedUpdate(IUpdateParams updateParams) { }
+  public override IEnumerator OnDeInit() { }
+  public override void DeInitEditor() { }
+  public void InitLightWorld() { }
+  public void DeInitLightWorld() { }
+  public void SetGameModeState<T>() { }
+  public T GetGameModeState<T>() { }
+  public void ExitContext() { }
+  private void DispatchLeagueEventAnalytics(bool hasPlayedEventPreviously, int eventDayIndex, int previousPlayerPosition, int newPlayerPosition) { }
+  public void InitPickupLimitsDefinition() { }
+  private void UpdateLoadingProgress(float percentageComplete) { }
+  private void SwitchToFrontEndContext(int challengesCompleted) { }
+  private void OnDisconnect() { }
+  private void EndOfTournamentRound() { }
+  public bool IsUsingPoints() { }
+  public T SpawnObject<T>(string poolName) { }
+  public void ReturnSpawnedObject<T>(T spawnedObject, string poolName) { }
+  public T SpawnTimedObject<T>(string poolName, float timeAlive) { }
+  public VFXBehaviour SpawnAoE(string vfxPoolName, AoEHitData data, Vector3 centre, KartComposite ownerKart, UsableDefinition fromUsable, KartComposite excludeKart) { }
+  public static bool TryGetLocalHumanPlayerFromCollider(Collider collider, out KartComposite localHumanPlayer) { }
+  public static bool TryGetKartCompositeFromCollider(Collider collider, out KartComposite kartComposite) { }
+  public void StartTrackingChallenges() { }
+  public void ResetChallenges() { }
+  protected void MapBehaviourUpdate(IUpdateParams updateParams) { }
+  private void RandomizeInvalidKartVisuals() { }
+  private void InitPostProcessing(GameObject prefab) { }
+  private void FindAndInitCoreBehaviours(MapDefinition mapDefinition) { }
+  private void DeInitBehaviours() { }
+  private IEnumerator InitFollowCam(List<KartComposite> loadedKarts) { }
+  private void DeInitFollowCam() { }
+  private void InitStates(EventDefinition eventDefinition) { }
+  public bool IsActiveState<T>() { }
+  private void DeInitStates() { }
+  private IEnumerator InitPools() { }
+  private void DeInitPools() { }
+  private void InitAtlasPlayers(AtlasStats atlasStats) { }
+  private void DeInitAtlasPlayers(AtlasStats atlasStats) { }
+  private void HandleUsableHitPlayer(GameContextPlayer hitPlayer, GameContextPlayer throwingPlayer, UsableDefinition usable) { }
+  private void OnQuitFromPause() { }
+  private void OnRestartFromPause() { }
+  private void UpdateFrameTiming(IUpdateParams updateParams) { }
+  private void OnPartyInviteReceived(string lobbyCode) { }
+  public void InProgressStateStartFirstUpdate() { }
+  private void InitArcade() { }
+  private void DeInitArcade(out int position) { }
+  private void PostInitArcade() { }
+  private void OnUsableUsed(GameContextPlayer player, UsableDefinition usable, int usesRemaining) { }
+  public abstract float GetRankingForPlayer(GameContextPlayer player, out NetworkSessionTime timeStamp);
+  public virtual void SetupGameContextScreen(GameInProgressScreen screen, GameInProgressScreenBehaviour screenBehaviour) { }
+  public void PostSetupGameContextScreen(GameInProgressScreen screen, GameInProgressScreenBehaviour screenBehaviour) { }
+  protected void .ctor() { }
+  private static void .cctor() { }
+  private IEnumerator <>n__0(IContextInfo info, DependencyManager dependencyManager) { }
+  private IEnumerator <>n__1(IContextInfo info, DependencyManager dependencyManager) { }
+  private IEnumerator <>n__2() { }
+=============== KartAudio ================
+  // Namespace: Atlas.Audio
+  public class KartAudio // TypeDefIndex: 10298
+  // Fields
+  public const float FarAITreshold = 20;
+  private LerpFloat _revs; // 0x10
+  private LerpFloat _elevation; // 0x18
+  private LerpFloat _drift; // 0x20
+  private LerpFloat _slipAngle; // 0x28
+  private KartAudio.DriftLevelParameterTimePair[] _driftLevelsParams; // 0x30
+  private bool _isAI; // 0x38
+  private bool _airborne; // 0x39
+  private float _airborneEngineRevs; // 0x3C
+  private float _boosting; // 0x40
+  private AudioEvent _engine; // 0x48
+  private bool _engineAvailable; // 0x50
+  private bool _gliding; // 0x51
+  private float _hopping; // 0x54
+  private float _lastRPM; // 0x58
+  private float _maxElevation; // 0x5C
+  private float _incline; // 0x60
+  private float _triggerTimer; // 0x64
+  private float _collisionTimer; // 0x68
+  private float _offroadTimer; // 0x6C
+  private float _scrapeTimer; // 0x70
+  private float _realRPM; // 0x74
+  private Vector3 _lastPosition; // 0x78
+  private Vector3 _velocity; // 0x84
+  private AtlasAudioManager _audioManager; // 0x90
+  private KartPhysics _physics; // 0x98
+  private KartComposite _kartComposite; // 0xA0
+  private EventInstance _reverbHandle; // 0xA8
+  private AestheticSurfaceType _surfaceType; // 0xB0
+  private Transform _transform; // 0xB8
+  private int _ranking; // 0xC0
+  private EventInstance _glidingHandle; // 0xC8
+  private EventInstance _shieldSnapshot; // 0xD0
+  private float _shieldTimer; // 0xD8
+  private bool _shieldTimeout; // 0xDC
+  private AudioEvent _surfaceAudio; // 0xE0
+  private NormalShieldUsable _activeNormalShield; // 0xE8
+  private SuperShieldUsable _activeSuperShield; // 0xF0
+  private MetagameDefinition _metagameDefinition; // 0xF8
+  private string _kartPath; // 0x100
+  private PARAMETER_ID _idRPM; // 0x108
+  private PARAMETER_ID _idSpeed; // 0x110
+  private PARAMETER_ID _idSlipAngle; // 0x118
+  private PARAMETER_ID _idDriftSlide; // 0x120
+  private PARAMETER_ID _idElevation; // 0x128
+  private List<AudioEvent> _surfaceEvents; // 0x130
+  private Dictionary<KartAudio.EngineType, string> _engineTypes; // 0x138
+  private Dictionary<AestheticSurfaceType, float> _scrapeLookup; // 0x140
+  private Dictionary<AudioTrigger, EventInstance> _activeReverbs; // 0x148
+  private Dictionary<string, AudioEvent> _events; // 0x150
+  private int _boostType; // 0x158
+  private AudioTrigger _globalAmbience; // 0x160
+  private float _maxDistanceFromAmbienceSource; // 0x168
+  private string _kartID; // 0x170
+  private string _characterName; // 0x178
+  private float _characterID; // 0x180
+  private float _distanceFromPlayer; // 0x184
+  private int _chanceOfSpeaking; // 0x188
+  private float _weaponTargetCounter; // 0x18C
+  private DriftBoostType _currentDriftBoostLevel; // 0x190
+  private int _shieldReverbCount; // 0x194
+  // Properties
+  public bool IsPlayer { get; }
+  public bool IsAI { get; }
+  public AtlasAudioManager AudioManager { get; }
+  public int Ranking { get; }
+  public float DistanceFromPlayer { get; }
+  public Vector3 Velocity { get; }
+  public KartComposite KartComposite { get; }
+  // Methods
+  public bool get_IsPlayer() { }
+  public bool get_IsAI() { }
+  public AtlasAudioManager get_AudioManager() { }
+  public int get_Ranking() { }
+  public float get_DistanceFromPlayer() { }
+  public Vector3 get_Velocity() { }
+  public KartComposite get_KartComposite() { }
+  public void Init(KartComposite kartComposite, KartVisualComposite visual, DependencyManager dependencyManager) { }
+  public void PostInit() { }
+  public void Deinit() { }
+  private string GetEnginePath(KartAudio.EngineType type) { }
+  public void StartEngine(KartAudio.EngineType type) { }
+  public void Update(IUpdateParams param) { }
+  private void StartAmbience() { }
+  private void StopAmbience() { }
+  private void HandleAmbience() { }
+  private void UpdateParameters(KartPhysicsBodyState body, float delta) { }
+  private void HandleEvents(KartPhysicsEventsState events) { }
+  private void HandleGliding(bool val) { }
+  private void CalcDistanceFromPlayer() { }
+  public void SetBoosting(float val = 100) { }
+  private void DoDrifting(KartPhysicsBodyState body, float delta) { }
+  private void HandleDriftHopBoost(KartPhysicsBodyState body, float delta) { }
+  private void HandleAcceleration(float delta) { }
+  private void HandleSlipSlide(KartPhysicsBodyState body, float delta) { }
+  private void HandleSurfaces(KartPhysicsBodyState body, float delta) { }
+  private void HandleElevation(float delta) { }
+  private void SetAirborne(bool val) { }
+  private void HandleAirborne(float delta) { }
+  private void SetRpm(float val) { }
+  private void ClearCollisionEventParameters(AudioEvent a) { }
+  private void HandleScraping(float delta) { }
+  private void StopScraping() { }
+  private void PlayCollision(AestheticSurfaceType surfaceType, KartAudio.CollisionLocation Location, int intensity, bool landing = False, bool isKart = False, KartAudio.CollisionDirection angle = 0, bool scenery = False) { }
+  private void OnCollisionEnter(KartPhysicsCollisionInfo other) { }
+  private void OnCollisionExit(KartPhysicsCollisionInfo other) { }
+  private void OnTriggerEnter(KartPhysicsTriggerInfo other) { }
+  private void OnTriggerExit(KartPhysicsTriggerInfo other) { }
+  public void PickupPickedUp() { }
+  private void InitSurfaces() { }
+  private void PlaySurface(AestheticSurfaceType surf) { }
+  public void PlayVFXAudio() { }
+  public void OpenPortal(Transform trans) { }
+  public void ExitPortal(Transform trans) { }
+  public float GetCharacterId() { }
+  public Transform GetTransform() { }
+  public void SetRanking(int rank) { }
+  public void StartShieldFilter(SuperShieldUsable superShieldRef) { }
+  public void StopShieldFilter(SuperShieldUsable superShieldRef) { }
+  public void StartShield(NormalShieldUsable shieldUsableRef) { }
+  public void ShieldTimeout() { }
+  public void StopShield(NormalShieldUsable shieldUsableRef) { }
+  public void StopShieldImmediate() { }
+  private void HandleShield(float dt) { }
+  public void PlaySpinOut() { }
+  public void OnUsableHit() { }
+  public void HitByWeaponSpeech() { }
+  public void ThrowWeaponSpeech() { }
+  public void StartShuffle() { }
+  public void StopShuffleCancelled() { }
+  public void StopShuffleEquipped() { }
+  public void OnWeaponHit(KartComposite thrower, KartComposite victim, string eventName, string parameterName, float parameterValue) { }
+  public void LaserStrike(bool hitShield) { }
+  public void StopLaserCrackle() { }
+  public void WeaponTargetted(float distance, float range, float delta) { }
+  public void OnRaceFinished() { }
+  public bool IsFarAI() { }
+  public bool ShouldISpeak() { }
+  private bool EventExists(string name) { }
+  public void .ctor() { }

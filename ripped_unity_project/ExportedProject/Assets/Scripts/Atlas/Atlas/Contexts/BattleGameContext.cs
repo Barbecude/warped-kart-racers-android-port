@@ -1,14 +1,17 @@
 using System.Collections;
+using Atlas.Gameplay.Pickups;
+using Atlas.Gameplay.Player;
+using Atlas.UI.Screens;
 using Core.Application;
 using Core.Contexts;
+using Core.Networking;
 
 namespace Atlas.Contexts
 {
-	public class BattleGameContext : IContext
+	public class BattleGameContext : GameContextBase
 	{
-		public const string ContextName = "BattleGameContext";
+		public new const string ContextName = "BattleGameContext";
 
-		private DependencyManager _dependencyManager;
 		private bool _allowFrenzy;
 		private int _frenzyScoreMultiplier = 2;
 		private int _frenzyDurationMs = 30000;
@@ -19,49 +22,40 @@ namespace Atlas.Contexts
 			set { _allowFrenzy = value; }
 		}
 
-		public int ScorePerHit => _isFrenzyActive ? _frenzyScoreMultiplier : 1;
+		public override int ScorePerHit => _isFrenzyActive ? _frenzyScoreMultiplier : 1;
+		public PickupManager PickupBoxManager => PickupManager;
 
 		public bool IsFrenzyActive() => _isFrenzyActive;
 
-		public string GetContextName()
+		public override string GetContextName()
 		{
 			return ContextName;
 		}
 
-		public IEnumerator OnInit(IContextInfo info, DependencyManager dependencyManager)
+		public override IEnumerator OnInit(IContextInfo info, DependencyManager dependencyManager)
 		{
-			_dependencyManager = dependencyManager;
-			yield break;
+			yield return base.OnInit(info, dependencyManager);
 		}
 
-		public IEnumerator OnPostInit(IContextInfo info, DependencyManager dependencyManager)
+		public override IEnumerator OnDeInit()
 		{
-			yield break;
+			yield return base.OnDeInit();
 		}
 
-		public void OnUpdate(IUpdateParams updateParams)
+		public override void OnLateUpdate(IUpdateParams updateParams)
 		{
+			base.OnLateUpdate(updateParams);
 		}
 
-		public void OnPreLateUpdate(IUpdateParams updateParams)
+		public override float GetRankingForPlayer(GameContextPlayer player, out NetworkSessionTime timeStamp)
 		{
+			timeStamp = default;
+			return player != null ? player.NumWeaponHits : 0f;
 		}
 
-		public void OnLateUpdate(IUpdateParams updateParams)
+		public override void SetupGameContextScreen(GameInProgressScreen screen, GameInProgressScreenBehaviour screenBehaviour)
 		{
-		}
-
-		public void OnFixedUpdate(IUpdateParams updateParams)
-		{
-		}
-
-		public IEnumerator OnDeInit()
-		{
-			yield break;
-		}
-
-		public void DeInitEditor()
-		{
+			base.SetupGameContextScreen(screen, screenBehaviour);
 		}
 	}
 }

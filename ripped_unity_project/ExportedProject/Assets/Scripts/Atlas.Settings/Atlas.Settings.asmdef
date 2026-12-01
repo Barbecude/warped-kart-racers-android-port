@@ -1,5 +1,11 @@
 {
   "name": "Atlas.Settings",
-  "references": [],
+  "references": [
+    "Core.Settings",
+    "Core.Cameras",
+    "Atlas.Outlines",
+    "Unity.RenderPipelines.Universal.Runtime",
+    "Unity.RenderPipelines.Core.Runtime"
+  ],
   "allowUnsafeCode": true
 }

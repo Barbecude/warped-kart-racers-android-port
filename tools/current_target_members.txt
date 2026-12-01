@@ -1,0 +1,1192 @@
+================ Core.Actors/Core/Actors/ActorManager.cs ================
+using System.Collections.Generic;
+
+namespace Core.Actors
+{
+	public class ActorManager
+	{
+		public void Init(object groups = null) { }
+		public void EarlyUpdate(object updateParams) { }
+		public void Update(object updateParams) { }
+		public void LateUpdate(object updateParams) { }
+		public void FixedUpdate(object updateParams) { }
+	}
+}
+
+================ Atlas/Atlas/Arcade/ArcadeEvent.cs ================
+L89: 	public abstract class ArcadeEvent
+L92: 		protected GameContextBase _gameContextBase;
+L93: 		protected AtlasDefinitions _atlasDefinitions;
+L94: 		protected NetworkSession _networkSession;
+L95: 		protected AtlasPoolCreator _poolCreator;
+L96: 		protected SaveManager _saveManager;
+L97: 		protected AtlasStats _atlasStats;
+L98: 		protected ArcadeModeDefinition _modeDefinition;
+L99: 		protected ArcadeEventDefinition _eventDefinition;
+L100: 		protected ArcadeEventMetagameData _eventMetagameData;
+L101: 		protected GameContextPlayer _localPlayer;
+L102: 		protected GameInProgressScreen _inProgressScreen;
+L103: 		protected GameInProgressScreenBehaviour _inProgressScreenBehaviour;
+L113: 		public ArcadeModeDefinition ModeDefinition { get => default; }
+L114: 		public ArcadeEventMetagameData EventMetagameData { get => default; }
+L115: 		public ArcadeEventDefinition EventDefinition { get => default; }
+L116: 		public bool DisablePickupBoxes { get => default; }
+L117: 		public int Score { get => default; }
+L118: 		public bool EventRunning { get => default; }
+L119: 		public bool EventEnded { get => default; }
+L120: 		public bool EventEndedWithTimeOut { get => default; }
+L121: 		public abstract GameType GameType { get; }
+L122: 		public void Init(DefinitionID mapId, GameContextBase gameContextBase, AtlasDefinitions atlasDefinitions, NetworkSession networkSession, AtlasPoolCreator poolCreator, SaveManager saveManager, AtlasStats statsManager) { }
+L123: 		public void PostInit(GameContextPlayer localPlayer, GameContextBaseOutroState outroState) { }
+L124: 		public void InitPools(Transform poolRoot) { }
+L125: 		public void DeInit() { }
+L126: 		public void Update(float dt) { }
+L127: 		public void LateUpdate(float dt) { }
+L128: 		public int TimeMsInProgress() { return default; }
+L129: 		public static int GetFakeFinishPositionForMedal(ArcadeEventDefinition.Medal medal) { return default; }
+L131: 		protected void IncrementScore() { }
+L132: 		protected void SetScore(int value) { }
+L133: 		public void InProgressStateStartFirstUpdate() { }
+L134: 		public void UserExitRequested() { }
+L135: 		public void UsableUsed(GameContextPlayer player, UsableDefinition usable, int usesRemaining) { }
+L136: 		public void UsableHitPlayer(GameContextPlayer hitPlayer, GameContextPlayer throwingPlayer, UsableDefinition usable) { }
+L137: 		public void FindAndInitBehaviours(MapDefinition mapDefinition, AddressablesSceneLoader sceneLoader) { }
+L138: 		public void PostSetupGameContextScreen(GameInProgressScreen screen, GameInProgressScreenBehaviour behaviour) { }
+L139: 		public virtual List<SceneInfo> GetAdditionalScenesToLoad() { return default; }
+L140: 		protected void EndEvent(bool timedOut) { }
+L141: 		protected virtual void OnInit() { }
+L142: 		protected virtual void OnInitPools(Transform poolRoot) { }
+L143: 		protected virtual void OnDeInit() { }
+L144: 		protected virtual void OnUpdate(float dt) { }
+L145: 		protected virtual void OnLateUpdate(float dt) { }
+L146: 		protected virtual void OnInProgressStateStartFirstUpdate() { }
+L147: 		protected virtual void OnUsableUsed(GameContextPlayer player, UsableDefinition usable, int usesRemaining) { }
+L148: 		protected virtual void OnUsableHitPlayer(GameContextPlayer hitPlayer, GameContextPlayer throwingPlayer, UsableDefinition usable) { }
+L149: 		protected virtual void OnFindAndInitBehaviours(MapDefinition mapDefinition, AddressablesSceneLoader sceneLoader) { }
+L150: 		protected abstract void RecordStats();
+L151: 		protected abstract int GetMaxScore();
+L152: 		protected virtual int GetVisualScore() { return default; }
+L153: 		public static ArcadeEvent InstantiateEvent(GameType gameType) { return default; }
+L154: 		public static bool IsArcadeGameType(GameType gameType) { return default; }
+L156: 	public abstract class ArcadeEvent<T> : ArcadeEvent
+L158: 		protected T EventDefinition { get => default; }
+================ Atlas/AtlasRawInput.cs ================
+using System;
+using Unity.Mathematics;
+
+namespace Atlas.Input
+{
+	[Serializable]
+	public struct AtlasRawInput
+	{
+		public float2 LeftJoystick;
+		public float2 RightJoystick;
+		public bool Drift;
+		public bool Use;
+		public bool Hop;
+	}
+}
+
+================ Atlas/Atlas/Rendering/AtlasShaders.cs ================
+L90: 	public class AtlasShaders
+L103: 		public static readonly int ToonHighToneMaterialParamId;
+L104: 		public static readonly int ToonMidToneMaterialParamId;
+L105: 		public static readonly int ToonLowToneMaterialParamId;
+L106: 		public static readonly int ProjectionShadowColourMaterialParamId;
+L107: 		public static readonly int ShadowColourFadeMaterialParamId;
+L134: 		public IReadOnlyList<Shader> Shaders { get => default; set { } }
+L135: 		public IReadOnlyList<Shader> ToonShaders { get => default; set { } }
+L136: 		public Shader EnvironmentToonShader { get => default; set { } }
+L137: 		public static bool HasWarmedUpCommonShaders { get => default; set { } }
+L138: 		public static bool HasWarmedUpGameModeShaders { get => default; set { } }
+L140: 		public IEnumerator Init(AssetManager assetManager, AtlasQualitySettings qualitySettings) { return default; }
+L141: 		public void DeInit() { }
+L145: 		public void WarmupForGameModes() { }
+================ Atlas/BattleAIComputeJob.cs ================
+L90: 	public struct BattleAIComputeJob : IJob
+L92: 		public float4 FinalTargetPoint;
+L93: 		public NativeArray<float4> Path;
+L94: 		public int PathArrayLength;
+L95: 		public int PathIndex;
+L96: 		public float KartSpeed;
+L97: 		public float4 KartPos;
+L98: 		public float LookAheadFixedDistance;
+L99: 		public float LookAheadSpeedModifier;
+L100: 		public NativeArray<float4> Result;
+L101: 		public void Execute() { }
+================ Atlas/BattleAIMapBoundsBehaviour.cs ================
+L87: public class BattleAIMapBoundsBehaviour : MonoBehaviour
+L89: 	[SerializeField] protected Transform _mapBoundsBox;
+L90: 	[SerializeField] protected Transform[] _aiNavTargetAreas;
+L92: 	public Transform MapBoundsBox { get => default; }
+L93: 	public List<Transform> TargetAreasList { get => default; }
+L94: 	public void Init() { }
+L95: 	public int GetNearestTargetAreaIndex(Vector3 position) { return default; }
+L96: 	public Vector3 RandomPointWithinTransform(Transform transform) { return default; }
+L97: 	public Vector3 RandomPointWithinBounds() { return default; }
+================ Atlas/BattleAIProcessPathJob.cs ================
+L90: 	public struct BattleAIProcessPathJob : IJob
+L92: 		public float4 FinalTargetPoint;
+L93: 		public NativeArray<float4> Path;
+L94: 		public int PathArrayLength;
+L95: 		public float TargetReachedDistSq;
+L96: 		public NativeArray<float4> ProcessedPath;
+L97: 		public NativeArray<int> ProcessPathLength;
+L98: 		public void Execute() { }
+================ Atlas/Atlas/Contexts/BattleGameContext.cs ================
+using System.Collections;
+using Core.Application;
+using Core.Contexts;
+
+namespace Atlas.Contexts
+{
+	public class BattleGameContext : IContext
+	{
+		public const string ContextName = "BattleGameContext";
+
+		private DependencyManager _dependencyManager;
+		private bool _allowFrenzy;
+		private int _frenzyScoreMultiplier = 2;
+		private int _frenzyDurationMs = 30000;
+		private bool _isFrenzyActive;
+
+		public bool AllowFrenzy
+		{
+			set { _allowFrenzy = value; }
+		}
+
+		public int ScorePerHit => _isFrenzyActive ? _frenzyScoreMultiplier : 1;
+
+		public bool IsFrenzyActive() => _isFrenzyActive;
+
+		public string GetContextName()
+		{
+			return ContextName;
+		}
+
+		public IEnumerator OnInit(IContextInfo info, DependencyManager dependencyManager)
+		{
+			_dependencyManager = dependencyManager;
+			yield break;
+		}
+
+		public IEnumerator OnPostInit(IContextInfo info, DependencyManager dependencyManager)
+		{
+			yield break;
+		}
+
+		public void OnUpdate(IUpdateParams updateParams)
+		{
+		}
+
+		public void OnPreLateUpdate(IUpdateParams updateParams)
+		{
+		}
+
+		public void OnLateUpdate(IUpdateParams updateParams)
+		{
+		}
+
+		public void OnFixedUpdate(IUpdateParams updateParams)
+		{
+		}
+
+		public IEnumerator OnDeInit()
+		{
+			yield break;
+		}
+
+		public void DeInitEditor()
+		{
+		}
+	}
+}
+
+================ Core.Cameras/Core/Cameras/CameraManager.cs ================
+using UnityEngine;
+
+namespace Core.Cameras
+{
+	public class CameraManager
+	{
+		public void Init(GameObject root) { }
+		public void DeInit() { }
+	}
+}
+
+================ Atlas/Atlas/Gameplay/Kart/CharacterVisualBehaviour.cs ================
+using Atlas.Rendering;
+using UnityEngine;
+
+namespace Atlas.Gameplay.Kart
+{
+	public class CharacterVisualBehaviour : BaseVisualBehaviour
+	{
+		public static readonly int AnimFinishedState = Animator.StringToHash("AnimFinished");
+		public static readonly int ReactAngryParamId = Animator.StringToHash("ReactAngry");
+
+		[SerializeField]
+		private Transform _rightHandAttachTransform;
+
+		[SerializeField]
+		private Transform _leftHandAttachTransform;
+
+		[SerializeField]
+		private CameraAdaptiveBlendShapesBehaviour _cameraAdaptiveBlendShapesBehaviour;
+
+		[SerializeField]
+		private bool _hasOwnSteeringWheel;
+
+		[SerializeField]
+		private AnimatorOverrideController _kartAnimatorOverride;
+
+		[SerializeField]
+		private ParticleSystem _dizzyParticleSystem;
+
+		public Transform RightHandAttachTransform => _rightHandAttachTransform;
+		public Transform LeftHandAttachTransform => _leftHandAttachTransform;
+		public CameraAdaptiveBlendShapesBehaviour CameraAdaptiveBlendShapesBehaviour => _cameraAdaptiveBlendShapesBehaviour;
+		public bool HasOwnSteeringWheel => _hasOwnSteeringWheel;
+		public AnimatorOverrideController KartAnimatorOverride => _kartAnimatorOverride;
+		public bool AnimFinished => _animator.GetBool(AnimFinishedState);
+		public ParticleSystem DizzyParticleSystem => _dizzyParticleSystem;
+
+		public void UpdateBlendShapesWithCamera(Camera camera, float kartToCamDistance)
+		{
+			if (_cameraAdaptiveBlendShapesBehaviour != null)
+			{
+				_cameraAdaptiveBlendShapesBehaviour.UpdateWithCamera(camera, kartToCamDistance);
+			}
+		}
+
+		public void InvulnChanged(bool invuln)
+		{
+			if ((bool)_dizzyParticleSystem)
+			{
+				if (invuln)
+				{
+					_dizzyParticleSystem.Play(true);
+				}
+				else
+				{
+					_dizzyParticleSystem.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+				}
+			}
+		}
+
+		public void TriggerReactAngry()
+		{
+			_animator.SetTrigger(ReactAngryParamId);
+		}
+	}
+}
+
+================ Atlas/Atlas/Contexts/GameContextInfoBase.cs ================
+L89: 	public class GameContextInfoBase : IContextInfo
+L91: 		public string GameContextId;
+L92: 		public GameType GameType;
+L93: 		public DefinitionID KartFollowCameraConfigID;
+L94: 		public List<SceneInfo> Scenes;
+L95: 		public int ActiveSceneIndex;
+L96: 		public DefinitionID MapId;
+L97: 		public DefinitionID EventId;
+L98: 		public DefinitionID AiKartHandlingId;
+L99: 		public DefinitionID AiDefinitionID;
+L100: 		public DefinitionID PickupBoxDefinitionID;
+L101: 		public DefinitionID PickupLimitsDefinitionID;
+L102: 		public string MapDisplayNameLocKey;
+L103: 		public int NumberOfAi;
+L104: 		public int PlayerStartPosIndex;
+L105: 		public KartLoadout LocalPlayerLoadout;
+L106: 		public ReadOnlyCollection<RemoteKartLoadout> RemotePlayerLoadouts;
+L107: 		public ReadOnlyCollection<KartLoadout> AiPlayerLoadout;
+L108: 		public EventDefinition.EventDuration DurationType;
+L109: 		public int Duration;
+L110: 		public float ExitPortalDelayRespawnTime;
+L111: 		public float TransitionOutRespawnTime;
+L112: 		public float ExitPortalInvulnTime;
+================ Atlas/Atlas/Gameplay/Player/GameContextPlayer.cs ================
+L89: 	public class GameContextPlayer : IActor
+L91: 		public const int TimeToSubtractFromFinalTimes = 4005;
+L116: 		public KartComposite KartComposite { get => default; }
+L117: 		public int CurrentLap { get => default; }
+L118: 		public float2 TrackPolylineCoord { get => default; }
+L119: 		public bool IsLocalPlayer { get => default; }
+L120: 		public bool IsHumanPlayer { get => default; }
+L121: 		public bool IsFacingWrongWay { get => default; }
+L122: 		public bool ShowWrongWayIndicator { get => default; }
+L123: 		public DefinitionID LastHeldUsableId { get => default; }
+L124: 		public List<PlacementHomingProjectile> PlacementProjectiles { get => default; }
+L125: 		public List<ProximityHomingProjectile> ProximityProjectiles { get => default; }
+L126: 		public NetworkSessionTime RaceStartTime { get => default; }
+L127: 		public int PlayerPosition { get => default; }
+L128: 		public int NumWeaponHits { get => default; }
+L129: 		public NetworkSessionTime LastWeaponHitTime { get => default; }
+L130: 		public bool HasFinished { get => default; }
+L131: 		public bool Dnf { get => default; }
+L132: 		public bool HasKartIndicator { get => default; set { } }
+L133: 		public string DisplayName { get => default; set { } }
+L134: 		public Sprite HeadIcon { get => default; set { } }
+L135: 		public GameObject AutoDriveHighlight { get => default; set { } }
+L136: 		public bool IsAutoDriveHighlightActive { get => default; }
+L137: 		public Color PlayerColor { get => default; }
+L138: 		public KartLoadout KartLoadout { get => default; }
+L139: 		public int RaceEndTime { get => default; }
+L140: 		public void Init(KartComposite kartComposite, KartLoadout kartLoadout, MapBehaviour mapBehaviour, GameContextPlayerManager gameContextPlayerManager, Network network, Color playerColor) { }
+L141: 		public void DeInit() { }
+L142: 		public void SetNumWeaponHitScore(int weaponHitScore, NetworkSessionTime timeStamp) { }
+L143: 		public void AddNumWeaponHitScore(int addWeaponHitScore, NetworkSessionTime timeStamp) { }
+L144: 		public void FixedUpdate(IUpdateParams updateParams) { }
+L145: 		public void PreFixedUpdate(IUpdateParams updateParams) { }
+L146: 		public void PostFixedUpdate(IUpdateParams updateParams) { }
+L147: 		public void EarlyUpdate(IUpdateParams updateParams) { }
+L148: 		public void Update(IUpdateParams updateParams) { }
+L149: 		public void LateUpdate(IUpdateParams updateParams) { }
+L150: 		public void UsablePickedUp(DefinitionID usableID) { }
+L151: 		public void UsablePickedUpResponse(DefinitionID usableID) { }
+L152: 		public float GetRaceProgress() { return default; }
+L153: 		public void SetKartProgressToBeginningOfLap(int lap, bool afterHalfWayMark) { }
+L154: 		public void OnFinishedGame(NetworkSessionTime finishTime) { }
+L155: 		public void SetPlayerPosition(int position) { }
+L156: 		public void SetStartTime(NetworkSessionTime now) { }
+L157: 		public void OverrideLapPositionState(float2 trackCoords, int lapsCompleted, bool hasPassedHalfwayMark) { }
+================ Core.Networking/GameMode.cs ================
+using FlatBuffers;
+using System;
+using System.Collections.Generic;
+using Unity.Collections;
+using Unity.Jobs;
+using UnityEngine;
+
+namespace Core.Networking
+{
+	[Serializable]
+	public struct GameMode : IFlatbufferObject
+	{
+		private Struct __p;
+		public ByteBuffer ByteBuffer { get => default; }
+		public sbyte State { get => default; }
+		public int StateTime { get => default; }
+		public uint SyncId { get => default; }
+		public byte ExtraData { get => default; }
+	}
+}
+
+================ Atlas/Atlas/Gameplay/Kart/GliderVisualBehaviour.cs ================
+using UnityEngine;
+
+namespace Atlas.Gameplay.Kart
+{
+	public class GliderVisualBehaviour : BaseVisualBehaviour
+	{
+		private static readonly int GliderOffNameHash = Animator.StringToHash("Glider_Off");
+
+		[SerializeField]
+		private GameObject _leftTrailGameObject;
+
+		[SerializeField]
+		private GameObject _rightTrailGameObject;
+
+		public bool ShouldGliderBeVisible
+		{
+			get
+			{
+				if (_animator == null)
+				{
+					return false;
+				}
+				return _animator.GetCurrentAnimatorStateInfo(0).shortNameHash != GliderOffNameHash;
+			}
+		}
+
+		public void SetTrailsEnabled(bool enabled)
+		{
+			if (_leftTrailGameObject != null)
+			{
+				_leftTrailGameObject.SetActive(enabled);
+			}
+			if (_rightTrailGameObject != null)
+			{
+				_rightTrailGameObject.SetActive(enabled);
+			}
+		}
+	}
+}
+
+================ Atlas/KartLoadout.cs ================
+L91: 	public struct KartLoadout
+L93: 		public DefinitionID Character;
+L94: 		public DefinitionID Kart;
+L95: 		public DefinitionID Glider;
+L96: 		public DefinitionID Antenna;
+L97: 		public DefinitionID Wheels;
+L98: 		public DefinitionID Extra1;
+L99: 		public DefinitionID Extra2;
+L100: 		public DefinitionID Extra3;
+L101: 		public bool IsLoadoutEmpty { get => default; }
+L102: 		public void ClearLoadout() { }
+L103: 		public static KartLoadout FromNetworkLoadOut(NetworkLoadout data) { return default; }
+L104: 		public static ReadOnlyCollection<KartLoadout> FromNetworkLoadOut(List<NetworkLoadout> data) { return default; }
+L105: 		public static KartLoadout FromSaveGame(SaveData saveData) { return default; }
+L106: 		public static KartLoadout FixInvalidKartLoadout(KartLoadout kartLoadout, AtlasDefinitions atlasDefinitions) { return default; }
+L107: 		public static KartLoadout FixInvalidKartLoadoutWithAvailable(KartLoadout kartLoadout, AtlasDefinitions atlasDefinitions, SaveManager saveManager, SeasonsManager seasonsManager) { return default; }
+L108: 		public static bool IsLoadoutFullyUnlocked(KartLoadout loadout, UnlockManager unlockManager) { return default; }
+================ Atlas/Atlas/Lighting/LightWorld.cs ================
+L89: 	public class LightWorld
+L92: 		public struct Member
+L94: 			public ILightWorldSample Sample;
+L95: 			public List<Material> OverridableMaterials;
+L96: 			public List<Material> NotOverridableMaterials;
+L97: 			public Material DropShadowMaterial;
+L98: 			public LightVolumeParams.CelShadingParams OverrideCelShadingParams;
+L99: 			public float OverrideCelShadingBlend;
+L100: 			public LightVolumeParams.CelShadingParams LastCelShadingParams;
+L101: 			public LightVolumeParams.CelShadingParams LastOverrideCelShadingParams;
+L102: 			public LightVolumeParams.ShadowParams LastShadowParams;
+L103: 			public bool OneUpdateThenUnRegister;
+L120: 		public LightVolumeParams GlobalLightVolumeParams { get => default; set { } }
+L121: 		public void Init(AtlasQualitySettings atlasQualitySettings) { }
+L122: 		public void DeInit() { }
+L123: 		public void SetLightVolumes(LightVolumeBehaviour[] lightVolumeBehaviours) { }
+L124: 		public void Update() { }
+L125: 		public void RunQueryJob(List<float4> pointsToQueryList, List<LightVolumeParams> resultsList, in LightVolumeParams globalLightVolumeParams) { }
+L126: 		public void OverrideMemberCelShading(ILightWorldSample sample, LightVolumeParams.CelShadingParams celShadingParams, float blend) { }
+L127: 		public void ClearOverrideMemberCelShading(ILightWorldSample sample) { }
+L128: 		public void RegisterMember(ILightWorldSample sample, List<Material> overridableMaterials, List<Material> notOverridableMaterials, Material dropShadow, bool oneUpdateThenUnRegister) { }
+L129: 		public void RegisterMember(KartComposite kartComposite) { }
+L130: 		public void UnRegisterMember(ILightWorldSample sample) { }
+L131: 		public void UnRegisterMember(KartComposite kartComposite) { }
+L132: 		public void UnRegisterAllMembers() { }
+L133: 		public static float4 ColorToFloat4(in Color colour, float w) { return default; }
+================ Atlas/Atlas/Rendering/MaterialDuplicator.cs ================
+L89: 	public class MaterialDuplicator
+L92: 		public struct MaterialPair
+L94: 			public int RefCount;
+L95: 			public Material Original;
+L96: 			public Material Duplicate;
+L97: 			public int ID;
+L103: 		public List<Material> DuplicateMaterialList { get => default; }
+L104: 		public IReadOnlyList<MaterialDuplicator.MaterialPair> MaterialPairs { get => default; }
+L105: 		public void Init(int initialMaterialCapacity, int initialMeshRenderCapacity, int initialMeshRenderMaterialCapacity) { }
+L106: 		public void DeInit() { }
+L107: 		public void Clear() { }
+L108: 		public void DuplicateRendererMaterial(GameObject rootGameObject, IReadOnlyList<Shader> onlyWithShaders, string tagFilter, int id) { }
+L109: 		public void DuplicateRendererMaterial(List<Renderer> renderers, IReadOnlyList<Shader> onlyWithShaders, string tagFilter, int id) { }
+L110: 		public void RemoveDuplicatedMaterials(GameObject rootGameObject, IReadOnlyList<Shader> onlyWithShaders, string tagFilter, int id) { }
+L111: 		public Material GetCachedOrDuplicate(Material original, int id) { return default; }
+================ Atlas/Atlas/Networking/Network.cs ================
+L90: 	public class Network
+L92: 		public delegate void SessionChangeDelegate(NetworkSession session);
+L105: 		public bool IsSinglePlayer { get => default; }
+L106: 		public uint LocalPlayerSyncId { get => default; }
+L107: 		public bool IsInited { get => default; set { } }
+L108: 		public void Init(DependencyManager dependencyManager) { }
+L109: 		public void DeInit() { }
+L110: 		public void EarlyUpdate() { }
+L111: 		public void Update(IUpdateParams updateParams) { }
+L112: 		public void LateUpdate() { }
+L113: 		public NetworkSession GetSession() { return default; }
+L114: 		public NetworkLobby Lobby() { return default; }
+L115: 		public FixedString64Bytes GetLastSessionId() { return default; }
+L116: 		public void EndSession() { }
+L117: 		public bool IsSessionHost() { return default; }
+L119: 		public void OnSinglePlayerRequested(int numberOfAi) { }
+L120: 		public void OnSinglePlayerFallBackRequested(NetworkHostConfig config) { }
+L124: 		public void StartDebugHostMigration() { }
+L125: 		public void EndDebugHostMigration() { }
+================ Core.Networking/NetworkCar.cs ================
+using System;
+using System.Collections.Generic;
+using Unity.Collections;
+using Unity.Jobs;
+using UnityEngine;
+
+namespace Core.Networking
+{
+	[Serializable]
+	public struct NetworkCar
+	{
+		public uint SyncId;
+		public bool Own;
+		public sbyte BattleScore;
+		public NetworkSessionTime LastHitTime;
+	}
+}
+
+================ Atlas/Atlas/Networking/NetworkIdentifiers.cs ================
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace Atlas.Networking
+{
+	public class NetworkIdentifiers
+	{
+		private readonly Dictionary<string, int> _keys = new Dictionary<string, int>();
+
+		public void Init()
+		{
+			_keys.Clear();
+		}
+
+		public void DeInit()
+		{
+			_keys.Clear();
+		}
+
+		public void AddDefinitions<T>(IEnumerable<T> definitions) where T : Object
+		{
+			if (definitions == null) return;
+			foreach (T def in definitions)
+			{
+				if (def != null && !_keys.ContainsKey(def.name))
+				{
+					_keys[def.name] = _keys.Count;
+				}
+			}
+		}
+
+		public void FinishAddingAndGenerateKeys()
+		{
+		}
+	}
+}
+
+================ Core.Networking/NetworkPlayer.cs ================
+namespace Core.Networking
+{
+	public struct NetworkPlayer
+	{
+		public enum NetworkPlayerType
+		{
+			Local = 0,
+			Remote = 1,
+			LocalAi = 2,
+			RemoteAi = 3
+		}
+
+		public string Id;
+		public NetworkPlayerType Type;
+		public uint SyncId;
+		public string DisplayName;
+		public uint FallbackSyncId;
+
+		public bool IsLocal() => Type == NetworkPlayerType.Local;
+		public bool IsRemote() => Type == NetworkPlayerType.Remote;
+		public bool IsAI() => Type == NetworkPlayerType.LocalAi || Type == NetworkPlayerType.RemoteAi;
+	}
+}
+================ Atlas/NetworkResultsStanding.cs ================
+L90: 	public struct NetworkResultsStanding
+L92: 		public NetworkEventStanding Standing;
+L93: 		public int Position;
+L94: 		public GameContextPlayer Player;
+================ Atlas/Atlas/Gameplay/NetworkResultsUpdater.cs ================
+L89: 	public class NetworkResultsUpdater
+L100: 		public Action<NetworkResultsStanding> OnSingleResultUpdated;
+L108: 		public uint GetStarsAwardedForPosition(int position) { return default; }
+L109: 		public uint GetStarsAwardedForDnf() { return default; }
+L112: 		public void Init(DependencyManager dependencyManager, GameContextPlayerManager playerManager, GameContextBase gameContext, GameContextDefinition gameContextDefinition) { }
+L113: 		public void DeInit() { }
+L114: 		public int GetLocalPlayerFinishPosition() { return default; }
+L115: 		public NetworkSessionTime GetRaceEndedTime() { return default; }
+L116: 		public ReadOnlyCollection<NetworkResultsStanding> GetNetworkResults() { return default; }
+================ Core.Networking/NetworkSessionTime.cs ================
+using System;
+using System.Collections.Generic;
+using Unity.Collections;
+using Unity.Jobs;
+using UnityEngine;
+
+namespace Core.Networking
+{
+	[Serializable]
+	public struct NetworkSessionTime
+	{
+		public readonly int Value;
+		public readonly bool IsValid;
+		public static bool LogErrorsAsWarnings;
+		private readonly int _epoch;
+		private readonly NetworkSessionId _sessionId;
+		public uint ValueUnsigned { get => default; }
+	}
+}
+
+================ Core.Networking/NetworkUsable.cs ================
+using System;
+using System.Collections.Generic;
+using Unity.Collections;
+using Unity.Jobs;
+using UnityEngine;
+
+namespace Core.Networking
+{
+	[Serializable]
+	public struct NetworkUsable
+	{
+		public uint SyncId;
+		public short GroupId;
+		public byte ChargesRemaining;
+		public short UsableKey;
+		public byte Action;
+		public NetworkSessionTime TimeStamp;
+		public Vector3 Position;
+		public bool HasPosition { get => default; }
+	}
+}
+
+================ Core.Networking/NetworkVisualState.cs ================
+namespace Core.Networking
+{
+	public struct NetworkVisualState
+	{
+		public enum VisualState
+		{
+			None = 0,
+			Spinning = 1,
+			Flip = 4,
+			Boosting = 8,
+			Drifting = 16,
+			Grounded = 32,
+			Flying = 64,
+			DriftBoostStartedLeftSide = 128,
+			DriftBoostLevel1 = 256,
+			DriftBoostLevel2 = 512,
+			DriftBoostLevel3 = 1024,
+			Invuln = 2048,
+			HitInvuln = 4096
+		}
+
+		public ushort Flags;
+		public byte HopCounter;
+		public byte HopBoostCounter;
+		public byte RespawnCounter;
+		public sbyte SteeringWheel;
+
+		public bool IsSet(VisualState state)
+		{
+			return (Flags & (ushort)state) != 0;
+		}
+
+		public void SetFlag(VisualState state)
+		{
+			Flags |= (ushort)state;
+		}
+	}
+}
+
+================ Atlas/Atlas/Gameplay/ObjectTagBehaviour.cs ================
+using Atlas.Gameplay.Kart;
+using UnityEngine;
+
+namespace Atlas.Gameplay
+{
+	public class ObjectTagBehaviour : MonoBehaviour
+	{
+		[SerializeField]
+		private FloorSurfaceType _floorSurfaceType;
+
+		[SerializeField]
+		private AestheticSurfaceType _aestheticSurfaceType;
+
+		[SerializeField]
+		private bool _canHopOver;
+
+		[SerializeField]
+		private bool _isGlideTrigger;
+
+		[SerializeField]
+		private bool _isBoostTrigger;
+
+		[SerializeField]
+		private bool _isHopBoostTrigger;
+
+		[SerializeField]
+		private bool _isHopGravityTrigger;
+
+		public FloorSurfaceType FloorSurfaceType => _floorSurfaceType;
+		public AestheticSurfaceType AestheticSurfaceType => _aestheticSurfaceType;
+		public bool CanHopOver => _canHopOver;
+		public bool IsGlideTrigger => _isGlideTrigger;
+		public bool IsBoostTrigger => _isBoostTrigger;
+		public bool IsHopBoostTrigger => _isHopBoostTrigger;
+		public bool IsHopGravityTrigger => _isHopGravityTrigger;
+	}
+}
+
+================ Atlas/Atlas/Gameplay/PauseManager.cs ================
+L10: 	public class PauseManager
+L12: 		private enum Request
+L19: 		public Action OnQuit;
+L20: 		public Action OnRestart;
+L32: 		public bool IsGameplayPaused()
+L37: 		public bool IsPauseMenuShowing()
+L42: 		public void Init(AtlasUIManager uiManager, AtlasAudioManager audioManager)
+L48: 		public void Init(AtlasUIManager uiManager, Network network, MusicManager musicManager, ContextManager contextManager, ApplicationBehaviour applicationBehaviour)
+L58: 		public void DeInit()
+L71: 		public void UserPause()
+L76: 		public void Pause(bool showPauseMenu, bool hostMigration = false, bool isFTUE = false)
+L87: 		public void UnPause(bool isFTUE = false)
+L98: 		public void LateUpdate()
+L112: 		public void SetNetworkTimePause(bool pause)
+================ Atlas/Atlas/Gameplay/Pickups/PickupBox.cs ================
+L89: 	public class PickupBox : ICollidableOwner
+L91: 		protected PickupBoxBehaviour _pickupBoxBehaviour;
+L103: 		public PickupBoxBehaviour PickupBoxBehaviour { get => default; }
+L104: 		public PickupSpotBehaviour PickupSpotBehaviour { get => default; }
+L105: 		public PickupTableDefinition PlayerPickupTableDefinition { get => default; }
+L106: 		public PickupTableDefinition AiPickupTableDefinition { get => default; }
+L107: 		public float RespawnTimer { get => default; }
+L108: 		public bool IsBoxAvailable { get => default; }
+L109: 		public HashSet<UsableType> UsableTypes { get => default; }
+L110: 		public PickupBoxDefinition PickupBoxDefinition { get => default; }
+L111: 		public int BattleMapAreaIndex { get => default; }
+L112: 		public void Init(in PickupBoxBehaviour pickupBoxBehaviour, in PickupBoxDefinition pickupBoxDefinition, in PickupSpotBehaviour pickupSpotBehaviour, AtlasDefinitions definitions, int battleMapAreaIndex) { }
+L113: 		public void DeInit() { }
+L114: 		public void SpawnBox() { }
+L115: 		public void DeSpawnBox() { }
+L116: 		public void UpdateDeSpawnBox() { }
+L117: 		public void DestroyBox() { }
+L118: 		public void CountDownRespawnTimer(float deltaTime) { }
+L119: 		public void ResetRespawnTimer() { }
+L120: 		public void OnTriggerEnter(Collider collider) { }
+L121: 		public void OnCollisionEnter(Collision collision) { }
+L122: 		public void OnCollisionStay(Collision collision) { }
+L123: 		public void OnCollisionExit(Collision collision) { }
+L124: 		public void OnTriggerStay(Collider collider) { }
+L125: 		public void OnTriggerExit(Collider collider) { }
+================ Atlas/Atlas/Atlas_Missing_Types.cs ================
+L88: public class LeaderboardSuffixLocIDs
+L90: 	public string prefix;
+L91: 	public string first;
+L92: 	public string second;
+L93: 	public string third;
+L94: 	public string fourth;
+L95: 	public string fifth;
+L96: 	public string sixth;
+L97: 	public string seventh;
+L98: 	public string eighth;
+L99: 	public string ninth;
+L100: 	public string tenth;
+L101: 	public string eleventh;
+L102: 	public string twelfth;
+L103: 	public string GetLocID(int position) { return default; }
+L106: public struct PolyLinePointBurst
+L108: 	public float4 Location;
+L109: 	public float4 Delta;
+L110: 	public float4 Tangent;
+L111: 	public float4 Perpendicular;
+L112: 	public float4 Normal;
+L113: 	public float LeftWidth;
+L114: 	public float RightWidth;
+L115: 	public float DistanceFromStart;
+L116: 	public float DistanceToNext;
+L117: 	public float DistanceToEnd;
+L118: 	public float ReciprocalDeltaLength;
+L119: 	public float ReciprocalSquaredDeltaLength;
+L120: 	public float DistanceFromPrev;
+L121: 	public static NativeArray<PolyLinePointBurst> FromRacePolyLine(RacePolyLine line) { return default; }
+L124: public struct RacePolyLineBurst
+L126: 	public int StartKnotIndex;
+L127: 	public int EndKnotIndex;
+L128: 	public float TotalDistance;
+L129: 	public int PointsStartIndex;
+L130: 	public int PointsEndIndex;
+L131: 	public int PointCount;
+L132: 	public bool IsLoop;
+L133: 	public int SplineBranchIndex;
+L137: 	public class RandomDefinitionIDPool
+L141: 		public List<DefinitionID> DefinitionList { get => default; }
+L142: 		public bool IsValid() { return default; }
+L143: 		public DefinitionID GetNextDefinitionID() { return default; }
+L144: 		public bool IsIndexLooped() { return default; }
+L145: 		public void ResetIndex() { }
+L146: 		public void AddDefinitionIDToList(DefinitionID id) { }
+L148: 	public class RandomPoolByDefinitionID
+L153: 		public DefinitionID GetNextDefinitionIDFromPoolByKey(DefinitionID key) { return default; }
+L154: 		public DefinitionID GetNextRandomDefinitionID() { return default; }
+L159: 	public class SpeechParam
+L161: 		public string _name;
+L162: 		public float _value;
+L167: 	public class DebugBucketDisplay
+L169: 		public int headerID;
+L170: 		public int textID;
+L171: 		public int cachedNumAssets;
+L176: 	public class Date
+L186: 		public int Day { get => default; }
+L187: 		public int Month { get => default; }
+L188: 		public int Year { get => default; }
+L189: 		public int Hour { get => default; }
+L190: 		public int Minute { get => default; }
+L191: 		public int Second { get => default; }
+L192: 		public bool IsValidDate() { return default; }
+L193: 		public DateTime GetDateTime() { return default; }
+L194: 		public void Set(int day, int month, int year) { }
+L195: 		public void Set(int day, int month, int year, int minute, int second) { }
+L198: 	public struct DateRange
+L200: 		public Date StartTime;
+L201: 		public Date EndTime;
+L202: 		public bool IsDateTimeWithinRange(DateTime dateTime) { return default; }
+L203: 		public bool DoesDateRangeOverlap(DateRange comparisonDateRange) { return default; }
+L205: 	public class FeatureableMap
+L207: 		public DefinitionRef<MapDefinition> Map;
+L210: 	public struct HomeScreenIPSetup
+L212: 		public Color BackgroundColour;
+L213: 		public Color FloorDiscColour;
+L214: 		public int FloorObjectsIndex;
+L215: 		public int IPBackgroundIndex;
+L218: 	public struct PickupTableItem
+L220: 		public DefinitionID ID;
+L221: 		public int Weightage;
+L224: 	public struct PickupTableRow
+L226: 		public int MaxDistanceOrPosition;
+L227: 		public PickupTableItem[] Distribution;
+L229: 	public class RotationDate
+L231: 		public int Day;
+L232: 		public int Month;
+L233: 		public int Year;
+L235: 	public class RotationEntry
+L237: 		public DefinitionRef<SeasonDefinition> SeasonRef;
+L239: 	public class UpdateMessageData : MetagameData
+L242: 		public LocalisationManager LocalisationManager;
+L243: 		public UpdateMessageDefinition UpdateMessageDefinition { get => default; }
+L244: 		public override string ID { get => default; }
+L250: 	public struct FrontEndCameraEntry
+L252: 		public FrontEndCameraPosition Position;
+L253: 		public CinemachineVirtualCamera Camera;
+L256: 	public struct FrontEndKartInfo
+L258: 		public KartComposite Kart;
+L259: 		public KartPartLoader PartLoader;
+L260: 		public KartFEAnimator FEAnimator;
+L261: 		public bool RequestedVisible;
+L262: 		public bool GreyScaleLockedItems;
+L263: 		public FrontEndKartPose KartPose;
+L264: 		public PedestalBehaviour PedestalBehaviour;
+L265: 		public PortalState PortalState;
+L266: 		public PortalVFXBehaviour Portal;
+L267: 		public float PortalTime;
+L272: 	public class RaceKnot
+L284: 		public int PrimaryNext { get => default; }
+L285: 		public int PrimaryPrev { get => default; }
+L286: 		public RacePolyLine PrimaryNextPoly { get => default; }
+L287: 		public bool IsMainRoute { get => default; }
+L288: 		public bool IsBranchedRoute { get => default; }
+L289: 		public bool IsStartEnd { get => default; }
+L290: 		public int ID { get => default; }
+L291: 		public int KnotBehaviourID { get => default; }
+L292: 		public float3 WorldPos { get => default; }
+L293: 		public int[] NextKnots { get => default; }
+L294: 		public int[] PreviousKnots { get => default; }
+L295: 		public int[] NextKnotsProbabilityWeight { get => default; }
+L296: 		public RacePolyLine[] PolyLinesToNext { get => default; }
+L297: 		public float DistToLap { get => default; }
+L298: 		public float DistFromStartLap { get => default; }
+L299: 		public void AddNextKnot(int nextID, int nextProbabilityWeight, RacePolyLine polyLine) { }
+L300: 		public void AddPreviousKnot(int prevID) { }
+L301: 		public void DeInit() { }
+L302: 		public int RandomNextKnotIndex() { return default; }
+L303: 		public void ComputeDistanceToLap(List<RaceKnot> raceKnots) { }
+L306: 	public struct RaceKnotBurst
+L308: 		public int Index;
+L309: 		public float4 WorldPos;
+L310: 		public int StartNextKnotsIndex;
+L311: 		public int EndNextKnotsIndex;
+L312: 		public int StartPrevKnotsIndex;
+L313: 		public int EndPrevKnotsIndex;
+L314: 		public bool IsBranchedRoute;
+L315: 		public float DistToLap;
+L316: 		public float DistFromStartLap;
+L317: 		public bool IsStartEnd;
+L320: 	public struct RacePolyLineCache
+L322: 		public RacePolyLine Polyline;
+L323: 		public RaceKnot Lower;
+L324: 		public RaceKnot Upper;
+L327: 	public struct RaceSplineBurstData
+L329: 		public NativeArray<RaceKnotBurst> RaceKnots;
+L330: 		public NativeArray<RacePolyLineBurst> RacePolylines;
+L331: 		public NativeArray<int> NextKnotsID;
+L332: 		public NativeArray<int> NextKnotsProbabilityWeight;
+L333: 		public NativeArray<int> PolyLinesToNext;
+L334: 		public NativeArray<int> PreviousKnotsID;
+L335: 		public NativeArray<int> PolyLinesFromPrev;
+L336: 		public NativeArray<PolyLinePointBurst> RacePolyLinePoints;
+L337: 		public NativeArray<bool> IsSwitchActiveToNext;
+L338: 		public float TotalLapDist;
+L341: 	public struct RaceSplineBurstJobResult
+L343: 		public bool Success;
+L344: 		public float4 TargetWorldCoords;
+L345: 		public float2 TrackCoords;
+L346: 		public float4 ClosestPointOnTrack;
+L347: 		public RaceSplineCacheParams RaceSplineCache;
+L350: 	public struct RaceSplineProbability
+L352: 		public string Name;
+L353: 		public int ProbabilityWeight;
+L355: 	public class RaceSplineSwitchConfig
+L357: 		public SplineBranchBehaviour BranchBehaviour;
+L358: 		public float ActiveDuration;
+L360: 		public int PolylineBurstIndex { get => default; }
+L361: 		public void SetPolylineBurstIndex(int index) { }
+L363: 	public class RaceSplineSwitchLoop
+L365: 		public RaceSplineSwitchConfig[] RaceSplineSwitchConfigs;
+L368: 		public float Duration { get => default; }
+L369: 		public float Timer { get => default; }
+L370: 		public void SetDuration(float duration) { }
+L371: 		public void OnUpdate(float deltaTime) { }
+L374: 	public struct TransformData
+L376: 		public Vector3 LocalPosition;
+L377: 		public Quaternion LocalRotation;
+L378: 		public Vector3 LocalScale;
+L381: 	public struct VFXTriggerSpeedRange
+L383: 		public bool IsEnabled;
+L384: 		public float MinSpeed;
+L385: 		public float MaxSpeed;
+L391: 	public struct RaceAIRubberBandingRule
+L393: 		public static readonly RaceAIRubberBandingRule RaceAIRubberBandingRuleInvalid;
+L394: 		public float RaceProgressApplicable;
+L395: 		public float CatchupDistanceFromPlayer;
+L396: 		public float CatchupSpeedFactor;
+L397: 		public float SlowDownDistanceFromPlayer;
+L398: 		public float SlowdownSpeedFactor;
+L399: 		public bool IsValid { get => default; }
+L404: 	public static class GameContextPlayerEvents
+L406: 		public delegate void UsablePickedUpDelegate(GameContextPlayer player, int shuffleTimeMs);
+L407: 		public delegate void PlayerDelegate(GameContextPlayer player);
+L408: 		public delegate void PlayerDriftButtonStateDelegate(GameContextPlayer player, bool driftButtonState);
+L409: 		public delegate void UsableActionDelegate(GameContextPlayer player, UsableDefinition usable, int usesRemaining);
+L410: 		public delegate void UsableActionDetachDelegate(GameContextPlayer player, UsableDefinition usable, int usesRemaining, bool immediate);
+L411: 		public delegate void UsableHitPlayerDelegate(GameContextPlayer hitPlayer, GameContextPlayer throwingPlayer, UsableDefinition usable);
+L412: 		public delegate void UsableHitShieldDelegate(GameContextPlayer hitPlayer, GameContextPlayer throwingPlayer, UsableDefinition usable, UsableDefinition shieldDefinition);
+L413: 		public delegate void UsableHoppedOverDelegate(GameContextPlayer player, UsableType usableType);
+L414: 		public delegate void SplatDelegate(string id, bool loop);
+L417: 	public struct PlayerRankingPair
+L419: 		public GameContextPlayer Player;
+L420: 		public float PlayerRankValue;
+L421: 		public NetworkSessionTime PlayerRankTimeStamp;
+L422: 		public static bool ReverseRankingComparison(PlayerRankingPair first, PlayerRankingPair second) { return default; }
+L427: 	public static class UsableManagerEvents
+L429: 		public delegate void UsableSpawned(Usable usable);
+L430: 		public delegate void UsableDespawned(UsableDefinition usableDefinition, int amountDespawned);
+L435: 	public class ArcadeRewardsData
+L437: 		public int RewardID;
+L438: 		public ArcadeEventDefinition.Medal Medal;
+L439: 		public bool HalfwayReward;
+L444: 	public class LeagueCharacterPosition
+L446: 		public DefinitionID CharacterID;
+L447: 		public int RaceAIGroupIndex;
+L453: 	public struct IntroTimings
+L458: 		public float BeginPortalInStartTime { get => default; }
+L459: 		public float BeginPortalInEndTime { get => default; }
+L460: 		public float CountdownTime { get => default; }
+L466: 	public struct ConditionLocKeyPair
+L468: 		public DailyChallengeConditionType TypeOfCondition;
+L469: 		public string LocKey;
+L472: 	public struct DailyChallengeDifficultyValue
+L474: 		public DailyChallengesConfig.ChallengeDifficulty Difficulty;
+L475: 		public int ComparisonValue;
+L480: 	public abstract class ModalData
+L482: 		public int Priority;
+L483: 		public UnityAction OnDismiss;
+L484: 		public abstract string ID { get; }
+L486: 	public abstract class RepresentationViewBehaviour<TDataType> : MonoBehaviour
+L488: 		protected TDataType _data;
+L489: 		public virtual TDataType Data { get => default; set { } }
+L490: 		public void Refresh() { }
+L496: 	public struct LobbyPlayer
+L498: 		public uint Id;
+L499: 		public string Name;
+L500: 		public bool IsLocalPlayer;
+L503: 	public struct RankColorData
+L505: 		public Color Bronze;
+L506: 		public Color Silver;
+L507: 		public Color Gold;
+L508: 		public Color Platinum;
+L509: 		public Color Diamond;
+L510: 		public Color Master;
+L513: 	public struct RankLocalisationData
+L515: 		public string BronzeLocKey;
+L516: 		public string SilverLocKey;
+L517: 		public string GoldLocKey;
+L518: 		public string PlatinumLocKey;
+L519: 		public string DiamondLocKey;
+L520: 		public string MasterLocKey;
+L523: 	public struct RankSpriteData
+L525: 		public Sprite Bronze;
+L526: 		public Sprite Silver;
+L527: 		public Sprite Gold;
+L528: 		public Sprite Platinum;
+L529: 		public Sprite Diamond;
+L530: 		public Sprite Master;
+L536: 	public struct DistanceAlongPolyLineJob : IJob
+L539: 		public struct DistanceAlongPolylineResult
+L541: 			public float3 Location;
+L542: 			public int UpperIndex;
+L543: 			public int LowerIndex;
+L545: 		public NativeArray<RacePolyLine.BurstCompatiblePoint> Points;
+L546: 		public int PointCount;
+L547: 		public int StartIndex;
+L548: 		public float DistanceAlong;
+L549: 		public NativeArray<DistanceAlongPolyLineJob.DistanceAlongPolylineResult> Result;
+L550: 		public void Execute() { }
+L553: 	public struct FindClosestPointOnPolyLineJob : IJob
+L556: 		public struct ClosestPointResult
+L558: 			public float3 Location;
+L559: 			public float DistanceSquared;
+L560: 			public int UpperIndex;
+L561: 			public int LowerIndex;
+L563: 		public float4 Location;
+L564: 		public NativeArray<RacePolyLine.BurstCompatiblePoint> Points;
+L565: 		public int PointCount;
+L566: 		public NativeArray<FindClosestPointOnPolyLineJob.ClosestPointResult> Result;
+L567: 		public void Execute() { }
+L572: 	public interface IPoolableObject
+L579: 	public struct MigrationKartData
+L581: 		public uint SyncId;
+L582: 		public Vector3 Position;
+L583: 		public Quaternion Rotation;
+L584: 		public short UsableType;
+L585: 		public byte UsableUsesLeft;
+L586: 		public byte BattleScore;
+L587: 		public NetworkSessionTime LastHitTime;
+L588: 		public sbyte LapsCompleted;
+L589: 		public Vector2 TrackCoords;
+L590: 		public bool Halfway;
+================ Atlas/Atlas/Gameplay/RaceSplineBurstHelpers.cs ================
+L89: 	public class RaceSplineBurstHelpers
+L91: 		public const float TrackVerticalDifferenceFactor = 4f;
+L92: 		public static Random RandomHelper;
+L93: 		public static float2 GetTrackCoords(in RaceSplineBurstData raceSplineData, float4 position, in int savedUpperKnotIndex, in int savedLowerKnotIndex, in int savedPolylineIndex, out int lowerKnotIndex, out int upperKnotIndex, out int polyLineIndex, out int lowerOnPoly, out int upperOnPoly, out float distFromLower, out float distToUpper, out float4 closestPoint) { lowerKnotIndex = default; upperKnotIndex = default; polyLineIndex = default; lowerOnPoly = default; upperOnPoly = default; distFromLower = default; distToUpper = default; closestPoint = default; return default; }
+L94: 		public static bool TryGetClosestPoint(in RaceSplineBurstData raceSplineData, float4 checkPoint, in RacePolyLineBurst poly, out float4 closestPoint, out float distToLine, out float distFromStart, out int lowerIndex, out int upperIndex) { closestPoint = default; distToLine = default; distFromStart = default; lowerIndex = default; upperIndex = default; return default; }
+L95: 		public static void FindClosestPolylineFromKnot(in RaceSplineBurstData raceSplineData, int knotIndex, in float4 position, ref float minDistToLine, ref int polyLineIndex, ref int lowerKnotIndex, ref int upperKnotIndex, ref int lowerOnPoly, ref int upperOnPoly, ref float distFromLowerKnot, ref float minDistToLineBias, ref float4 closestPoint) { }
+L96: 		public static int FindClosestKnot(in RaceSplineBurstData raceSplineData, float4 position) { return default; }
+L97: 		public static bool TryGetPointOnTrack(in RaceSplineBurstData raceSplineData, float distFromLower, float distCrossSection, ref RaceSplineCacheParams cache, out float4 targetWorldPos, bool randomNext, Random rand) { targetWorldPos = default; return default; }
+L98: 		public static bool TryGetDistanceAlong(in RaceSplineBurstData raceSplineData, in RacePolyLineBurst poly, float distanceAlong, out float3 outPoint, out int outLowerIndex) { outPoint = default; outLowerIndex = default; return default; }
+L99: 		public static int GetNextPolylineIndex(in RaceSplineBurstData raceSplineData, in RaceKnotBurst knot, bool isRandom, Random rand) { return default; }
+================ Atlas/RemoteKartLoadout.cs ================
+L90: 	public struct RemoteKartLoadout
+L92: 		public KartLoadout KartLoadout;
+L93: 		public uint BelongsToSyncId;
+L94: 		public uint BelongsToFallbackSyncId;
+L95: 		public static ReadOnlyCollection<RemoteKartLoadout> FromNetworkLobbyPlayer(List<NetworkLobbyPlayerData> data) { return default; }
+================ Core.Services/Core/Services/Replicator.cs ================
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace Core.Services
+{
+	public class Replicator : MonoBehaviour
+	{
+		private Internal client;
+		private ReplicatorProviderEsq provider;
+		private ulong cookie;
+		private uint previousSyncId;
+		public Collider Collider;
+		public uint SyncId;
+		public bool SyncOwner;
+		public SyncCategory SyncCategory;
+		public short SyncInstanceId;
+		public ulong SyncCookie;
+		public float SnapTime;
+		public bool PredictionEnabled;
+		public bool FloorClampEnabled;
+		public bool SimulateFlyingEnabled;
+		public ulong LatestCookie { get => default; }
+		public bool IsReplicating { get => default; }
+		public ulong ViewID { get => default; }
+		public Vector3 LatestLocalPosition { get => default; }
+		public Quaternion LatestLocalRotation { get => default; }
+		public Vector3 LatestPosition { get => default; }
+		public Quaternion LatestRotation { get => default; }
+		public Vector3 LastKnownPosition { get => default; }
+		public Quaternion LastKnownRotation { get => default; }
+		public bool VelocityOnlyMode { get => default; }
+		public Vector3 RigidBodyVelocity { get => default; }
+		public void EnableReducedMode() { }
+		public void UpdateTransform(ReplicatorUpdateParams updateParams) { }
+		public void UpdateTransform(Vector3 position, Quaternion rotation, Vector3 velocity) { }
+		public void Clear() { }
+		public void ResetState() { Clear(); }
+		public virtual string ToString() { return default; }
+		private void Start() { }
+		private void Initialise() { }
+		private void OnDestroy() { }
+		private void OnUpdateReplicatorData(ReplicatorOutput output) { }
+		private bool ShouldSend() { return default; }
+		private bool ShouldReceive(ulong viewId) { return default; }
+		private void OnReplicatorStream(ulong viewId, int time, ReplicatorStream data) { }
+	}
+}
+
+================ Atlas/Atlas/ToonShaderNames.cs ================
+L89: 	public class ToonShaderNames
+L91: 		public static readonly int RegionMapMaterialParamId;
+L92: 		public const string SURFACE_TEXTURE = "_ToonMap";
+L93: 		public static readonly int SURFACE_TEXTURE_ID;
+L94: 		public const string SURFACE_COLOUR = "_ToonColour";
+L95: 		public const string LOW_TONE_PLACEMENT = "_LowTonePlacement";
+L96: 		public const string REGION_TEXTURE = "_RegionMap";
+L97: 		public const string REGION_ID = "_RegionId";
+L98: 		public static readonly int REGION_ID_ID;
+L99: 		public const string ALPHA_CLIP_FEATURE = "ALPHA_CLIP";
+L100: 		public const string ALPHA_CLIP_THRESHOLD = "_AlphaClipThreshold";
+L101: 		public const string BENDABLE_FEATURE = "BENDABLE";
+L102: 		public const string BLACKHOLE_FEATURE = "BLACKHOLE";
+L103: 		public const string BLACKHOLE_PARAMS = "_BlackHoleParams";
+L104: 		public const string RECEIVE_DYNAMIC_SHADOWS_FEATURE = "RECEIVE_DYNAMIC_SHADOWS";
+L105: 		public const string LIGHTMAP_FEATURE = "LIGHTMAP_ON";
+================ Atlas/Atlas/Gameplay/Usables/UsableBehaviour.cs ================
+using UnityEngine;
+using UnityEngine.Events;
+using Atlas.Lighting;
+using Core.Services;
+
+namespace Atlas.Gameplay.Usables
+{
+	public class UsableBehaviour : MonoBehaviour
+	{
+		[SerializeField] private Transform _visualRoot;
+		[SerializeField] private Replicator _replicator;
+		[SerializeField] private UnityEvent _eventOnDrawGizmos = new UnityEvent();
+		[SerializeField] private Usable _usable;
+		private LightWorld _lightWorld;
+
+		public Transform VisualRoot => _visualRoot;
+		public UnityEvent EventOnDrawGizmos => _eventOnDrawGizmos;
+		public Replicator Replicator => _replicator;
+		public LightWorld LightWorld
+		{
+			get => _lightWorld;
+			set => _lightWorld = value;
+		}
+	}
+}
+
+================ Atlas/Atlas/Definitions/UsableDefinition.cs ================
+L90: 	public abstract class UsableDefinition : Definition
+L92: 		public enum UseType
+L101: 		public struct GeneralUsableData
+L114: 			public int NumberOfUses { get => default; }
+L115: 			public float LifeTime { get => default; }
+L116: 			public int EquippingTime { get => default; }
+L117: 			public int ActivatingTime { get => default; }
+L118: 			public int ReequipTime { get => default; }
+L119: 			public string OnHitSplatId { get => default; }
+L120: 			public string InHandVisualsID { get => default; }
+L121: 			public bool KeepInHandTransformValuesOnUse { get => default; }
+L122: 			public int TotalPickupLimit { get => default; }
+L123: 			public float PickupCooldown { get => default; }
+L124: 			public bool IgnoreItemPickupAnimOnReequip { get => default; }
+L125: 			public static UsableDefinition.GeneralUsableData CreateDefault() { return default; }
+L128: 		public struct DespawnVFXData
+L135: 			public float OnDeSpawnVFXTimer { get => default; }
+L136: 			public float DespawnVFXLinearPositionInterpolant { get => default; }
+L137: 			public float DespawnVFXVelFactorKart { get => default; }
+L138: 			public float DespawnVFXVelFactorUsable { get => default; }
+L139: 			public float StopTime { get => default; }
+L140: 			public static UsableDefinition.DespawnVFXData CreateDefault() { return default; }
+L146: 		public UsableDefinition.GeneralUsableData GeneralData { get => default; }
+L147: 		public Stat HitOpponentWithStat { get => default; }
+L148: 		public Stat WasHitByStat { get => default; }
+L149: 		public Stat UsedStat { get => default; }
+L150: 		public abstract UsableType UsableType { get; }
+L151: 		public abstract UsableDefinition.UseType PrimaryUseType();

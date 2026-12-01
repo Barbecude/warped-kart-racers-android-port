@@ -1,12 +1,17 @@
+using System;
+
 namespace Core.Networking
 {
-	public enum NetworkState
+	[Serializable]
+	public struct NetworkState
 	{
-		None = 0,
-		Connecting = 1,
-		Connected = 2,
-		Disconnecting = 3,
-		Disconnected = 4
+		public NetworkStateType Type;
+		public NetworkSessionTime TimeStamp;
+
+		public NetworkState(NetworkStateType type, NetworkSessionTime timeStamp)
+		{
+			Type = type;
+			TimeStamp = timeStamp;
+		}
 	}
 }
-

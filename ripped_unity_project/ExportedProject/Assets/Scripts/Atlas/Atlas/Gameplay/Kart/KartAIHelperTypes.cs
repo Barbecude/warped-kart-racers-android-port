@@ -54,6 +54,54 @@ namespace Atlas.Gameplay.Kart
 		public float TryUseSatelliteInterval;
 		public float RicochetHopChance;
 		public float TurdHopChance;
+
+		private float _cosRicochetHalfFOV;
+		private float _cosProximityHomingHalfFOV;
+		private float _cosBoostHalfFOV;
+
+		public float CosRicochetHalfFOV => _cosRicochetHalfFOV;
+		public float CosProximityHomingHalfFov => _cosProximityHomingHalfFOV;
+		public float CosBoostHalfFov => _cosBoostHalfFOV;
+
+		public void Calculate()
+		{
+			_cosRicochetHalfFOV = Mathf.Cos(RicochetFOV * 0.5f * Mathf.Deg2Rad);
+			_cosProximityHomingHalfFOV = Mathf.Cos(ProximityHomingFOV * 0.5f * Mathf.Deg2Rad);
+			_cosBoostHalfFOV = Mathf.Cos(BoostLookAheadFOVThreshold * 0.5f * Mathf.Deg2Rad);
+		}
+
+		public KartAIUsablesParametersBurst ToBurstStruct()
+		{
+			Calculate();
+			return new KartAIUsablesParametersBurst
+			{
+				RicochetUseChance = RicochetUseChance,
+				RicochetFOV = RicochetFOV,
+				RicochetRange = RicochetRange,
+				RicochetHopChance = RicochetHopChance,
+				TryUseRicochetInterval = TryUseRicochetInterval,
+				ProximityHomingUseChance = ProximityHomingUseChance,
+				CosProximityHalfFOV = _cosProximityHomingHalfFOV,
+				ProximityHomingRange = ProximityHomingRange,
+				TryUseProximityHomingInterval = TryUseProximityHomingInterval,
+				PlacementHomingUseChance = PlacementHomingUseChance,
+				TryUsePlacementHomingInterval = TryUsePlacementHomingInterval,
+				ShieldUseChance = ShieldUseChance,
+				TryUseShieldInterval = TryUseShieldInterval,
+				BoostUseChance = BoostUseChance,
+				TryUseBoostInterval = TryUseBoostInterval,
+				BoostTimeWithinThresholdToEnable = BoostTimeWithinThresholdToEnable,
+				CosBoostHalfFov = _cosBoostHalfFOV,
+				GoldenTurdUseChance = GoldenTurdUseChance,
+				TryUseGoldenTurdInterval = TryUseGoldenTurdInterval,
+				SuperShieldUseChance = SuperShieldUseChance,
+				TryUseSuperShieldInterval = TryUseSuperShieldInterval,
+				SatelliteUseChance = SatelliteUseChance,
+				TryUseSatelliteInterval = TryUseSatelliteInterval,
+				CosRicochetHalfFOV = _cosRicochetHalfFOV,
+				TurdHopChance = TurdHopChance
+			};
+		}
 	}
 
 	public struct KartAIUsablesParametersBurst

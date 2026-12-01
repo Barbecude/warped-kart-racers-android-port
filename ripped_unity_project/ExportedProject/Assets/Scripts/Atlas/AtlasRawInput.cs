@@ -11,5 +11,8 @@ namespace Atlas.Input
 		public bool Drift;
 		public bool Use;
 		public bool Hop;
+
+		public float2 LeftStick { get => LeftJoystick; set => LeftJoystick = value; }
+		public float2 RightStick { get => RightJoystick; set => RightJoystick = value; }
 	}
 }

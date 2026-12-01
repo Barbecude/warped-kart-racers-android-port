@@ -91,6 +91,7 @@ namespace Atlas.Gameplay.Kart
 		public GameObject WheelRRVisual => _wheelRRVisual;
 		public KartLoadout CurrentKartLoadout => _currentLoadout;
 		public KartVisualBehaviour KartVisualsBehaviour => _kartVisualsBehaviour;
+		public KartVisualBehaviour KartVisualBehaviour => _kartVisualsBehaviour;
 		public CharacterVisualBehaviour CharacterVisualBehaviour => _characterVisualBehaviour;
 		public GliderVisualBehaviour GliderVisualBehaviour => _gliderVisualBehaviour;
 		public AntennaVisualBehaviour AntennaVisualBehaviour => _antennaVisualBehaviour;
@@ -601,6 +602,29 @@ namespace Atlas.Gameplay.Kart
 		public void SetOutlineTextureBias(float bias)
 		{
 			SetTextureBias(ToonShaderNames.OutlineMapPropId, bias, AnyMaterialId);
+		}
+
+		public void SetOutlineMipBias(float bias)
+		{
+			SetOutlineTextureBias(bias);
+		}
+
+		public void SetActive(bool active)
+		{
+			SetVisualRootActive(active);
+		}
+
+		public void SetVFXQualitySettings(bool driftEnabled, bool kickupEnabled, bool tyreSmokeEnabled)
+		{
+		}
+
+		public void PostInit(KartComposite kartComposite, PostProcessingEffectBehaviour postProcessingEffectBehaviour)
+		{
+		}
+
+		public void LateUpdate(IUpdateParams updateParams)
+		{
+			Update(updateParams);
 		}
 
 		public void SetTextureBias(int textureId, float bias, int materialId = AnyMaterialId)

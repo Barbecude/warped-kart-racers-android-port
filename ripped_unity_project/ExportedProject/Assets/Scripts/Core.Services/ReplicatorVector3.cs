@@ -1,9 +1,5 @@
 using FlatBuffers;
 using System;
-using System.Collections.Generic;
-using Unity.Collections;
-using Unity.Jobs;
-using UnityEngine;
 
 namespace Core.Services
 {
@@ -11,9 +7,24 @@ namespace Core.Services
 	public struct ReplicatorVector3 : IFlatbufferObject
 	{
 		private Struct __p;
-		public ByteBuffer ByteBuffer { get => default; }
-		public ushort X { get => default; }
-		public ushort Y { get => default; }
-		public ushort Z { get => default; }
+		private int __bb_pos;
+		private ByteBuffer __bb;
+
+		public ByteBuffer ByteBuffer { get { return __bb; } }
+		public void __init(int _i, ByteBuffer _bb) { __bb_pos = _i; this.__bb = _bb; }
+		public ReplicatorVector3 __assign(int _i, ByteBuffer _bb) { __init(_i, _bb); return this; }
+
+		public ushort X { get { return __bb != null ? __bb.GetUshort(__bb_pos + 0) : (ushort)0; } }
+		public ushort Y { get { return __bb != null ? __bb.GetUshort(__bb_pos + 2) : (ushort)0; } }
+		public ushort Z { get { return __bb != null ? __bb.GetUshort(__bb_pos + 4) : (ushort)0; } }
+
+		public static Offset<ReplicatorVector3> CreateReplicatorVector3(FlatBufferBuilder builder, ushort X, ushort Y, ushort Z)
+		{
+			builder.Prep(2, 6);
+			builder.PutUshort(Z);
+			builder.PutUshort(Y);
+			builder.PutUshort(X);
+			return new Offset<ReplicatorVector3> { Value = builder.Offset };
+		}
 	}
 }

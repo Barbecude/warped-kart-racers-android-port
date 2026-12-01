@@ -1,6 +1,10 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using Core.Application;
+using Core.Services;
+using FlatBuffers;
+using FlatBufferBuilder = FlatBuffers.FlatBufferBuilder;
 using UnityEngine;
 
 namespace Core.Networking
@@ -12,8 +16,13 @@ namespace Core.Networking
 		public NetworkServicesInput NetworkInput;
 		private ServicesManager Services;
 		protected FlatBufferBuilder Builder;
+		protected List<NetworkPlayer> _networkPlayers = new List<NetworkPlayer>();
+		protected List<NetworkSpawnPosition> SpawnPositions = new List<NetworkSpawnPosition>();
 		protected NetworkState State;
-		protected NetworkMigrationManager NetworkMigrationManager;
+		protected NetworkMigrationManager NetworkMigrationManager = new NetworkMigrationManager();
+		public List<NetworkPlayer> NetworkPlayers => _networkPlayers;
+		public NetworkMigrationManager HostMigration => NetworkMigrationManager;
+		public List<NetworkSpawnPosition> GetSpawnPositions() => SpawnPositions;
 		protected NetworkGameMode CurrentNetworkGameMode;
 		protected NetworkTournament Tournament;
 		protected bool IsVoteActive;
@@ -75,6 +84,8 @@ namespace Core.Networking
 		public virtual void SendHostMigrationState() { }
 		public virtual void SetVoteOptions(short firstMapKey, short firstGameModeKey, short secondMapKey, short secondGameModeKey, int voteDurationInMs) { }
 		public virtual void CastVote(NetworkPlayer fromPlayer, short data) { }
+		public virtual void CastVotes(List<NetworkVote> votes) { }
+		public virtual void RequestOwnedPlayerFinished(NetworkPlayer player, float splinePos, uint score, bool dnf, NetworkSessionTime timeStamp) { }
 		public virtual void SetVoteResult(short mapKey, short gameModeKey) { }
 		public void AddEventScore(NetworkScore score) { }
 		public virtual void RequestUsableFromHost(short usableTableKey) { }

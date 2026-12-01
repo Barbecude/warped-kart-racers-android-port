@@ -79,7 +79,7 @@ namespace Atlas.Gameplay.Kart
 				return;
 			}
 
-			if (!_kartComposite.UsableManager.CanStartUseLocal || _gameContext.KartManager == null)
+			if (!_kartComposite.KartUsableManager.CanStartUseLocal || _gameContext.KartManager == null)
 			{
 				UpdateUseUsableProfilerMarker.End();
 				return;
@@ -87,7 +87,7 @@ namespace Atlas.Gameplay.Kart
 
 			KartPhysicsBodyState body = _kartComposite.KartPhysics.Body;
 			Vector3 myPos = (Vector3)body.Position;
-			UsableType usableType = _kartComposite.UsableManager.CurHeldUsable.Definition.UsableType;
+			UsableType usableType = _kartComposite.KartUsableManager.CurHeldUsable.UsableDefinition.UsableType;
 
 			switch (usableType)
 			{
@@ -207,7 +207,7 @@ namespace Atlas.Gameplay.Kart
 
 		protected void TryFireUsable(KartAIUsablesParameters usableParams)
 		{
-			if (_kartComposite.UsableManager.CanStartUseLocal)
+			if (_kartComposite.KartUsableManager.CanStartUseLocal)
 			{
 				_inputData.Use = true;
 			}
@@ -286,7 +286,7 @@ namespace Atlas.Gameplay.Kart
 				return;
 			}
 
-			foreach (Actor actor in group.Actors)
+			foreach (IActor actor in group.Actors)
 			{
 				RicochetProjectile projectile = actor as RicochetProjectile;
 				if (projectile == null || !projectile.IsActive)
@@ -324,7 +324,7 @@ namespace Atlas.Gameplay.Kart
 				return;
 			}
 
-			foreach (Actor actor in group.Actors)
+			foreach (IActor actor in group.Actors)
 			{
 				GoldenTurdProjectile turd = actor as GoldenTurdProjectile;
 				if (turd == null || !turd.IsActive)
@@ -360,7 +360,7 @@ namespace Atlas.Gameplay.Kart
 
 		protected int GetRoll()
 		{
-			return Random.Range(0, MaxRoll);
+			return UnityEngine.Random.Range(0, MaxRoll);
 		}
 	}
 }
